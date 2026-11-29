@@ -143,7 +143,7 @@ Notes from the implementation:
 
 - Tokens follow the brief (white space, edge punctuation stripped); the first `\w+` tokenizer of T013 was corrected.
 - `LabelRunManifest.split` takes `RunSplit` (adds pilot, enriched, full), so `jtbd label --split pilot` can write its manifest; chunk records keep `Split`.
-- `jtbd v3 decide` writes `decision.json` only. The state change in the contract (pilot_labeled → decided, or → revise) is wired in T033 together with the state machine.
+- `jtbd v3 decide` writes `decision.json`; the state change of the contract came with T033.
 
 ---
 
@@ -153,27 +153,35 @@ Notes from the implementation:
 
 **Independent test**: on fixtures, the draws are reproducible, disjoint and per language; the enriched draw uses connective chunks only; the freeze refuses drift.
 
-- [ ] T028 [P] [US3] Write `tests/unit/test_separation_reverse.py`. A benchmark snapshot that shares a snapshot id, normalised URL, content hash or supersession with a `span-train-v1` snapshot must make `check_benchmark_against_training` fail.
-- [ ] T029 [US3] Implement `check_benchmark_against_training(benchmark_pool, training_configs)` in `src/mobility_model_zoo/productdev/jtbd/corpus/separation.py`, plus the command `jtbd v3 separation` (research R9).
-- [ ] T030 [P] [US3] Write `tests/unit/v3/test_sample.py`. It must check:
+- [X] T028 [P] [US3] Write `tests/unit/test_separation_reverse.py`. A benchmark snapshot that shares a snapshot id, normalised URL, content hash or supersession with a `span-train-v1` snapshot must make `check_benchmark_against_training` fail.
+- [X] T029 [US3] Implement `check_benchmark_against_training(benchmark_pool, training_configs)` in `src/mobility_model_zoo/productdev/jtbd/corpus/separation.py`, plus the command `jtbd v3 separation` (research R9).
+- [X] T030 [P] [US3] Write `tests/unit/v3/test_v3_sample.py`. It must check:
   - the same seed gives the same samples;
   - pilot, holdout, enriched and full are disjoint per language;
   - the enriched sample contains only chunks with a `link_connectives` hit, or with `actor_pair` words plus at least two role words from `criteria.role_words`, and records the connective;
   - `extend-enriched` works once only and grows the sample to 200;
   - link prevalence is computed from the pilot only.
-- [ ] T031 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/sample.py` and the commands `sample` and `extend-enriched`.
-- [ ] T032 [P] [US3] Write `tests/unit/v3/test_bench.py`:
+- [X] T031 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/sample.py` and the commands `sample` and `extend-enriched`.
+- [X] T032 [P] [US3] Write `tests/unit/v3/test_v3_bench.py`:
   - every state transition in data-model.md is allowed, and every other one gives exit 1;
   - `freeze-criteria` refuses a criteria file that differs from the brief's `pilot_thresholds` (apart from `bootstrap` and `role_words`);
   - a changed chunk, package, schema, instruction file, criteria or budget gives exit 3;
   - `revise` works once only and requires a new package approval.
-- [ ] T033 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/bench.py` (the manifest state machine, `freeze-criteria`, `revise`) and the commands, following `contracts/benchmark-manifest-v3.md`. Also make `jtbd v3 decide` move the state (pilot_labeled → decided, or → revise), as contracts/cli.md says.
-- [ ] T034 [US3] Propose the `role_words` list (German and English role nouns) in `configs/productdev/jtbd/criteria-pilot-v3.yaml`, used only for sampling and never shown to a labeler.
+- [X] T033 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/bench.py` (the manifest state machine, `freeze-criteria`, `revise`) and the commands, following `contracts/benchmark-manifest-v3.md`. Also make `jtbd v3 decide` move the state (pilot_labeled → decided, or → revise), as contracts/cli.md says.
+- [X] T034 [US3] Propose the `role_words` list (German and English role nouns) in `configs/productdev/jtbd/criteria-pilot-v3.yaml`, used only for sampling and never shown to a labeler.
 - [ ] T035 (owner) The owner approves the `role_words` approximation in a pop-up (plan owner gate 2).
 - [ ] T036 (run) Build the fetch list from the resource index: `zoo catalog query` for German and English mobility sources whose permitted use allows benchmarking and that are not training sources. Target at least 500 usable chunks per language, English first. The owner approves the list before fetching.
 - [ ] T037 (run) Fetch each listed source once with `jtbd --config configs/productdev/jtbd/pilot-v3.yaml source fetch --permitted-uses benchmark_only`. Then `corpus autochunk` into `data/pilot-v3/chunks`, `corpus redact`, `corpus pii-review --model teacher-qwen3.8` on the DGX Spark, and `corpus redact-check` (full).
 - [ ] T038 (run) Import the pilot-v2 chunk texts into the pool with `source_class: pilot-v2-text`. Texts only: never read `data/runs/*`, consensus or contested files of pilot-v2.
 - [ ] T039 (run) Run `jtbd v3 separation` (exit 0), then `jtbd v3 sample --seed 20261128`, then `jtbd v3 freeze-criteria`. Commit `topics/productdev/benchmarks-v3/pilot-v3/{manifest.json,samples.json}`.
+
+Notes from the implementation (T028–T034):
+
+- A v3 config no longer uses the v1 freeze: `jtbd freeze` refuses it (exit 2), and `jtbd label` checks the v3 manifest instead (`bench.labeling_gate`: exit 3 on drift, the sample locks, splits pilot, enriched, holdout, full only). The v1 manifest therefore can never take the v3 manifest's path. The US1 placeholder `v3-state.json` is gone.
+- `agree --step pilot` moves criteria_frozen → pilot_labeled and records the runs per step. `decide` merges outcomes into the manifest: at the extension and the holdout only the fields that were extend/underpowered (or revise) before are decided again, as the rule says. It moves to revise (a field needs the one revision), stays pilot_labeled (an extension is pending) or goes to decided. `outcomes` are keyed by field.
+- `extend-enriched` draws only from the stored `full` set, in the seeded order, so it never takes a pilot or holdout chunk.
+- New v3 config keys: `sizes` (100/100/100/200 by default) and `training` (configs for the reverse check). `freeze-criteria` runs the reverse check, and refuses real configs without training datasets or without the owner's `role_words.approval`.
+- The mini corpus has 16 chunks now (ch-109 to ch-116: holdout, enriched, full) and copies `drop_order` from the brief; `decide` refuses a brief without `keep_always`.
 
 **Checkpoint**: US3 is done. The benchmark is in state `criteria_frozen`.
 

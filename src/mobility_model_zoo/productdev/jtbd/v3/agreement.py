@@ -458,6 +458,9 @@ def run_agreement(settings, step: str) -> dict[str, Any]:
     """
     if step not in STEPS:
         raise ValidationFailed(f"unknown step {step!r}; use one of {', '.join(STEPS)}")
+    from mobility_model_zoo.productdev.jtbd.v3 import bench
+
+    bench.before_agree(settings, step)
     samples_path = passes.bench_dir(settings) / "samples.json"
     if not samples_path.exists():
         raise ValidationFailed(f"no {samples_path}; run `jtbd v3 sample` first")
@@ -490,6 +493,7 @@ def run_agreement(settings, step: str) -> dict[str, Any]:
         "wording": WORDING,
     }
     write_json(analysis_dir(settings, step) / "agreement.json", result)
+    bench.after_agree(settings, step, runs)
     return {
         "step": step,
         "path": str(analysis_dir(settings, step) / "agreement.json"),

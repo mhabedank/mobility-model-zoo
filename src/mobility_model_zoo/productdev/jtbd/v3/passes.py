@@ -25,7 +25,6 @@ from mobility_model_zoo.productdev.jtbd.v3 import schema as v3
 
 SEP = "\n\n---\n\n"
 PASSES = (1, 2, 3)
-STATE_FILE = "v3-state.json"
 
 
 # ---- prompts -------------------------------------------------------------------------------------
@@ -72,33 +71,20 @@ def bench_dir(settings) -> Path:
     return settings.paths["benchmarks"] / settings.v3.get("benchmark", settings.benchmark_version)
 
 
-def bench_state(settings) -> str | None:
-    path = bench_dir(settings) / STATE_FILE
-    return read_json(path).get("state") if path.exists() else None
-
-
 def chunks_for(settings, split: str):
-    """Chunks of a v3 split: from `samples.json` once drawn, else by the chunk's own split field."""
+    """Chunks of a v3 split from `samples.json`; `enriched` includes its one extension."""
     samples = bench_dir(settings) / "samples.json"
-    if samples.exists():
-        data = read_json(samples)
-        ids = {cid for lang in settings.v3["languages"] for cid in data.get(lang, {}).get(split, [])}
-        return [c for c in load_chunks(settings) if c.chunk_id in ids]
-    if split not in ("main", "holdout", "train"):
-        raise ValidationFailed(f"split {split!r} needs samples.json (run `jtbd v3 sample` first)")
-    return load_chunks(settings, split)
-
-
-def check_split(settings, split: str, frozen: dict[str, Any]) -> None:
-    state = bench_state(settings)
-    if (
-        split == "holdout"
-        and state != "revise"
-        and frozen.get("pilot_state") not in ("revise", "rerun_holdout")
-    ):
-        raise ValidationFailed("holdout chunks are locked until the benchmark state is `revise`")
-    if split == "full" and state != "full_labeling":
-        raise ValidationFailed("the full benchmark is locked until the state is `full_labeling`")
+    if not samples.exists():
+        raise ValidationFailed("no samples.json; run `jtbd v3 sample` first")
+    data = read_json(samples)
+    keys = ("enriched", "enriched_extension") if split == "enriched" else (split,)
+    ids = {
+        cid
+        for lang in settings.v3["languages"]
+        for key in keys
+        for cid in data.get(lang, {}).get(key, [])
+    }
+    return [c for c in load_chunks(settings) if c.chunk_id in ids]
 
 
 def estimate(settings, entry, n_chunks: int, chunks) -> float:

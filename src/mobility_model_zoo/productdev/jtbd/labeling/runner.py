@@ -217,16 +217,19 @@ def label(
     # this holds for every role, teacher runs included.
     guideline_package.require_for_run(settings.paths["guideline"], settings.paths["examples"])
     check_roles(settings, role, entry)
-    frozen = verify_frozen(settings)
+    v3_on = settings.v3 is not None
+    if v3_on:
+        from mobility_model_zoo.productdev.jtbd.v3 import bench, passes
+
+        # The v3 manifest (exit 3 on drift) and its sample locks replace the v1 freeze.
+        frozen = bench.labeling_gate(settings, split)
+    else:
+        frozen = verify_frozen(settings)
     if role == "teacher":
         from mobility_model_zoo.productdev.jtbd.span.gates import check_teacher
 
         check_teacher(settings, entry, split, frozen)
-    v3_on = settings.v3 is not None
     if v3_on:
-        from mobility_model_zoo.productdev.jtbd.v3 import passes
-
-        passes.check_split(settings, split, frozen)
         chunks = passes.chunks_for(settings, split)
     else:
         if split == "holdout" and frozen.get("pilot_state") not in ("revise", "rerun_holdout"):

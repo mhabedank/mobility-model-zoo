@@ -33,3 +33,6 @@ v3:
   pool: data/pilot-v3/chunks
   languages: [de, en]
   seed: 20261128
+  sizes: {pilot: 100, holdout: 100, enriched: 100, enriched_max: 200}   # per language (brief pilot_size)
+  # The pool is checked against every training dataset before the freeze (`jtbd v3 separation`).
+  training: [configs/productdev/jtbd/span-train-v1.yaml]

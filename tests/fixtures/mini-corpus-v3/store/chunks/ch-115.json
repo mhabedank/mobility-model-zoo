@@ -1,0 +1,26 @@
+{
+  "chunk_id": "ch-115",
+  "snapshot_id": "snap-f37415afb053",
+  "ranges": [
+    [
+      0,
+      36
+    ]
+  ],
+  "text": "The museum opens at nine on Sundays.",
+  "token_count": 7,
+  "split": "main",
+  "sub_area": "public_transport_rural",
+  "source_type": "transcript",
+  "region": "non_EU",
+  "country": "GB",
+  "language": "en",
+  "date": "2026-11-01",
+  "license": "invented test text",
+  "relevance_intent": "near_miss",
+  "redaction": {
+    "patterns_version": "redact-v2",
+    "manual_review_at": "2026-11-28T10:00:00+00:00",
+    "check_passed": true
+  }
+}

@@ -49,8 +49,12 @@ V3_DEFAULTS: dict[str, Any] = {
     "seed": 20261128,
     "passes": [1, 2, 3],
 }
+# Sample sizes per language (brief `pilot_size`, research R10); a test config may set smaller ones.
+V3_SIZES = {"pilot": 100, "holdout": 100, "enriched": 100, "enriched_max": 200}
 V3_PATH_KEYS = {"package", "criteria", "labeler_schemas", "pool", "brief"}
-V3_KEYS = {*V3_DEFAULTS, *V3_PATH_KEYS, "benchmark"}
+# Training configs the benchmark pool is checked against (`jtbd v3 separation`); a list of paths.
+V3_PATH_LIST_KEYS = {"training"}
+V3_KEYS = {*V3_DEFAULTS, *V3_PATH_KEYS, *V3_PATH_LIST_KEYS, "benchmark", "sizes"}
 # Benchmark config of the jtbd-cluster task (feature 009, data-model.md "Benchmark").
 CLUSTER_KEYS = {"pool", "split_by", "dev_fraction", "holdout_fraction", "seed", "pairs", "sets",
                 "reference_models", "batch_size", "max_retries", "guideline", "examples", "criteria",
@@ -254,4 +258,7 @@ def _v3(path: Path, base: Path, raw: dict[str, Any] | None) -> dict[str, Any] | 
     merged = {**V3_DEFAULTS, **raw}
     for key in V3_PATH_KEYS & set(merged):
         merged[key] = (base / merged[key]).resolve()
+    for key in V3_PATH_LIST_KEYS & set(merged):
+        merged[key] = [(base / p).resolve() for p in merged[key]]
+    merged["sizes"] = {**V3_SIZES, **(merged.get("sizes") or {})}
     return merged

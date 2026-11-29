@@ -56,3 +56,43 @@ def report_cmd(ctx: typer.Context) -> None:
     from mobility_model_zoo.productdev.jtbd.v3.report import render
 
     _run(ctx, render)
+
+
+@app.command("separation")
+def separation_cmd(ctx: typer.Context) -> None:
+    """Reverse check of every pool snapshot against the training datasets in `v3.training`."""
+    from mobility_model_zoo.productdev.jtbd.v3.bench import check_separation
+
+    _run(ctx, check_separation)
+
+
+@app.command("sample")
+def sample_cmd(ctx: typer.Context, seed: int = typer.Option(None, "--seed")) -> None:
+    """Draw pilot, holdout, enriched and full per language (only while the benchmark is a draft)."""
+    from mobility_model_zoo.productdev.jtbd.v3.sample import run_sample
+
+    _run(ctx, lambda s: run_sample(s, seed))
+
+
+@app.command("extend-enriched")
+def extend_cmd(ctx: typer.Context) -> None:
+    """Extend the enriched link sample once, to its maximum size, before `decide`."""
+    from mobility_model_zoo.productdev.jtbd.v3.sample import run_extend
+
+    _run(ctx, run_extend)
+
+
+@app.command("freeze-criteria")
+def freeze_criteria_cmd(ctx: typer.Context) -> None:
+    """Freeze chunks, samples, package, schemas, instructions, criteria and budget."""
+    from mobility_model_zoo.productdev.jtbd.v3.bench import freeze_criteria
+
+    _run(ctx, freeze_criteria)
+
+
+@app.command("revise")
+def revise_cmd(ctx: typer.Context, rationale: str = typer.Option(..., "--rationale")) -> None:
+    """Record the one guideline revision after the owner re-approved the reassembled package."""
+    from mobility_model_zoo.productdev.jtbd.v3.bench import revise
+
+    _run(ctx, lambda s: revise(s, rationale))

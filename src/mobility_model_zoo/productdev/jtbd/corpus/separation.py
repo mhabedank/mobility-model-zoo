@@ -123,3 +123,24 @@ def violations(
     if own.snapshot_ids & spike_ids:
         found.append("spike_data")
     return found
+
+
+def check_benchmark_against_training(bench: Settings, training: list[Settings]) -> list[dict]:
+    """Reverse separation (feature 025, research R9): every snapshot of the benchmark pool against every
+    chunk source of each training dataset, by the same four rules (snapshot ID, supersession, normalized
+    URL, content hash). Returns the hits; an empty list means the pool is clean.
+    """
+    pool_ids = sorted({c.snapshot_id for c in load_chunks(bench)})
+    hits = []
+    for train in training:
+        train_ids = {c.snapshot_id for c in load_chunks(train)}
+        if not train_ids:
+            continue
+        sources = source_set(train, train_ids)
+        for snapshot_id in pool_ids:
+            rules = violations(bench, snapshot_id, sources, set())
+            if rules:
+                hits.append(
+                    {"snapshot_id": snapshot_id, "training": train.benchmark_version, "rules": rules}
+                )
+    return hits

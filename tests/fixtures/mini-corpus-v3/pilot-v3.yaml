@@ -1,4 +1,4 @@
-# Mini corpus for pilot-v3 (feature 025): 8 invented chunks, mocked backends.
+# Mini corpus for pilot-v3 (feature 025): 16 invented chunks, mocked backends.
 # The package is assembled and approved into `package/` by the test helper at run time.
 root: .
 benchmark_version: mini-v3
@@ -30,3 +30,5 @@ v3:
   pool: store/chunks
   languages: [de, en]
   seed: 7
+  sizes: {pilot: 4, holdout: 1, enriched: 1, enriched_max: 2}
+  training: []

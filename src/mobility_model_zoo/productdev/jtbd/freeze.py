@@ -120,6 +120,9 @@ def _reruns_for_new_version(existing: dict[str, Any] | None) -> int:
 def freeze_criteria(
     settings: Settings, new_version: str | None = None, rationale: str | None = None
 ) -> dict[str, Any]:
+    if settings.v3 is not None:
+        # The v3 manifest takes the same path; a v1 freeze would overwrite it (feature 025).
+        raise UsageError("a v3 benchmark is frozen with `jtbd v3 freeze-criteria`, not `jtbd freeze`")
     current = compute_hashes(settings)
     training_dataset = settings.span_train is not None and bool(current["train_chunks"])
     if not current["chunks"] and not settings.test_fixture and not training_dataset:

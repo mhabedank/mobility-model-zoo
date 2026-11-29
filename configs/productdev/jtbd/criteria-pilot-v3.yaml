@@ -121,5 +121,17 @@ bootstrap:
   resamples: 2000
   seed: 20261128
 role_words:
-  de: []
-  en: []
+  # Proposed by Claude (feature 025, T034): an approximation of the brief's actor_pair condition "together
+  # with at least two different role words in the chunk". Used only by `jtbd v3 sample` to draw the enriched
+  # link sub-sample; never shown to a labeler and never used to decide a link. A word counts when a word in
+  # the chunk starts with it (case-insensitive), so plural and feminine forms count. `freeze-criteria`
+  # refuses the file until the owner's approval is recorded below (owner gate T035).
+  status: proposed
+  approval: null
+  de: [Fahrgast, Fahrgäste, Pendler, Fahrer, Busfahrer, Autofahrer, Radfahrer, Taxifahrer, Lokführer,
+    Fußgänger, Rollstuhlfahrer, Paketbote, Paketboten, Kurier, Lieferant, Spediteur, Disponent, Mitarbeiter,
+    Beschäftigte, Kunde, Kundin, Anwohner, Eltern, Schüler, Senioren, Arbeitgeber, Betreiber,
+    Verkehrsbetrieb, Verkehrsunternehmen, Stadtverwaltung, Behörde, Polizei]
+  en: [passenger, commuter, driver, cyclist, rider, pedestrian, wheelchair user, courier, dispatcher,
+    operator, employee, employer, staff, customer, resident, neighbour, neighbor, parent, pupil, student,
+    traveller, traveler, council, authority, police, carrier, fleet manager]

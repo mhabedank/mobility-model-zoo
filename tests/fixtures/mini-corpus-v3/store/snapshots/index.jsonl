@@ -6,3 +6,11 @@
 {"snapshot_id": "snap-59d7f60d6a37", "canonical_url": "https://example.org/v3/c06", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
 {"snapshot_id": "snap-196564cb3881", "canonical_url": "https://example.org/v3/c07", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
 {"snapshot_id": "snap-0a8dc0ca56f8", "canonical_url": "https://example.org/v3/c08", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-09995b500481", "canonical_url": "https://example.org/v3/c09", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-1f311134efe1", "canonical_url": "https://example.org/v3/c10", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-f4baf901d1b9", "canonical_url": "https://example.org/v3/c11", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-ebbfb53547b7", "canonical_url": "https://example.org/v3/c12", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-74dda5282c81", "canonical_url": "https://example.org/v3/c13", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-f1727214f4ef", "canonical_url": "https://example.org/v3/c14", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-f37415afb053", "canonical_url": "https://example.org/v3/c15", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}
+{"snapshot_id": "snap-3b97f0c782c9", "canonical_url": "https://example.org/v3/c16", "retrieved_at": "2026-11-28T10:00:00+00:00", "supersedes": null}

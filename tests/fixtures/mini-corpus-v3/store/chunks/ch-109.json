@@ -1,0 +1,26 @@
+{
+  "chunk_id": "ch-109",
+  "snapshot_id": "snap-09995b500481",
+  "ranges": [
+    [
+      0,
+      63
+    ]
+  ],
+  "text": "Bevor ich losfahre, schaue ich in die App, ob die S-Bahn fährt.",
+  "token_count": 12,
+  "split": "main",
+  "sub_area": "public_transport_rural",
+  "source_type": "transcript",
+  "region": "DACH",
+  "country": "DE",
+  "language": "de",
+  "date": "2026-11-01",
+  "license": "invented test text",
+  "relevance_intent": "near_miss",
+  "redaction": {
+    "patterns_version": "redact-v2",
+    "manual_review_at": "2026-11-28T10:00:00+00:00",
+    "check_passed": true
+  }
+}

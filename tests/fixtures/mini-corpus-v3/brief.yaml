@@ -200,3 +200,29 @@ link_connectives:
   - because
   - because of
   actor_pair_condition: together with at least two different role words in the chunk
+drop_order:
+  owner_choice: Kanten zuerst (Recommended)
+  drafted_by: claude
+  approval: owner, 2026-11-28, in chat (content approval after Fable review 2; hash
+    approval of the assembled package pending)
+  order:
+  - actor_pair
+  - order
+  - means_end
+  - executor_role
+  - situation
+  - states_solution
+  - job_kind
+  - improve
+  - mode
+  trigger: 'The drop order applies only when the model''s core-does-not-pay test fails:
+    item-matching F1 or relevance of the model with the extra fields falls below the
+    same model without them, beyond the bootstrap interval. Fields are then dropped
+    in this order until the test passes.'
+  keep_always:
+  - relevant
+  - kind
+  - quote
+  - actor_type
+  - evidence_type
+  - evidence_scope

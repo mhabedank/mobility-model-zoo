@@ -9,7 +9,7 @@ from mobility_model_zoo.productdev.jtbd.config import load_settings
 from mobility_model_zoo.productdev.jtbd.labeling import runner
 from mobility_model_zoo.productdev.jtbd.v3 import schema as v3_schema
 
-LABEL = ("label", "--role", "reference", "--backend", "mock", "--model", "mock-a")
+LABEL = ("label", "--role", "reference", "--backend", "mock", "--model", "mock-a", "--split", "pilot")
 
 
 def test_mock_run_labels_every_chunk_in_three_passes(tmp_path):
@@ -51,10 +51,19 @@ def test_gates_come_in_order(tmp_path):
     pilot(config, *LABEL, expect=3)  # changed package
 
 
-def test_holdout_and_full_are_locked(tmp_path):
+def test_holdout_full_and_v1_splits_are_locked(tmp_path):
     config = copy_v3_fixture(tmp_path)
-    pilot(config, *LABEL, "--split", "holdout", expect=1)
-    pilot(config, *LABEL, "--split", "full", expect=1)
+    base = LABEL[:-2]
+    pilot(config, *base, "--split", "holdout", expect=1)
+    pilot(config, *base, "--split", "full", expect=1)
+    pilot(config, *base, "--split", "main", expect=1)
+    pilot(config, *base, "--split", "enriched")  # allowed with the pilot
+
+
+def test_unfrozen_benchmark_and_v1_freeze_are_refused(tmp_path):
+    config = copy_v3_fixture(tmp_path, freeze=False)
+    pilot(config, *LABEL, expect=1)
+    pilot(config, "freeze", expect=2)
 
 
 def test_estimate_counts_three_calls_per_chunk(tmp_path):
@@ -70,7 +79,7 @@ def test_estimate_counts_three_calls_per_chunk(tmp_path):
 
     runner.budget.estimate_run = spy
     try:
-        runner.estimate_for(settings, entry, 8, "main")
+        runner.estimate_for(settings, entry, 8, "pilot")
     finally:
         runner.budget.estimate_run = original
     assert calls == [24]

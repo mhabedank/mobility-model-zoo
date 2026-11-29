@@ -157,9 +157,16 @@ def run_decide(settings, step: str) -> dict[str, Any]:
     agreement = read_json(path)
     brief = yaml.safe_load(Path(settings.v3["brief"]).read_text(encoding="utf-8"))
     keep_always = list(brief.get("drop_order", {}).get("keep_always", []))
+    if not keep_always:
+        raise ValidationFailed(
+            "the brief names no drop_order.keep_always fields; the stop rule needs them"
+        )
     crit = criteria(settings)
     languages = {lang: data["figures"] for lang, data in agreement["languages"].items()}
     outcomes = decide_all(languages, crit, step, keep_always)
+    from mobility_model_zoo.productdev.jtbd.v3 import bench
+
+    state = bench.after_decide(settings, step, outcomes, keep_always)
     write_json(
         analysis_dir(settings, step) / "decision.json",
         {
@@ -170,4 +177,10 @@ def run_decide(settings, step: str) -> dict[str, Any]:
             "languages": outcomes,
         },
     )
-    return {lang: {"status": v["status"], "stopped_by": v["stopped_by"]} for lang, v in outcomes.items()}
+    return {
+        "state": state["state"],
+        "languages": {
+            lang: {"status": v["status"], "stopped_by": v["stopped_by"]} for lang, v in outcomes.items()
+        },
+        "absent_fields": state["absent_fields"],
+    }
