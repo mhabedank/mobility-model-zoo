@@ -40,10 +40,10 @@ Date: 2026-11-28. Inputs: the [spec](spec.md), the approved brief (`topics/produ
 ## R5. Token IoU for matching
 
 - **Decision:**
-  - Tokens are the Unicode word runs (`\w+`) of the chunk text, with their character offsets.
+  - Tokens are split at white space, as the brief says; leading and trailing non-word characters are stripped, and a run of punctuation only is no token. Each token keeps its character offsets. (A first draft used `\w+` runs; it split `7:12` and `double-park` and was corrected to the brief's wording.)
   - An item's token set is the set of tokens its located span overlaps.
   - IoU is the size of the intersection over the size of the union of the two token sets.
-  - Matching stays one to one with the Hungarian algorithm, as in `matching.match_items`, with the cutoff 0.5 from the brief. Ties are broken by the highest IoU first.
+  - Matching is one to one with the cutoff 0.5 from the brief, and, as the brief says, "pairs with the highest IoU are matched first": a greedy assignment in descending IoU (ties by item order), not the Hungarian sum maximum of `matching.match_items`, which can pick a different pair when candidates compete.
   - The F1 at any overlap (IoU > 0) is reported beside it.
 - **Rationale:** The brief defines the cutoff on tokens. The character IoU at 0.3 of v1 stays for pilot-v1 and v2.
 - **Alternatives:** Model tokenizers were rejected, because the result would depend on the reference model.

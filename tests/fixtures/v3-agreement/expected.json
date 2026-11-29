@@ -1,0 +1,79 @@
+{
+  "_note": "Hand-computed from a.json and b.json; the arithmetic is in README.md. Values to three decimals; null means not computable (no units).",
+  "de": {
+    "figures": {
+      "relevance_kappa": {"estimate": 0.545, "units": 5},
+      "item_matching_f1": {"estimate": 0.824, "units": 10},
+      "kind_kappa": {"estimate": 0.72, "units": 7},
+      "actor_type_kappa": {"estimate": 0.588, "units": 7},
+      "evidence_scope_kappa": {"estimate": 0.263, "units": 7},
+      "evidence_type_weighted_kappa": {"estimate": 0.493, "units": 7},
+      "job_kind_kappa": {"estimate": 0.0, "units": 2},
+      "job_kind_collapsed_kappa": {"estimate": 0.0, "units": 2},
+      "mode_masi_alpha": {"estimate": 0.538, "units": 5},
+      "improve_masi_alpha": {"estimate": 0.496, "units": 7},
+      "states_solution_kappa": {"estimate": 0.3, "units": 7},
+      "states_solution_true_f1": {"estimate": 0.5, "units": 3},
+      "executor_role_filled_kappa": {"estimate": 0.696, "units": 3},
+      "executor_role_token_f1": {"estimate": 0.833, "units": 3},
+      "situation_filled_kappa": {"estimate": 0.417, "units": 4},
+      "situation_token_f1": {"estimate": 0.9, "units": 4},
+      "actor_pair_f1": {"estimate": 1.0, "units": 1},
+      "means_end_f1": {"estimate": 0.0, "units": 2},
+      "order_f1": {"estimate": 0.5, "units": 3}
+    },
+    "reported": {
+      "relevance_raw_agreement": 0.8,
+      "relevance_ac1": 0.655,
+      "evidence_scope_ac1": 0.652,
+      "item_matching_f1_any_overlap": 0.941,
+      "actor_pair_f1_end_to_end": 1.0,
+      "means_end_f1_end_to_end": 0.0,
+      "order_f1_end_to_end": 0.333,
+      "order_relation_kappa": 0.0,
+      "improve_kappa_per_value": {"access": 1.0, "comfort": -0.167, "cost": 0.588, "safety": 0.0, "time": 0.72},
+      "actor_type_kappa_per_class": {"worker": 0.588}
+    },
+    "link_prevalence": {"chunks": 5, "a": {"actor_pair": 1, "means_end": 1, "order": 3}, "b": {"actor_pair": 1, "means_end": 1, "order": 3}},
+    "invalid": {"a": {"situation": 1}},
+    "excluded": {"a": [], "b": []}
+  },
+  "en": {
+    "figures": {
+      "relevance_kappa": {"estimate": 0.0, "units": 3},
+      "item_matching_f1": {"estimate": 0.667, "units": 6},
+      "kind_kappa": {"estimate": 1.0, "units": 3},
+      "actor_type_kappa": {"estimate": 1.0, "units": 3},
+      "evidence_scope_kappa": {"estimate": 0.4, "units": 3},
+      "evidence_type_weighted_kappa": {"estimate": 0.8, "units": 3},
+      "job_kind_kappa": {"estimate": 0.0, "units": 1},
+      "job_kind_collapsed_kappa": {"estimate": 0.0, "units": 1},
+      "mode_masi_alpha": {"estimate": 1.0, "units": 2},
+      "improve_masi_alpha": {"estimate": 0.615, "units": 3},
+      "states_solution_kappa": {"estimate": 1.0, "units": 3},
+      "states_solution_true_f1": {"estimate": 1.0, "units": 1},
+      "executor_role_filled_kappa": {"estimate": 1.0, "units": 2},
+      "executor_role_token_f1": {"estimate": 0.833, "units": 2},
+      "situation_filled_kappa": {"estimate": 1.0, "units": 0},
+      "situation_token_f1": {"estimate": null, "units": 0},
+      "actor_pair_f1": {"estimate": 1.0, "units": 1},
+      "means_end_f1": {"estimate": null, "units": 0},
+      "order_f1": {"estimate": 1.0, "units": 1}
+    },
+    "reported": {
+      "relevance_raw_agreement": 0.667,
+      "relevance_ac1": 0.538,
+      "evidence_scope_ac1": 0.556,
+      "item_matching_f1_any_overlap": 0.889,
+      "actor_pair_f1_end_to_end": 1.0,
+      "means_end_f1_end_to_end": null,
+      "order_f1_end_to_end": 1.0,
+      "order_relation_kappa": 1.0,
+      "improve_kappa_per_value": {"cost": 1.0, "environment": 0.0, "safety": 1.0},
+      "actor_type_kappa_per_class": {"worker": 1.0}
+    },
+    "link_prevalence": {"chunks": 3, "a": {"actor_pair": 0, "means_end": 0, "order": 1}, "b": {"actor_pair": 0, "means_end": 0, "order": 1}},
+    "invalid": {},
+    "excluded": {"a": [], "b": ["ch-215"]}
+  }
+}

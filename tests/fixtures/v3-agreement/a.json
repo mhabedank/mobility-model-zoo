@@ -1,0 +1,481 @@
+{
+ "ch-201": {
+  "chunk_id": "ch-201",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 1
+  },
+  "items": [
+   {
+    "actor_type": "individual",
+    "end": 34,
+    "evidence_scope": "single",
+    "evidence_type": "opinion",
+    "executor_role": null,
+    "improve": [
+     "time"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "bus"
+    ],
+    "quote": "Der Bus kommt abends nie pünktlich",
+    "situation": {
+     "end": 20,
+     "start": 14,
+     "text": "abends"
+    },
+    "start": 0,
+    "states_solution": false
+   },
+   {
+    "actor_type": "individual",
+    "end": 81,
+    "evidence_scope": "multiple",
+    "evidence_type": "routine",
+    "executor_role": null,
+    "improve": [
+     "time",
+     "comfort"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "bus"
+    ],
+    "quote": "Ich warte dann oft zwanzig Minuten am Bahnhof",
+    "situation": {
+     "end": 81,
+     "start": 71,
+     "text": "am Bahnhof"
+    },
+    "start": 36,
+    "states_solution": false
+   },
+   {
+    "actor_type": "individual",
+    "end": 110,
+    "evidence_scope": "single",
+    "evidence_type": "opinion",
+    "executor_role": null,
+    "improve": [
+     "time"
+    ],
+    "job_kind": "functional",
+    "kind": "job",
+    "mode": [],
+    "quote": "Ich will schnell nach Hause",
+    "situation": null,
+    "start": 83,
+    "states_solution": false
+   }
+  ],
+  "language": "de",
+  "links": [
+   {
+    "from": 0,
+    "relation": "before",
+    "to": 1
+   }
+  ],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-202": {
+  "chunk_id": "ch-202",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [
+   {
+    "actor_type": "individual",
+    "end": 30,
+    "evidence_scope": "single",
+    "evidence_type": "opinion",
+    "executor_role": null,
+    "improve": [
+     "cost"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [],
+    "quote": "Die Tickets sind viel zu teuer",
+    "situation": null,
+    "start": 0,
+    "states_solution": false
+   },
+   {
+    "actor_type": "individual",
+    "end": 116,
+    "evidence_scope": "multiple",
+    "evidence_type": "routine",
+    "executor_role": null,
+    "improve": [],
+    "job_kind": "functional",
+    "kind": "job",
+    "mode": [
+     "car"
+    ],
+    "quote": "Wir fahren deshalb lieber mit dem eigenen Auto in die Stadt",
+    "situation": null,
+    "start": 57,
+    "states_solution": true
+   }
+  ],
+  "language": "de",
+  "links": [
+   {
+    "from": 0,
+    "relation": "before",
+    "to": 1
+   }
+  ],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-203": {
+  "chunk_id": "ch-203",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [],
+  "language": "de",
+  "links": [],
+  "passes": {},
+  "relevant": false
+ },
+ "ch-204": {
+  "chunk_id": "ch-204",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [],
+  "language": "de",
+  "links": [],
+  "passes": {},
+  "relevant": false
+ },
+ "ch-205": {
+  "chunk_id": "ch-205",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [
+   {
+    "actor_type": "worker",
+    "end": 70,
+    "evidence_scope": "multiple",
+    "evidence_type": "routine",
+    "executor_role": {
+     "end": 13,
+     "start": 4,
+     "text": "Paketbote"
+    },
+    "improve": [
+     "access"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "car"
+    ],
+    "quote": "parke ich in zweiter Reihe, weil es keine Ladezonen gibt",
+    "situation": {
+     "end": 40,
+     "start": 24,
+     "text": "in zweiter Reihe"
+    },
+    "start": 14,
+    "states_solution": true
+   },
+   {
+    "actor_type": "individual",
+    "end": 105,
+    "evidence_scope": "single",
+    "evidence_type": "opinion",
+    "executor_role": {
+     "end": 85,
+     "start": 76,
+     "text": "Radfahrer"
+    },
+    "improve": [
+     "safety"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "bicycle"
+    ],
+    "quote": "Die Radfahrer ärgern sich darüber",
+    "situation": null,
+    "start": 72,
+    "states_solution": false
+   },
+   {
+    "actor_type": "worker",
+    "end": 146,
+    "evidence_scope": "single",
+    "evidence_type": "routine",
+    "executor_role": {
+     "end": 13,
+     "start": 4,
+     "text": "Paketbote"
+    },
+    "improve": [
+     "time"
+    ],
+    "job_kind": "functional",
+    "kind": "job",
+    "mode": [
+     "car"
+    ],
+    "quote": "Ich will die Pakete pünktlich zustellen",
+    "situation": null,
+    "start": 107,
+    "states_solution": true
+   }
+  ],
+  "language": "de",
+  "links": [
+   {
+    "from": 0,
+    "relation": "causes",
+    "to": 1
+   },
+   {
+    "from": 0,
+    "relation": "in_order_to",
+    "to": 2
+   },
+   {
+    "from": 0,
+    "relation": "before",
+    "to": 2
+   }
+  ],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-211": {
+  "chunk_id": "ch-211",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [
+   {
+    "actor_type": "individual",
+    "end": 31,
+    "evidence_scope": "single",
+    "evidence_type": "routine",
+    "executor_role": null,
+    "improve": [
+     "time"
+    ],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "train"
+    ],
+    "quote": "The last train leaves at eleven",
+    "situation": null,
+    "start": 0,
+    "states_solution": false
+   },
+   {
+    "actor_type": "individual",
+    "end": 87,
+    "evidence_scope": "single",
+    "evidence_type": "opinion",
+    "executor_role": null,
+    "improve": [
+     "safety"
+    ],
+    "job_kind": "functional",
+    "kind": "job",
+    "mode": [],
+    "quote": "I want to get home safely",
+    "situation": null,
+    "start": 62,
+    "states_solution": false
+   }
+  ],
+  "language": "en",
+  "links": [],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-212": {
+  "chunk_id": "ch-212",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [
+   {
+    "actor_type": "organization",
+    "end": 33,
+    "evidence_scope": "single",
+    "evidence_type": "observation",
+    "executor_role": {
+     "end": 11,
+     "start": 4,
+     "text": "company"
+    },
+    "improve": [
+     "cost"
+    ],
+    "job_kind": null,
+    "kind": "gain",
+    "mode": [
+     "bicycle"
+    ],
+    "quote": "Our company pays for bike leasing",
+    "situation": null,
+    "start": 0,
+    "states_solution": true
+   },
+   {
+    "actor_type": "worker",
+    "end": 69,
+    "evidence_scope": "multiple",
+    "evidence_type": "observation",
+    "executor_role": {
+     "end": 44,
+     "start": 35,
+     "text": "Employees"
+    },
+    "improve": [],
+    "job_kind": null,
+    "kind": "gain",
+    "mode": [
+     "bicycle"
+    ],
+    "quote": "Employees cycle to work more often",
+    "situation": null,
+    "start": 35,
+    "states_solution": false
+   }
+  ],
+  "language": "en",
+  "links": [
+   {
+    "from": 0,
+    "relation": "before",
+    "to": 1
+   }
+  ],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-213": {
+  "chunk_id": "ch-213",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [
+   {
+    "actor_type": "public_sector",
+    "end": 28,
+    "evidence_scope": "single",
+    "evidence_type": "observation",
+    "executor_role": null,
+    "improve": [],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [],
+    "quote": "the bridge is closed",
+    "situation": null,
+    "start": 8,
+    "states_solution": false
+   },
+   {
+    "actor_type": "worker",
+    "end": 65,
+    "evidence_scope": "single",
+    "evidence_type": "observation",
+    "executor_role": null,
+    "improve": [],
+    "job_kind": null,
+    "kind": "pain",
+    "mode": [
+     "truck_van"
+    ],
+    "quote": "delivery vans have to take a detour",
+    "situation": null,
+    "start": 30,
+    "states_solution": false
+   }
+  ],
+  "language": "en",
+  "links": [
+   {
+    "from": 0,
+    "relation": "causes",
+    "to": 1
+   }
+  ],
+  "passes": {},
+  "relevant": true
+ },
+ "ch-214": {
+  "chunk_id": "ch-214",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [],
+  "language": "en",
+  "links": [],
+  "passes": {},
+  "relevant": false
+ },
+ "ch-215": {
+  "chunk_id": "ch-215",
+  "failed_passes": [],
+  "invalid": {
+   "executor_role": 0,
+   "links": 0,
+   "quote": 0,
+   "situation": 0
+  },
+  "items": [],
+  "language": "en",
+  "links": [],
+  "passes": {},
+  "relevant": false
+ }
+}

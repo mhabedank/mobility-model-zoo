@@ -96,7 +96,7 @@ description: "Tasks for feature 025: benchmark pilot-v3"
 
 **Independent test**: hand-made label sets with known agreement give the expected figures to three decimals and the expected outcomes.
 
-- [ ] T021 [P] [US2] Create `tests/fixtures/v3-agreement/`: two reference label sets per language and a `expected.json` with hand-computed values for:
+- [X] T021 [P] [US2] Create `tests/fixtures/v3-agreement/`: two reference label sets per language and a `expected.json` with hand-computed values for:
   - item F1 at token IoU ≥ 0.5 and at any overlap;
   - kappa for kind, actor_type, evidence_scope and states_solution;
   - `states_solution` true-class F1;
@@ -109,8 +109,8 @@ description: "Tasks for feature 025: benchmark pilot-v3"
   - relevance kappa and AC1.
 
   Write the arithmetic in the fixture's `README.md`.
-- [ ] T022 [P] [US2] Write `tests/unit/v3/test_agreement.py` against `tests/fixtures/v3-agreement/expected.json` (SC-002), plus a test that bootstrap intervals resample chunks with the recorded seed.
-- [ ] T023 [P] [US2] Write `tests/unit/v3/test_decision.py` with one case per branch of the brief's `decision` text:
+- [X] T022 [P] [US2] Write `tests/unit/v3/test_v3_agreement.py` against `tests/fixtures/v3-agreement/expected.json` (SC-002), plus a test that bootstrap intervals resample chunks with the recorded seed.
+- [X] T023 [P] [US2] Write `tests/unit/v3/test_v3_decision.py` with one case per branch of the brief's `decision` text:
   - fewer than 30 units gives underpowered, then extend once, then not measured;
   - an estimate below the floor gives not produced;
   - an estimate between floor and threshold gives revise, then a holdout rescore;
@@ -119,25 +119,31 @@ description: "Tasks for feature 025: benchmark pilot-v3"
   - `keep_always_stop` gives pilot stopped for that language only;
   - `per_language` outcomes are independent;
   - `job_kind` collapses to functional against other before it is dropped.
-- [ ] T024 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/agreement.py`:
-  - one-to-one Hungarian matching on token IoU ≥ 0.5, highest IoU first;
+- [X] T024 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/agreement.py`:
+  - one-to-one matching on token IoU ≥ 0.5, highest IoU first (greedy, as the brief says; research R5);
   - kappa and weighted kappa via `metrics.kappa`;
   - in-house Krippendorff's alpha with MASI distance and Gwet's AC1 (research R6);
   - pointer figures;
   - links on matched pairs;
   - `bootstrap_ci` with 2,000 resamples over chunks, per language;
   - output as in data-model.md "Agreement report".
-- [ ] T025 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/decision.py` as a pure function `decide(field, figures, criteria, step) -> outcome` and `decide_all(...)`. It reads the thresholds from `configs/productdev/jtbd/criteria-pilot-v3.yaml` and has no hard-coded thresholds.
-- [ ] T026 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/report.py`, which renders `report.md` from `agreement.json`. The report has:
+- [X] T025 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/decision.py` as a pure function `decide(field, figures, criteria, step) -> outcome` and `decide_all(...)`. It reads the thresholds from `configs/productdev/jtbd/criteria-pilot-v3.yaml` and has no hard-coded thresholds.
+- [X] T026 [US2] Implement `src/mobility_model_zoo/productdev/jtbd/v3/report.py`, which renders `report.md` from `agreement.json`. The report has:
   - a table per language with estimate, interval, units and outcome;
   - the figures that are only reported;
   - link prevalence from the random pilot only;
   - invalid-pointer counts;
   - excluded chunks per pass;
   - the cost per run (FR-013).
-- [ ] T027 [US2] Add `agree --step`, `decide` and `report` to `src/mobility_model_zoo/productdev/jtbd/v3/cli.py`, following `contracts/cli.md`.
+- [X] T027 [US2] Add `agree --step`, `decide` and `report` to `src/mobility_model_zoo/productdev/jtbd/v3/cli.py`, following `contracts/cli.md`.
 
 **Checkpoint**: US2 is done. The agreement step reproduces the hand-computed fixture.
+
+Notes from the implementation:
+
+- Tokens follow the brief (white space, edge punctuation stripped); the first `\w+` tokenizer of T013 was corrected.
+- `LabelRunManifest.split` takes `RunSplit` (adds pilot, enriched, full), so `jtbd label --split pilot` can write its manifest; chunk records keep `Split`.
+- `jtbd v3 decide` writes `decision.json` only. The state change in the contract (pilot_labeled → decided, or → revise) is wired in T033 together with the state machine.
 
 ---
 
@@ -161,7 +167,7 @@ description: "Tasks for feature 025: benchmark pilot-v3"
   - `freeze-criteria` refuses a criteria file that differs from the brief's `pilot_thresholds` (apart from `bootstrap` and `role_words`);
   - a changed chunk, package, schema, instruction file, criteria or budget gives exit 3;
   - `revise` works once only and requires a new package approval.
-- [ ] T033 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/bench.py` (the manifest state machine, `freeze-criteria`, `revise`) and the commands, following `contracts/benchmark-manifest-v3.md`.
+- [ ] T033 [US3] Implement `src/mobility_model_zoo/productdev/jtbd/v3/bench.py` (the manifest state machine, `freeze-criteria`, `revise`) and the commands, following `contracts/benchmark-manifest-v3.md`. Also make `jtbd v3 decide` move the state (pilot_labeled → decided, or → revise), as contracts/cli.md says.
 - [ ] T034 [US3] Propose the `role_words` list (German and English role nouns) in `configs/productdev/jtbd/criteria-pilot-v3.yaml`, used only for sampling and never shown to a labeler.
 - [ ] T035 (owner) The owner approves the `role_words` approximation in a pop-up (plan owner gate 2).
 - [ ] T036 (run) Build the fetch list from the resource index: `zoo catalog query` for German and English mobility sources whose permitted use allows benchmarking and that are not training sources. Target at least 500 usable chunks per language, English first. The owner approves the list before fetching.

@@ -1,7 +1,9 @@
-"""Unicode word tokens with character offsets, and token IoU (feature 025, research R5).
+"""White-space tokens with character offsets, and token IoU (feature 025, research R5).
 
-The brief matches items at token IoU >= 0.5. Tokens are runs of Unicode word characters (`\\w+`), so
-the result does not depend on any model's tokenizer; punctuation is never a token.
+The brief matches items at token IoU >= 0.5: "Tokens are split at white space", after stripping
+punctuation at the edges. A token is a run of non-space characters with its leading and trailing
+non-word characters removed; a run of punctuation only is no token. The result does not depend on any
+model's tokenizer.
 """
 
 from __future__ import annotations
@@ -9,14 +11,20 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-WORD = re.compile(r"\w+")
+RUN = re.compile(r"\S+")
+EDGE = re.compile(r"^\W*(.*?)\W*$", re.S)
 
 Span = tuple[int, int]
 
 
 @lru_cache(maxsize=4096)
 def tokenize(text: str) -> tuple[Span, ...]:
-    return tuple(m.span() for m in WORD.finditer(text))
+    out = []
+    for m in RUN.finditer(text):
+        inner = EDGE.match(m.group())
+        if inner and inner.group(1):
+            out.append((m.start() + inner.start(1), m.start() + inner.end(1)))
+    return tuple(out)
 
 
 def token_set(tokens: tuple[Span, ...], span: Span) -> frozenset[int]:

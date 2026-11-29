@@ -37,6 +37,8 @@ Language = Literal["de", "en"]
 RelevanceIntent = Literal["relevant", "irrelevant", "near_miss"]
 PermittedUses = Literal["benchmark_only", "training_allowed"]
 Split = Literal["main", "holdout", "train"]
+# Label runs of a v3 benchmark (feature 025) also cover its drawn samples; chunk records keep `Split`.
+RunSplit = Literal["main", "holdout", "train", "pilot", "enriched", "full"]
 # teacher: the pilot-recommended teacher labeling a training split; student: a trained model of
 # the task (feature 004). span: outputs written by `jtbd span label`, not by a labeling backend.
 # guideline_writer: writes the text a benchmark's reference models read; never Claude (constitution XI).
@@ -199,7 +201,7 @@ class LabelRunManifest(BaseModel):
     schema_sha256: str
     criteria_sha256: str
     prompt_sha256: str | None = None
-    split: Split
+    split: RunSplit
     started_at: datetime
     finished_at: datetime | None = None
     cost_eur: float = 0.0
