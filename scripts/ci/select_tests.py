@@ -187,6 +187,7 @@ RULES: list[tuple[str, tuple[str, ...]]] = [
             "tests/fixtures/cluster/*",
             "tests/fixtures/rename-hashes.json",
             "tests/helpers.py",
+            "tests/v3_helpers.py",
             "tests/span_helpers.py",
         ),
     ),

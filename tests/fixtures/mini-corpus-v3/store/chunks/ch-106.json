@@ -1,6 +1,6 @@
 {
-  "chunk_id": "c06",
-  "snapshot_id": "snap-v3-c06",
+  "chunk_id": "ch-106",
+  "snapshot_id": "snap-59d7f60d6a37",
   "ranges": [
     [
       0,
@@ -12,7 +12,7 @@
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
-  "region": "UK",
+  "region": "non_EU",
   "country": "GB",
   "language": "en",
   "date": "2026-11-01",

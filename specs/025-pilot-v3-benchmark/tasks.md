@@ -68,7 +68,7 @@ description: "Tasks for feature 025: benchmark pilot-v3"
 
 **Independent test**: on `mini-corpus-v3` with mock backends, `jtbd label` writes raw and parsed files per pass, and every merged output validates. A changed package gives exit 3, an unapproved one exit 7, and a Claude model exit 7.
 
-- [ ] T015 [P] [US1] Write `tests/unit/v3/test_passes.py`. It must cover:
+- [X] T015 [P] [US1] Write `tests/unit/v3/test_passes.py`. It must cover:
   - the prompt for each pass is the package `guideline.md`, then the examples, then `instructions/pass<n>.md`, byte for byte;
   - passes 2 and 3 receive the pass-1 items as a JSON list in the user message;
   - a pointer that is not a verbatim part of the chunk is set to null and counted, with no retry (FR-004);
@@ -76,15 +76,15 @@ description: "Tasks for feature 025: benchmark pilot-v3"
   - raw files are named `raw/<chunk>.p<pass>.a<attempt>.json`, written exclusively and never overwritten;
   - a pass-1 failure excludes the chunk, while a pass-2 or pass-3 failure keeps the earlier passes and records the failed group;
   - a link that breaks a link rule from data-model.md is dropped and counted.
-- [ ] T016 [P] [US1] Write `tests/unit/v3/test_label_v3_runner.py`. On `mini-corpus-v3`:
+- [X] T016 [P] [US1] Write `tests/unit/v3/test_label_v3_runner.py`. On `mini-corpus-v3`:
   - order of checks: the Claude gate exits 7 before the package check; a changed package exits 3; an unapproved package with drafts exits 7;
   - `--split holdout` is refused unless the state is `revise`, and `--split full` unless it is `full_labeling`;
   - the manifest records `passes`, `instructions_sha256`, `labeler_schema_sha256` and `package_manifest_sha256`;
   - the estimate counts 2 calls per chunk plus pass 3.
-- [ ] T017 [US1] Implement `src/mobility_model_zoo/productdev/jtbd/v3/passes.py` with `label_chunk_v3(settings, backend, entry, chunk, run_path)`. It builds the system prompt per pass from package files only, calls `backend.call` per pass with the pass wire schema, validates the answer, locates quotes with `quotes.locate` and pointers with exact search under the nearest-occurrence rule of brief `executor_role.rule`, and merges, then writes `parsed/<chunk>.json` with `invalid` counts.
-- [ ] T018 [US1] Extend `src/mobility_model_zoo/productdev/jtbd/labeling/runner.py`: when `settings.v3` is set, dispatch to `v3.passes.label_chunk_v3`, use a pass-aware `estimate_for`, pass `scope="benchmark:pilot-v3"` to `presend.check_batch` (research R13), and resolve the splits from `samples.json`. The v1 path stays byte-identical, and all existing tests must still pass.
-- [ ] T019 [US1] Detect the language per chunk by code in `src/mobility_model_zoo/productdev/jtbd/v3/passes.py` (FR-001). Reuse the chunk's recorded language, and fall back to a simple stopword ratio for German versus English. Test it in `tests/unit/v3/test_passes.py`.
-- [ ] T020 [US1] Run `UV_NO_SYNC=1 uv run pytest -q tests/unit tests/unit/v3`; everything must be green, including the v1 runner tests.
+- [X] T017 [US1] Implement `src/mobility_model_zoo/productdev/jtbd/v3/passes.py` with `label_chunk_v3(settings, backend, entry, chunk, run_path)`. It builds the system prompt per pass from package files only, calls `backend.call` per pass with the pass wire schema, validates the answer, locates quotes with `quotes.locate` and pointers with exact search under the nearest-occurrence rule of brief `executor_role.rule`, and merges, then writes `parsed/<chunk>.json` with `invalid` counts.
+- [X] T018 [US1] Extend `src/mobility_model_zoo/productdev/jtbd/labeling/runner.py`: when `settings.v3` is set, dispatch to `v3.passes.label_chunk_v3`, use a pass-aware `estimate_for`, pass `scope="benchmark:pilot-v3"` to `presend.check_batch` (research R13), and resolve the splits from `samples.json`. The v1 path stays byte-identical, and all existing tests must still pass.
+- [X] T019 [US1] Detect the language per chunk by code in `src/mobility_model_zoo/productdev/jtbd/v3/passes.py` (FR-001). Reuse the chunk's recorded language, and fall back to a simple stopword ratio for German versus English. Test it in `tests/unit/v3/test_passes.py`.
+- [X] T020 [US1] Run `UV_NO_SYNC=1 uv run pytest -q tests/unit tests/unit/v3`; everything must be green, including the v1 runner tests.
 
 **Checkpoint**: US1 is done. A v3 labeling run works end to end with mocks.
 

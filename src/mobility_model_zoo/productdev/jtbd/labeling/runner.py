@@ -78,6 +78,12 @@ def check_roles(settings: Settings, role: str, entry: ModelEntry) -> None:
 def estimate_for(
     settings: Settings, entry: ModelEntry, n_chunks: int | None = None, split: str = "main"
 ) -> float:
+    if settings.v3:
+        from mobility_model_zoo.productdev.jtbd.v3 import passes
+
+        v3_chunks = passes.chunks_for(settings, split)
+        n = len(v3_chunks) if n_chunks is None else n_chunks
+        return passes.estimate(settings, entry, n, v3_chunks)
     chunks = load_chunks(settings, split)
     n = n_chunks if n_chunks is not None else len(chunks)
     if n == 0:
@@ -162,7 +168,9 @@ def _label_chunk(
     return last_error, spent, versions
 
 
-def _compliance_presend(settings: Settings, entry, backend: str, role: str, chunks) -> dict | None:
+def _compliance_presend(
+    settings: Settings, entry, backend: str, role: str, chunks, scope: str | None = None
+) -> dict | None:
     """Fail-closed checks before any text is sent (feature 006, C-P1 … C-P5)."""
     from mobility_model_zoo.compliance.findings import StageFailed
     from mobility_model_zoo.compliance.presend import check_batch
@@ -180,6 +188,7 @@ def _compliance_presend(settings: Settings, entry, backend: str, role: str, chun
         provider_order=entry.extra.get("provider_order"),
         items=[(c.chunk_id, c.text, c.redaction.patterns_version) for c in chunks],
         current_patterns=PATTERNS_VERSION,
+        scope=scope,
     )
     if findings:
         raise ValidationFailed(
@@ -213,16 +222,28 @@ def label(
         from mobility_model_zoo.productdev.jtbd.span.gates import check_teacher
 
         check_teacher(settings, entry, split, frozen)
-    if split == "holdout" and frozen.get("pilot_state") not in ("revise", "rerun_holdout"):
-        raise ValidationFailed("holdout chunks are locked until the pilot state is `revise`")
-    chunks = load_chunks(settings, split)
+    v3_on = settings.v3 is not None
+    if v3_on:
+        from mobility_model_zoo.productdev.jtbd.v3 import passes
+
+        passes.check_split(settings, split, frozen)
+        chunks = passes.chunks_for(settings, split)
+    else:
+        if split == "holdout" and frozen.get("pilot_state") not in ("revise", "rerun_holdout"):
+            raise ValidationFailed("holdout chunks are locked until the pilot state is `revise`")
+        chunks = load_chunks(settings, split)
     unreviewed = [c.chunk_id for c in chunks if not c.redaction.check_passed]
     if unreviewed:
         raise ValidationFailed(f"chunks without passed redact-check: {unreviewed[:10]}")
-    route = _compliance_presend(settings, entry, backend, role, chunks)
+    scope = f"benchmark:{settings.v3.get('benchmark', settings.benchmark_version)}" if v3_on else None
+    route = _compliance_presend(settings, entry, backend, role, chunks, scope)
 
-    system = build_system_prompt(settings)
-    schema = wire_schema()
+    if v3_on:
+        v3_prompts = passes.prompts(settings)
+        system, schema = None, None
+    else:
+        system = build_system_prompt(settings)
+        schema = wire_schema()
     run_id = run_id_for(role, model_id, split, frozen["hashes"]["guideline"])
     run_path = settings.runs_dir / run_id
     raw_dir, parsed_dir = run_path / "raw", run_path / "parsed"
@@ -275,11 +296,12 @@ def label(
                 structured_output=model.structured_output,
                 max_output_tokens=int(settings.pilot.get("max_output_tokens", 4096)),
                 max_retries=int(settings.pilot.get("max_retries", 2)),
+                **(passes.run_hashes(settings) if v3_on else {}),
             ),
             guideline_sha256=frozen["hashes"]["guideline"],
-            schema_sha256=schema_sha256(),
+            schema_sha256=passes.schema_sha256() if v3_on else schema_sha256(),
             criteria_sha256=frozen["hashes"]["criteria"],
-            prompt_sha256=prompt_sha256(system),
+            prompt_sha256=passes.prompt_sha256(v3_prompts) if v3_on else prompt_sha256(system),
             split=split,
             started_at=datetime.now(UTC),
             license_basis=entry.license_basis,
@@ -299,8 +321,14 @@ def label(
         # version check stay in this thread.
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             futures = {
-                pool.submit(
-                    _label_chunk, model, system, schema, chunk, raw_dir, parsed_dir, retries
+                (
+                    pool.submit(
+                        passes.label_chunk_v3, model, v3_prompts, chunk, raw_dir, parsed_dir, retries
+                    )
+                    if v3_on
+                    else pool.submit(
+                        _label_chunk, model, system, schema, chunk, raw_dir, parsed_dir, retries
+                    )
                 ): chunk
                 for chunk in todo
             }

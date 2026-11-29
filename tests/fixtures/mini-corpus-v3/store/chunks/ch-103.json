@@ -1,20 +1,20 @@
 {
-  "chunk_id": "c05",
-  "snapshot_id": "snap-v3-c05",
+  "chunk_id": "ch-103",
+  "snapshot_id": "snap-ba6fe79562bd",
   "ranges": [
     [
       0,
-      135
+      175
     ]
   ],
-  "text": "Our depot runs night buses. Passengers complain that the app shows no live delays. We want to give them reliable real-time information.",
-  "token_count": 22,
+  "text": "Zuerst bringe ich die Kinder zur Schule, danach fahre ich mit dem Auto zur Arbeit. Ich nehme das Auto, um pünktlich zu sein. Der Stau kostet mich jeden Morgen zwanzig Minuten.",
+  "token_count": 31,
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
-  "region": "UK",
-  "country": "GB",
-  "language": "en",
+  "region": "DACH",
+  "country": "DE",
+  "language": "de",
   "date": "2026-11-01",
   "license": "invented test text",
   "relevance_intent": "relevant",

@@ -1,20 +1,20 @@
 {
-  "chunk_id": "c04",
-  "snapshot_id": "snap-v3-c04",
+  "chunk_id": "ch-107",
+  "snapshot_id": "snap-196564cb3881",
   "ranges": [
     [
       0,
-      129
+      128
     ]
   ],
-  "text": "Als Paketbote parke ich in zweiter Reihe, weil es keine Ladezonen gibt. Die Radfahrer ärgern sich, weil ich den Radweg blockiere.",
-  "token_count": 21,
+  "text": "First I cycle to the station, then I take the train to work. I cycle in order to save money. The train is late almost every day.",
+  "token_count": 27,
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
-  "region": "DACH",
-  "country": "DE",
-  "language": "de",
+  "region": "non_EU",
+  "country": "GB",
+  "language": "en",
   "date": "2026-11-01",
   "license": "invented test text",
   "relevance_intent": "relevant",

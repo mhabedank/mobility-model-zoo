@@ -1,18 +1,18 @@
 {
-  "chunk_id": "c07",
-  "snapshot_id": "snap-v3-c07",
+  "chunk_id": "ch-105",
+  "snapshot_id": "snap-e51c453a44db",
   "ranges": [
     [
       0,
-      128
+      135
     ]
   ],
-  "text": "First I cycle to the station, then I take the train to work. I cycle in order to save money. The train is late almost every day.",
-  "token_count": 27,
+  "text": "Our depot runs night buses. Passengers complain that the app shows no live delays. We want to give them reliable real-time information.",
+  "token_count": 22,
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
-  "region": "UK",
+  "region": "non_EU",
   "country": "GB",
   "language": "en",
   "date": "2026-11-01",

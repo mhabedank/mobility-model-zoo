@@ -1,20 +1,20 @@
 {
-  "chunk_id": "c08",
-  "snapshot_id": "snap-v3-c08",
+  "chunk_id": "ch-101",
+  "snapshot_id": "snap-121f8bd5661f",
   "ranges": [
     [
       0,
-      123
+      130
     ]
   ],
-  "text": "As a delivery driver I double-park because there are no loading bays, and cyclists get angry because I block the bike lane.",
-  "token_count": 22,
+  "text": "Im Dorf fährt der letzte Bus um 18 Uhr. Abends komme ich deshalb nicht mehr nach Hause. Ich wünsche mir einen Bus bis Mitternacht.",
+  "token_count": 24,
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
-  "region": "UK",
-  "country": "GB",
-  "language": "en",
+  "region": "DACH",
+  "country": "DE",
+  "language": "de",
   "date": "2026-11-01",
   "license": "invented test text",
   "relevance_intent": "relevant",

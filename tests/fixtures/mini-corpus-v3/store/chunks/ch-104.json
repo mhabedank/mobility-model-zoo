@@ -1,14 +1,14 @@
 {
-  "chunk_id": "c03",
-  "snapshot_id": "snap-v3-c03",
+  "chunk_id": "ch-104",
+  "snapshot_id": "snap-ff62523e04ae",
   "ranges": [
     [
       0,
-      175
+      129
     ]
   ],
-  "text": "Zuerst bringe ich die Kinder zur Schule, danach fahre ich mit dem Auto zur Arbeit. Ich nehme das Auto, um pünktlich zu sein. Der Stau kostet mich jeden Morgen zwanzig Minuten.",
-  "token_count": 31,
+  "text": "Als Paketbote parke ich in zweiter Reihe, weil es keine Ladezonen gibt. Die Radfahrer ärgern sich, weil ich den Radweg blockiere.",
+  "token_count": 21,
   "split": "main",
   "sub_area": "public_transport_rural",
   "source_type": "transcript",
