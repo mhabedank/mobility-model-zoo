@@ -88,3 +88,9 @@ def test_pool_too_small(tmp_path):
     raw["v3"]["sizes"] = {"pilot": 6, "holdout": 3}
     config.write_text(yaml.safe_dump(raw))
     pilot(config, "v3", "sample", expect=1)
+
+
+def test_one_inflected_role_is_not_two_roles():
+    words = ["Paketbote", "Paketboten", "Radfahrer"]
+    assert sm.role_hits("Die Paketboten parken, weil es eng ist.", words) == {"paketbote"}
+    assert len(sm.role_hits("Paketboten und Radfahrer", words)) == 2

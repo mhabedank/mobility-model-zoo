@@ -126,8 +126,8 @@ role_words:
   # link sub-sample; never shown to a labeler and never used to decide a link. A word counts when a word in
   # the chunk starts with it (case-insensitive), so plural and feminine forms count. `freeze-criteria`
   # refuses the file until the owner's approval is recorded below (owner gate T035).
-  status: proposed
-  approval: null
+  status: approved
+  approval: Martin Habedank (owner), recorded 2026-12-01, pop-up answer "Freigeben" (owner gate T035)
   de: [Fahrgast, Fahrgäste, Pendler, Fahrer, Busfahrer, Autofahrer, Radfahrer, Taxifahrer, Lokführer,
     Fußgänger, Rollstuhlfahrer, Paketbote, Paketboten, Kurier, Lieferant, Spediteur, Disponent, Mitarbeiter,
     Beschäftigte, Kunde, Kundin, Anwohner, Eltern, Schüler, Senioren, Arbeitgeber, Betreiber,

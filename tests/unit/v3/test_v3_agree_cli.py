@@ -51,7 +51,9 @@ def test_pilot_extension_decide_and_report_chain(tmp_path):
         assert not set(data["enriched_extension"]) & set(data["pilot"] + data["holdout"])
     for model in ("mock-a", "mock-b"):
         _label(config, model, "enriched")
-    pilot(config, "v3", "agree", "--step", "extension")
+    out = pilot(config, "v3", "agree", "--step", "extension")
+    links = {k: v["links"] for k, v in out["languages"].items()}
+    assert links == {"de": 6, "en": 6}  # the extension chunks were labeled
     decided = pilot(config, "v3", "decide", "--step", "extension")
     assert decided["state"] == "decided"
     manifest = bench.load_manifest(settings)

@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from mobility_model_zoo.productdev.jtbd.config import Settings, load_settings
 from mobility_model_zoo.productdev.jtbd.corpus.store import load_chunks
-from mobility_model_zoo.productdev.jtbd.errors import UsageError
+from mobility_model_zoo.productdev.jtbd.errors import UsageError, ValidationFailed
 from mobility_model_zoo.productdev.jtbd.jsonio import read_yaml
 from mobility_model_zoo.productdev.jtbd.sources import registry
 
@@ -135,7 +135,11 @@ def check_benchmark_against_training(bench: Settings, training: list[Settings]) 
     for train in training:
         train_ids = {c.snapshot_id for c in load_chunks(train)}
         if not train_ids:
-            continue
+            # Fail closed: an absent store (a fresh clone, a worktree) must not read as "no overlap".
+            raise ValidationFailed(
+                f"no chunks of training dataset {train.benchmark_version} in {train.chunks_dir}; "
+                "the reverse separation check cannot run without them"
+            )
         sources = source_set(train, train_ids)
         for snapshot_id in pool_ids:
             rules = violations(bench, snapshot_id, sources, set())

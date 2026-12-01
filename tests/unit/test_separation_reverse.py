@@ -6,6 +6,7 @@ from span_helpers import make_snapshot, prose, span_train_env, write_train_chunk
 
 from mobility_model_zoo.productdev.jtbd.config import load_settings
 from mobility_model_zoo.productdev.jtbd.corpus import separation
+from mobility_model_zoo.productdev.jtbd.errors import ValidationFailed
 from mobility_model_zoo.productdev.jtbd.sources import registry
 
 BENCH_PAPER = "snap-53d0c1790348"  # used by main chunk ch-005 of the mini corpus
@@ -66,3 +67,9 @@ def test_supersession(env):
     )
     write_train_chunks(train, [(snap, "en", "paper")])
     assert _rules(bench, train)[BENCH_PAPER] == ["supersession"]
+
+
+def test_missing_training_chunks_fail_closed(env):
+    bench, train = env
+    with pytest.raises(ValidationFailed, match="cannot run"):
+        separation.check_benchmark_against_training(bench, [train])

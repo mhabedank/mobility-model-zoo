@@ -49,8 +49,13 @@ def connective_patterns(brief: dict[str, Any]) -> list[tuple[str, str, re.Patter
 
 
 def role_hits(text: str, role_words: list[str]) -> set[str]:
-    """Distinct role words found, each as a word start (so inflected forms count: Paketboten)."""
-    return {w for w in role_words if re.search(rf"(?<!\w){re.escape(w)}", text, re.IGNORECASE)}
+    """Distinct role words found, each as a word start (so inflected forms count: Paketboten).
+
+    A listed word that starts with another listed word that was found is the same role
+    (Paketbote, Paketboten), so one mention never counts as two roles.
+    """
+    found = {w.lower() for w in role_words if re.search(rf"(?<!\w){re.escape(w)}", text, re.IGNORECASE)}
+    return {w for w in found if not any(w != o and w.startswith(o) for o in found)}
 
 
 def find_connective(
