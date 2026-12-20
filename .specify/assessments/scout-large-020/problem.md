@@ -41,7 +41,7 @@ All values are proposals. They count only after the owner has confirmed them in 
 
 - **Time to the list**: hours from the pile of texts to the finished list on one real question. Proposed target: at most half of today's time. (baseline: "a day or more", from memory; to be measured)
 - **Completeness**: share of the needs the owner found by reading everything that are also in the list made with the model. Proposed target: at least 90%. (baseline: unknown)
-- **Time to the first usable result**: days from the go to a trial model the owner can run on their own texts. Proposed target: at most one week. (baseline: more than three weeks since the plan for 0.2.0, without a model)
+- **Time to the first usable result**: days from the start of the trial (after the measurement of step 1) to a trial model the owner can run on their own texts. Proposed target: at most one week. (baseline: more than three weeks since the plan for 0.2.0, without a model)
 - **Cash**: proposed target EUR 0 for the trial. (baseline: EUR 4.05 for 0.1.0)
 - **Short texts**: share of short texts with at least one need by the reference that come back empty. Proposed target: at most 10%. (baseline: unknown; the owner reports "often empty")
 - **Use** (qualitative): the owner uses the model for the next real question without being asked to. (baseline: not used)
