@@ -327,7 +327,7 @@ models:
     family: qwen
     backend: openai_compat
     host: spark
-    base_url: http://10.123.47.52:8000/v1
+    base_url_env: SPARK_VLLM_URL
     quantization: bf16
     license_basis: "Apache-2.0 (Qwen3-4B-Instruct-2507 model card)"
     role: baseline
@@ -337,7 +337,7 @@ models:
     family: qwen
     backend: openai_compat
     host: spark
-    base_url: http://10.123.47.52:8000/v1
+    base_url_env: SPARK_VLLM_URL
     quantization: bf16
     license_basis: "Apache-2.0 (Qwen3-4B-Instruct-2507 model card)"
     role: baseline
@@ -347,7 +347,7 @@ models:
     family: qwen
     backend: openai_compat
     host: spark
-    base_url: http://10.123.47.52:8000/v1
+    base_url_env: SPARK_VLLM_URL
     quantization: bf16
     license_basis: "Apache-2.0 (Qwen3-4B-Instruct-2507 model card)"
     role: baseline

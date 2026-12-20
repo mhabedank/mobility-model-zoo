@@ -19,7 +19,7 @@ Training and serving run on the DGX Spark over SSH, in Docker with the GPU.
 ## Technical Context
 
 - **Orchestration**: the Mac, with `uv run pilot --config configs/spike-v1.yaml ...`. Data lives in `data/spike/`, which is gitignored.
-- **Teacher**: Ollama on the Spark (`http://10.123.47.52:11434`), model `qwen3.6:35b`, with thinking off and schema-constrained output.
+- **Teacher**: Ollama on the Spark (`OLLAMA_HOST`), model `qwen3.6:35b`, with thinking off and schema-constrained output.
 - **Reference**: `claude -p` on the subscription, labeling the evaluation chunks only.
 - **Base model**: `Qwen/Qwen3-4B-Instruct-2507`.
 - **Training**: Ludwig LLM fine-tuning (LoRA) in an NVIDIA PyTorch container on the Spark. The fallback is Hugging Face TRL plus PEFT, used only if Ludwig fails, and recorded as a finding.

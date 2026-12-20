@@ -18,7 +18,7 @@ Every path that ever existed on the two source branches of `mhabedank/mobility-s
 | claude/clever-goldberg-ygio83 | `docs/research/notes/hardware.md` | `topics/security/research/notes/hardware.md` |  |
 | claude/clever-goldberg-ygio83 | `docs/research/notes/threats-and-papers.md` | `topics/security/research/notes/threats-and-papers.md` |  |
 | claude/clever-goldberg-ygio83 | `docs/research/notes/toolchain-and-publishing.md` | `topics/security/research/notes/toolchain-and-publishing.md` |  |
-| claude/clever-goldberg-ygio83 | `docs/roadmap.md` | `topics/security/roadmap.md` |  |
+| claude/clever-goldberg-ygio83 | `docs/roadmap.md` | `topics/security/roadmap.md` | removed 2026-12-20, replaced by `zoo/roadmap/roadmap.yaml` |
 | claude/clever-goldberg-ygio83 | `firmware/components/msml_can_features/CMakeLists.txt` | `firmware/components/can_features/CMakeLists.txt` |  |
 | claude/clever-goldberg-ygio83 | `firmware/components/msml_can_features/include/msml_alarm.h` | `firmware/components/can_features/include/msml_alarm.h` |  |
 | claude/clever-goldberg-ygio83 | `firmware/components/msml_can_features/include/msml_can_features.h` | `firmware/components/can_features/include/msml_can_features.h` |  |
