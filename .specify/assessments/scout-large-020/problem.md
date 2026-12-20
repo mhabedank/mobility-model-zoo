@@ -21,7 +21,9 @@ The maintainer needs a day or more to turn a pile of reviews, forum posts and re
 1. The maintainer gets from a pile of texts to a list of needs with quotes and sources clearly faster than today, without missing more than today.
 2. This holds for the texts they really have: short ones (reviews, forum posts) as well as long ones (reports, studies), in German and in English.
 3. Each need carries what the next steps of the concept ask for: where or when it arises, and whether it is a need or already a solution.
-4. The labels behind the model come from a guideline the owner approved and from models that are not Claude.
+4. The owner holds something usable in their hands after days, not weeks, and can improve it in short rounds.
+5. No paid model is needed to get there.
+6. The labels behind the model come from a guideline the owner approved and from models that are not Claude.
 
 ## Non-Goals
 
@@ -39,12 +41,14 @@ All values are proposals. They count only after the owner has confirmed them in 
 
 - **Time to the list**: hours from the pile of texts to the finished list on one real question. Proposed target: at most half of today's time. (baseline: "a day or more", from memory; to be measured)
 - **Completeness**: share of the needs the owner found by reading everything that are also in the list made with the model. Proposed target: at least 90%. (baseline: unknown)
+- **Time to the first usable result**: days from the go to a trial model the owner can run on their own texts. Proposed target: at most one week. (baseline: more than three weeks since the plan for 0.2.0, without a model)
+- **Cash**: proposed target EUR 0 for the trial. (baseline: EUR 4.05 for 0.1.0)
 - **Short texts**: share of short texts with at least one need by the reference that come back empty. Proposed target: at most 10%. (baseline: unknown; the owner reports "often empty")
 - **Use** (qualitative): the owner uses the model for the next real question without being asked to. (baseline: not used)
 - **Reference**: the two reference models agree on relevance and items in short and in long texts, by the thresholds already approved for guideline v3 (relevance kappa 0.75, item F1 0.60). (baseline: never measured with guideline v3)
 - **Origin**: no label, example or judgment in the model comes from Claude, apart from the approved guideline. (baseline: not met by 0.1.x)
 
-Every figure of agreement is agreement with two models, not accuracy. The first three measures need the owner as the judge; what they mark themselves is a permitted reference, the answers of a chat assistant are not.
+Every figure of agreement is agreement with two models, not accuracy. Time to the list, completeness and use need the owner as the judge; what they mark themselves is a permitted reference, the answers of a chat assistant are not.
 
 ## Cost of Inaction
 

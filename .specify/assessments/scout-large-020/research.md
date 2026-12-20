@@ -113,6 +113,19 @@ Upper bounds for one remote reference at the list price of 2026-11-28, with the 
 - **EUR 25 is enough for the references in every case.** Baselines come on top, at prices not chosen yet.
 - **500 or 600?** 600 was needed because pilot, holdout, extension and the link sample leave nothing for the full benchmark. Without links, 500 per language leave 200 for it even if the extension is drawn (500 − 100 − 100 − 100), and 300 if not. Whether 200 to 300 separate 2 F1 points is decided after the pilot, as the spec says.
 
+### Speed, cost and local models
+
+Added on 2026-12-20 after the owner's question whether open models on the project's own DGX Spark can do the labeling.
+
+- **Money was not the obstacle so far.** The budget ledger records EUR 22.04 for the whole project, EUR 4.05 of it for scout-large 0.1.0. — [source: budget ledger, read 2026-12-20] (confidence: high for what is recorded)
+- **Hosted large models were slower per text than local ones.** Labeling 200 training texts in the spike of September 2026 took 96 s per text with the hosted MiMo V2.6 Pro, and 12 to 20 s with local Qwen models. One request at a time; hosted models can run in parallel. — [source: [spike report](../../../topics/productdev/reports/spike-v2/spike-report.md), throughput table only] (confidence: high)
+- **Two local teachers are already cleared.** For cairn the owner approved GLM-4.7-Flash (MIT) and gpt-oss-120b (Apache-2.0). Both run on the DGX Spark, their licences allow training on the output, and neither belongs to a family of the current references (Qwen, DeepSeek). — [source: decision `D-cairn-022-teacher`, branch of feature 022, not merged] (confidence: high)
+- **A local teacher is no sure thing.** For cairn, GLM-4.7-Flash failed the teacher pilot without reasoning (0.23 against a threshold of 0.60) and passed narrowly with it (0.62). That was a different task. — [source: same decision] (confidence: high)
+- **One round takes about a night.** 600 texts × 2 passes at 20 to 30 s per call are 7 to 10 hours; training 0.1.0 took about 40 minutes. The speed with reasoning on and with the longer guideline v3 is not measured. — [arithmetic from the spike and the recipe] (confidence: medium)
+- **What took the weeks is the order of the work.** From spec to published model, 0.1.0 took six days (2026-10-02 to 2026-10-07). The plan for 0.2.0 dates from 2026-11-27, and after more than three weeks no text has been labeled, because guideline, benchmark and agreement come before the first model. — [source: git history; spec 025] (confidence: high)
+- **Most parts of a first round exist.** 1,100 training texts of 0.1.0 are stored and redacted, guideline v3 is approved, and the code that labels with it is written, on the unmerged branch of spec 025. Missing: the step from the new labels to training rows, and a way for short texts into the corpus. — [source: file count in the training set, branch of spec 025, read 2026-12-20] (confidence: high)
+- **The constitution allows a faster order.** A technical spike may train a model before the agreement pilot and without a frozen benchmark. It needs its own spec with size bounds and a budget; its labels and its model may never be released or reused. All other rules hold: no Claude, references never teach, licences, redaction. — [source: constitution, "Technical Spikes"] (confidence: high)
+
 ### Law
 
 - Plain-language terms that forbid mining count as an opt-out (D6). The question is before the CJEU since 2026-12-17, so D6 stays. — [source: [legal watch](../../../compliance/legal-watch.yaml)] (confidence: high)
@@ -126,6 +139,8 @@ Upper bounds for one remote reference at the list price of 2026-11-28, with the 
 4. **The plan is large and its riskiest part is untested.** Nine phases, ten fields, two kinds of head. No real text has been labeled with guideline v3, and nobody knows whether two references agree on it. cairn got stuck at exactly this point.
 5. **The plan was not made for this need.** It aims at long texts and at a method that is on hold; three of its fields need a third labeling pass and their own sample.
 6. **A gain in F1 is not a gain in time.** No test in the plan measures whether the owner reaches a list of needs faster. I5 asks an outside person, and only for `released`.
+
+7. **Rounds that do not end are a risk of their own.** Earlier spikes lost days to crashes of the training machine and dropped connections. Without a fixed number of rounds a fast trial becomes the next open matter.
 
 ## Gaps & Open Questions
 

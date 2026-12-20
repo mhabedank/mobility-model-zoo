@@ -2,17 +2,20 @@
 
 - **Slug**: scout-large-020
 - **Created**: 2026-12-20
-- **Recommended option**: B, a slim 0.2.0 in four steps with two gates
+- **Recommended option**: B, a slim 0.2.0: first usable, then measured
+- **Revised**: 2026-12-20, after the owner asked for local models and shorter rounds
 
 ## Options
 
-| | A: thresholds only | **B: slim, in steps** | C: as planned | D: pause |
+| | A: thresholds only | **B: slim, usable first** | C: as planned | D: pause |
 |---|---|---|---|---|
 | Faster to the list (goal 1) | a little, untested | yes, tested before the expensive part | untested until the end | no |
 | Short texts (goal 2) | fewer empty results, same blind spots | in benchmark and training | benchmark at best | no |
 | What the concept needs per need (goal 3) | no | situation, solution or need | all ten fields | no |
 | Labels without Claude's guideline (goal 4) | no | yes | yes | no |
+| First usable result | days | days, then a better one per round | months | none |
 | Less cumbersome | yes, with one command | yes, first step | not planned | no |
+| Cash | EUR 0 | EUR 0 until the release, then at most a few euros | up to EUR 25 and more | EUR 0 |
 | Appetite | small (days) | medium (weeks) | large (months) | none |
 
 ### Option A — Thresholds only
@@ -22,24 +25,28 @@
 - **Trade-offs**: helps at once with "often empty" and "too cumbersome". Does nothing about passages the model scores low because it never saw such language. The project can offer the setting but may not recommend a value, because that needs references Principle XI permits. The Claude-written guideline stays behind the model, and sentence splitting stays broken, because both need training.
 - **Rabbit holes**: finding "the right threshold" without a reference; growing the command into an app.
 
-### Option B — Slim 0.2.0 in four steps
+### Option B — Slim 0.2.0, usable first
 
-- **Sketch**: start with what helps now and measure before anything expensive starts. Keep the clean rebuild, bring short texts in, and leave out what the concept does not need.
+- **Sketch**: turn the order around. The owner gets a trial model within days, uses it on a real question and says what is wrong. The benchmark comes when the model has proved useful, and only then.
 
   | Step | What happens | Costs | Stop if |
   |---|---|---|---|
-  | **1. Useful now** | option A, for 0.1.x | days, no training | – |
-  | **2. Stopwatch** | on the next real question the owner writes down the time per part: getting texts, finding passages, writing down, sorting. If step 1 is done, the ranked list of 0.1.x runs beside it | the owner's day, which the question costs anyway | **finding passages takes less than half of the time**: then no finder can halve the total, and 0.2.0 ends here |
-  | **3. Agreement pilot** | the paused spec 025, smaller: short and long texts, no links | at most about EUR 2 and 4 GPU hours per reference for the pilot itself; before it the sources, the open defect T034a and the source class | **relevance or items miss their threshold twice**, as the plan already says |
-  | **4. Training and release** | training labels with short texts in them, retrained control against the new head, sentence splitting fixed, card, release | weeks | the new version does not beat 0.1.3 on the new benchmark in both languages |
+  | **1. Command** | option A for 0.1.x: settable thresholds, documented scores, one command from many texts to one list. The trial model uses the same command | EUR 0, no training | – |
+  | **2. Trial rounds, at most three** | a technical spike: an open model on the project's own DGX Spark labels at most 800 texts per round with the approved guideline v3, short texts included; the existing architecture is trained on them. The owner uses the result on a real question, with a stopwatch for getting texts, finding passages, writing down and sorting | EUR 0; per round about a night of labeling and an hour of training | **finding passages takes less than half of the time**: no finder can halve the total. Or: **after three rounds the owner still prefers the chat assistant** |
+  | **3. Measure and release** | only after a second go: the smaller spec 025, final labels, the retrained control against the new head, sentence splitting, card, release | weeks; EUR 0 with local references, else at most about EUR 6 | **relevance or items miss their threshold twice**; or the new version does not beat 0.1.3 in both languages |
 
-  Steps 2 and 3 do not wait for each other. Step 4 starts only when both have passed.
-- **Appetite**: medium (weeks), with most of it in step 4, after both gates.
-- **Trade-offs**: wins an early answer, an early benefit and a smaller labeling job. Gives up links between needs, and the claim to serve ODI. The result is measured on citizen contributions, not on app reviews, and the card has to say so.
+- **What is still missing for the first round**: the step from labels of guideline v3 to training rows, and the short texts. 1,100 redacted training texts, the guideline and the labeling code exist.
+- **What may change between rounds**: the mix of texts, the teacher and its settings, the thresholds. The owner says what is missing or wrong; no session reads the texts to judge the model.
+- **Local models**: teacher from GLM-4.7-Flash or gpt-oss-120b; a short run on about 20 texts decides by speed and valid output which one starts. For step 3, Qwen 3.8 and the one of the two that did not teach can be the references, so that no text leaves the own network and nothing is paid. That replaces DeepSeek as a reference and needs the owner's word (`D-references-frontier`).
+- **Appetite**: medium (weeks) in total, but small (days) up to the first model the owner can use.
+- **Trade-offs**: wins a result to iterate on, at no cost. Gives up a number that proves the trial model is better; until step 3 there is only the owner's own impression and the count of empty results. Labels and model of the trial may not be released or reused, so step 3 labels again. With a local teacher that costs a night, not money.
 - **Rabbit holes**:
-  - **Almost every citizen contribution states a need.** Kappa for relevance becomes unstable when nearly all texts are relevant, and relevance can stop the whole pilot. Short texts without a need must be in the sample on purpose.
-  - **German long texts** stay scarce: 111 chunks from `pilot-v2` and two papers in the index. Enough for pilot and holdout, not for more.
-  - **English short texts** are not settled; two sources are to be checked.
+  - **Rounds without an end.** Three, then a decision. The trial says whether the owner wants to go on; it never counts as a passed pilot or benchmark.
+  - **A local teacher may be too weak.** For cairn the first attempt failed, and reasoning had to be turned on, which takes longer.
+  - **The machine.** Earlier runs hung or lost the connection. Runs must be able to resume.
+  - **Almost every citizen contribution states a need.** The model must also see short texts without one, or it finds needs everywhere. In step 3, kappa for relevance becomes unstable if nearly all texts are relevant.
+  - **The rule that a teacher shares no family with a reference** holds for the whole registry in the code. cairn uses GLM and gpt-oss as teachers, so making one of them a reference here needs a small change there.
+  - German long texts stay scarce, and English short texts are not settled.
   - Short texts need their own way into the corpus, without the length limit and the four topic words.
 
 ### Option C — 0.2.0 as planned
@@ -58,12 +65,15 @@
 
 ## Recommendation
 
-**Option B.** It takes the stopwatch from D, the quick help from A and the clean rebuild from C, and it puts the two cheapest tests before the expensive part.
+**Option B.** The model misses its purpose today not for lack of a benchmark, but because nobody can use it and improve it in short rounds. B puts the first usable result at the front and the proof behind it.
 
-- Goal 1 and the measure "time to the list": step 2 gives the baseline, and it can end the project for the price of a stopwatch.
-- Goal 2: studies on user feedback show that models do worse on text types they were not trained on. Short texts therefore go into the training data, not only into the benchmark.
-- Goal 3: the two fields the concept needs are in. The rest is measured where that costs nothing, or left out.
-- Goal 4: guideline v3 with its approval stays as it is, byte for byte. Nothing has to be approved again.
+- Goals 1 and 4: after step 2 the owner knows from their own use whether the model saves time. The stopwatch gives the baseline on the way and can end the project early.
+- Goal 2: studies on user feedback show that models do worse on text types they were not trained on. Short texts therefore go into the training data from the first round.
+- Goal 3: the two fields the concept needs are labeled from the first round. The trial model may start without them if that makes it faster.
+- Goal 5: labels from open models on the own machine cost nothing.
+- Goal 6: guideline v3 with its approval stays as it is, byte for byte. Nothing has to be approved again.
+
+The first version of this concept put the agreement pilot before any training. That is the rule for a release, and it stays in step 3. For a trial that is never published the constitution allows the other order.
 
 **Before or after a model for "supports or contradicts a hypothesis"?** Before. The owner named finding needs as the bottleneck, guideline and code for it exist, and a passage has to be found before it can speak for or against anything. For the other idea, existing small models should be measured first. If the stopwatch shows that finding is not the slow part, the order turns around.
 
@@ -83,26 +93,28 @@
 
 This changes a decision of the owner of 2026-11-27, which confirmed all ten fields for 0.2.0.
 
-**The two open decisions of spec 025.** 500 chunks per language are enough once the links are out: pilot, holdout and one extension of 100 each leave 200. The cap of EUR 25 stays; the references need at most about EUR 6 in total.
+**The two open decisions of spec 025.** 500 chunks per language are enough once the links are out: pilot, holdout and one extension of 100 each leave 200. The cap of EUR 25 stays as an upper limit; with local references nothing of it is needed, with DeepSeek at most about EUR 6. Spec 025 stays paused until step 3.
 
 **The questions every model assessment must answer.**
 
 - *Problem and user*: finding needs in German and English mobility texts; first user is the maintainer.
 - *Reference*: a benchmark labeled by two model families that are not Claude, plus the owner's own marks for time and completeness.
 - *Data, licence, usage class*: German citizen contributions under CC BY 4.0 with attribution; English still to be checked; existing training texts. With these the class stays as it is today (commercial use allowed). Texts under CC BY-SA or CC BY-NC stay out of training.
-- *Hardware and budget*: as for the task today, 8 GB RAM, 4 vCPU, no GPU, at most 10 seconds and 4 GB for 9,000 characters. EUR 25 for the benchmark.
-- *Riskiest assumption*: finding the passages is what takes the day. *Cheapest test*: the stopwatch of step 2. Limit, written down before looking: less than half of the total time means stop.
-- *Second riskiest*: two models agree on what a need is in short texts. *Cheapest test*: the pilot of step 3.
+- *Hardware and budget*: as for the task today, 8 GB RAM, 4 vCPU, no GPU, at most 10 seconds and 4 GB for 9,000 characters. EUR 0 for the trial, at most EUR 25 for the benchmark.
+- *Riskiest assumption*: finding the passages is what takes the day. *Cheapest test*: the stopwatch in the first trial round. Limit, written down before looking: less than half of the total time means stop.
+- *Second riskiest*: two models agree on what a need is in short texts. *Cheapest test*: the pilot of step 3. The trial takes this risk on purpose, because it is cheap to repeat.
 
-### Requirement for step 4
+### Requirement for step 3
 
-Sentence splitting must handle dates ("am 05. Oktober"), abbreviations ("z. B.") and lines without punctuation. Training uses the same units, so this comes with the new model version, not before. Whether a text counts as empty must no longer depend on how many sentences it has.
+Sentence splitting must handle dates ("am 05. Oktober"), abbreviations ("z. B.") and lines without punctuation. Training uses the same units, so this comes with the new model version. The trial may already try it. Whether a text counts as empty must no longer depend on how many sentences it has.
 
 ## Out of Scope (for the recommended option)
 
 - Links between needs, `job_kind`, anything only ODI asks for
 - Merging, counting, ranking (`cairn-base`)
 - A second teacher for soft labels
+- Paid models as teachers
+- Publishing anything from the trial
 - Conversation notes as a text type of their own
 - App reviews or Reddit as data of the project
 - An application with a user interface
@@ -112,6 +124,7 @@ Sentence splitting must handle dates ("am 05. Oktober"), abbreviations ("z. B.")
 ## Assumptions to Validate
 
 - Finding passages takes at least half of the time (step 2)
+- A local teacher with guideline v3 gives labels good enough for a useful trial model (step 2)
 - The references agree on relevance and items in short texts (step 3)
 - Citizen contributions are close enough to reviews and forum posts to help there. The benchmark cannot show this; the owner's own use can
 - CC BY holds for the texts of the five CIMT processes; a short question to the authors settles it, and their data pass the usual checks (opt-out, personal data, attribution)

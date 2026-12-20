@@ -41,6 +41,8 @@ Rebuild scout-large, the model that finds jobs, pains and gains with verbatim qu
 | Why did you not use scout-large 0.1.3? | the results were too poor (often empty, or important passages missing), and it was too cumbersome compared with a chat assistant. "The chat is good enough" was offered and not picked. |
 | Which step of the whole process holds you up most today? | finding the needs (offered next to it: getting texts, ordering and counting, checking assumptions) |
 
+After reading the first version of this assessment the owner added: option B sounds good; labels should come from open models that run on the project's own DGX Spark, because paid large models are a worry and slow; and the real obstacle is that it takes days and weeks until there is a result to iterate on.
+
 These are answers from memory, not measurements. The concept asks for a run by hand with the time written down per step; that has not happened.
 
 ## Requirement to carry along
