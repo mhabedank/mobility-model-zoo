@@ -5,7 +5,8 @@
 # Result: data/models/spike-v3b-mlx-8bit (try it with topics/productdev/spike/try_model.py).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-SPARK=${SPARK:-dienstollama@10.123.47.52}
+[ -f .env ] && { set -a; . ./.env; set +a; }
+SPARK=${SPARK:-${SPARK_HOST:?set SPARK_HOST=user@host in .env}}
 ADAPTER=data/models/spike-v3b-adapter
 MERGED=data/models/spike-v3b-merged
 OUT=data/models/spike-v3b-mlx-8bit

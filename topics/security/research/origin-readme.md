@@ -29,7 +29,6 @@ security sensor → IdsM / Security Event Memory → vehicle SOC.
 | [03 – Datasets](03-datasets.md) | Public data, licences, suitability for Hugging Face |
 | [04 – Hardware](04-hardware.md) | Processors and boards, CAN connection, lab setup |
 | [05 – Toolchain & publishing](05-toolchain-and-publishing.md) | Training → quantisation → MCU → Hugging Face |
-| [Roadmap](../roadmap.md) | Low-hanging fruits, order of the models, open decisions |
 
 ## Licence
 

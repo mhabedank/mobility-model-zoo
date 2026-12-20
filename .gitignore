@@ -10,6 +10,9 @@ firmware/bench/.pio/
 firmware/picket-forest/c/generated/*_model.h
 firmware/picket-forest/c/generated/test_vectors.h
 
+# Post and design drafts are kept outside the repository
+/drafts/
+
 # Python
 __pycache__/
 *.pyc

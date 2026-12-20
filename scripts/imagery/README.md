@@ -5,8 +5,8 @@ image lives in its record under `zoo/site/images/<id>/image.yaml`; the art direc
 series file `zoo/site/images/series/siebdruck.yaml`. This directory holds the generator and its
 container. Nothing here is part of the package, and `zoo site build` never needs it.
 
-Hardware: the DGX Spark (`cst-ai-02`, GB10, reached over the VPN; see the project's `.env`
-`SPARK_HOST`). A developer machine with a CUDA GPU works too; the record then says
+Hardware: the DGX Spark (GB10), reached over the network as `SPARK_HOST=user@host` from the
+project's `.env`. A developer machine with a CUDA GPU works too; the record then says
 `hardware: dev-machine`.
 
 ## 1. Build the container (once)
@@ -54,7 +54,7 @@ On the developer machine, with the round copied back:
 
 ```bash
 uv sync --extra release --extra images
-rsync -a dienstollama@10.123.47.52:zoo-imagery/rounds/1/ ~/zoo-imagery/rounds/1/
+rsync -a "$SPARK_HOST":zoo-imagery/rounds/1/ ~/zoo-imagery/rounds/1/
 uv run zoo site images triage ~/zoo-imagery/rounds/1      # faces, text, style, duplicates → sheet.html
 open ~/zoo-imagery/rounds/1/sheet.html                      # the owner picks by number
 uv run zoo site images pick ~/zoo-imagery/rounds/1 --dry-run

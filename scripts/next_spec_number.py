@@ -7,7 +7,8 @@
 specs/ on main alone hands out numbers twice: a spec that is not merged yet lives only on its own
 branch or in another worktree, and some branches carry a number without a folder under specs/. So
 this reads the specs/ folder of every local and remote branch and of every worktree (committed or
-not), and the numbers in branch names (`025-page-tint`, `claude/025-pilot-v3`).
+not), the numbers in branch names (`025-page-tint`, `claude/025-pilot-v3`), and the branch names in
+the titles of merged pull requests, so that a number stays taken after its branch is deleted.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import sys
 from pathlib import Path
 
 NUMBERED = re.compile(r"^(\d{3})-.+")
+MERGED = re.compile(r"^Merge pull request (#\d+) from \S+?/(\S+)$")
 
 
 def git(root: Path, *args: str) -> str:
@@ -41,6 +43,9 @@ def numbers_in_use(root: Path) -> dict[str, dict[str, str]]:
         for path in git(root, "ls-tree", "-d", "--name-only", ref, "specs/").splitlines():
             add(path.removeprefix("specs/"), f"specs/ on {short}")
         add(short.rsplit("/", 1)[-1], f"branch {short}")
+    for title in git(root, "log", "--all", "--merges", "--format=%s").splitlines():
+        if m := MERGED.match(title):
+            add(m.group(2).rsplit("/", 1)[-1], f"merged pull request {m.group(1)}")
     for line in git(root, "worktree", "list", "--porcelain").splitlines():
         if line.startswith("worktree "):
             tree = Path(line.removeprefix("worktree "))

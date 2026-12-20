@@ -9,7 +9,8 @@
 # Fetch:    rsync -a $SPARK:topics/productdev/spike/span/models/<name> data/models/
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-SPARK=${SPARK:-dienstollama@10.123.47.52}
+[ -f .env ] && { set -a; . ./.env; set +a; }
+SPARK=${SPARK:-${SPARK_HOST:?set SPARK_HOST=user@host in .env}}
 NAME=$1 ROWS=$2 ENCODER=$3 LR=$4 EPOCHS=$5 EXTRA=${6:-}
 
 ssh "$SPARK" mkdir -p topics/productdev/spike/span/models
