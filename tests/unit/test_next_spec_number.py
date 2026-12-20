@@ -74,6 +74,17 @@ def test_gaps_are_not_filled_and_other_names_are_ignored(repo):
     assert numbers.next_number(repo) == "013"
 
 
+def test_number_of_a_merged_and_deleted_branch_stays_taken(repo):
+    git(repo, "switch", "-q", "-c", "claude/014-no-folder")
+    git(repo, "commit", "-q", "--allow-empty", "-m", "work")
+    git(repo, "switch", "-q", "main")
+    title = "Merge pull request #7 from owner/claude/014-no-folder"
+    git(repo, "merge", "-q", "--no-ff", "-m", title, "claude/014-no-folder")
+    git(repo, "branch", "-D", "claude/014-no-folder")
+    assert numbers.next_number(repo) == "015"
+    assert numbers.numbers_in_use(repo)["014"] == {"014-no-folder": "merged pull request #7"}
+
+
 def test_list_shows_both_names_of_a_number_used_twice(repo, capsys):
     git(repo, "branch", "001-second-use")
     assert numbers.main(["--list", "--no-fetch", "--root", str(repo)]) == 0
