@@ -68,10 +68,11 @@ decisions:
 - id: D6
   date: '2026-10-08'
   decision: Plain-language terms of service that prohibit mining count as an opt-out.
-  rationale: Conservative reading until the BGH decides I ZR 281/25 (LAION).
+  rationale: Conservative reading until the question in I ZR 281/25 (LAION) is decided. On 2026-12-17 the BGH
+    referred it to the CJEU, so it stays open (reviewed 2026-12-20).
   scope:
   - check C-F6
-  review_by: '2026-12-31'
+  review_by: '2027-04-08'
   decided_by: Martin Habedank
 - id: D7
   date: '2026-10-08'
