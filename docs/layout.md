@@ -3,12 +3,15 @@
 One rule: **the top level holds only what all topics share; everything that belongs to one topic and is not package code or configuration lives in `topics/<topic>/`.** One topic is one Hugging Face collection and one folder.
 
 ```text
+CLAUDE.md                        rules for Claude Code sessions; roles in docs/sessions/
+.claude/                         skills and hooks of the development workflow
+.specify/                        Spec Kit: constitution (memory/), extensions, ideas (assessments/), bugs (bugs/)
 compliance/                      shared compliance register (controller, routes, decisions, requests, legal watch, lists)
 configs/<topic>/<task>/          configuration of each task
-docs/                            shared guides (adding a model, layout, compliance, edge bench)
+docs/                            shared guides (adding a model, layout, compliance, edge bench), sessions/, process.md
 firmware/                        microcontroller firmware: bench/ (HIL bench), components/, per-model builds
 hil/                             board inventory and targets of the hardware-in-the-loop bench
-scripts/                         shared scripts (HF org avatar, cloud setup, history import)
+scripts/                         shared scripts (HF org avatar, cloud setup, history import, session titles, spec numbers)
 specs/NNN-feature/               feature specs, plans, tasks
 src/mobility_model_zoo/          the package: release/, compliance/, datasets/, catalog/, edge/, <topic>/<task>/
 tests/                           tests
