@@ -1,43 +1,28 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 3.1.0 → 3.2.0
-Bump rationale: MINOR. Owner decision of 2026-11-27 (scout-large 0.2.0, guideline v3 brief, in
-chat, choice "Constitution 3.2.0"): the carve-out of 3.1.0 is widened from benchmark reference
-labelers to the teacher that labels a training dataset. Claude may draft the guideline, its
-fictional worked examples and the task instructions of one package that both read, on the same
-condition of a recorded owner approval (who, when, sha256 per file) before any labeling run.
-Owner's rationale: the ban exists to rule out distillation; a guideline that says what to look
-for is not distillation as long as every label and training row comes from a non-Claude model.
-Guidance is expanded; nothing compliant under 3.1.0 becomes non-compliant.
+Version change: 3.2.0 → 3.3.0
+Bump rationale: MINOR. Owner's direction of 2026-12-20: the zoo keeps maintaining all topics, but
+work goes first to the models for product development. The wording is a proposal and takes effect
+when the owner merges it. A section is added; nothing compliant under 3.2.0 becomes non-compliant,
+because entries already on the roadmap keep their place until the owner re-plans them.
 
-Modified principles:
-- XI. No Claude in Model Learning or Extraction: the bullet "Owner-approved labeling guideline"
-  names the teacher, requires the approval check for teacher runs too, and lists what the
-  carve-out never covers; the rationale explains why the teacher case is not distillation.
+Added sections:
+- Topic Focus: active and maintained topics, what may be started in each, and how the focus changes.
 
-Modified sections:
-- Development Workflow & Quality Gates: the release gate accepts an owner-approved labeling
-  guideline read by a dataset's teacher. The gate before a labeling run is unchanged in wording
-  and now applies to teacher runs with a Claude-drafted package.
+Modified principles: none. Modified sections: none. Removed sections: none.
 
-Added sections: none. Removed sections: none.
-
-Templates reviewed (not modified; they read the constitution at runtime and quote none of the
-changed rules):
-- .specify/templates/plan-template.md ✅
-- .specify/templates/spec-template.md ✅
-- .specify/templates/tasks-template.md ✅
+Templates: no change needed; they read the constitution at run time.
 
 Follow-up (outside this amendment):
-- `jtbd label --role teacher` MUST refuse a guideline package without a valid owner approval or
-  with a changed file, like the reference runs (span-train-v2 of scout-large 0.2.0, roadmap
-  phase 4).
-- Guideline v3 brief (topics/productdev/guideline/scout-v3): Claude may now draft its content,
-  starting with the mobility definition built from the owner's four chosen sources.
+- The owner decides at the pace review of 2026-Q4 what happens to the open roadmap entries of
+  `security` and `condition-monitoring`.
+- Still open from 3.2.0: `jtbd label --role teacher` MUST refuse a guideline package without a valid
+  owner approval or with a changed file, like the reference runs (scout-large 0.2.0, phase 4).
 
-Previous reports: 3.0.0 → 3.1.0 (MINOR, 2026-10-14, feature 018)
-let Claude draft the labeling guideline of benchmark reference labelers under recorded owner
+Previous reports: 3.1.0 → 3.2.0 (MINOR, 2026-11-27) widened the carve-out of Principle XI to the
+teacher that labels a training dataset, under the same recorded owner approval; 3.0.0 → 3.1.0
+(MINOR, 2026-10-14, feature 018) let Claude draft the labeling guideline of benchmark reference labelers under recorded owner
 approval; 2.3.0 → 3.0.0 (MAJOR, 2026-10-13) added Principle XI (total Claude ban for AI
 learning and extraction, existing Claude reference labels kept); 2.2.0 → 2.3.0 (MINOR, 2026-10-12)
 added Roadmap and Delivery Pace and its gate; 2.1.0 → 2.2.0 (MINOR, 2026-10-10, feature 010)
@@ -406,6 +391,26 @@ Keeping the first planned horizon fixed and counting only published releases mak
 measurable, and basing each new plan on the measured pace keeps the roadmap neither timid nor
 wishful.
 
+## Topic Focus
+
+- Every topic is either active or maintained. Active: `productdev`. Maintained: `security` and
+  `condition-monitoring`.
+- New models MUST be started only in an active topic. Work on an active topic comes first when both
+  compete for the owner's time.
+- In a maintained topic, published models MUST stay usable and honest: faults are fixed, model
+  cards, compliance records and licences are kept up to date, and measurements of published models
+  MAY be completed. A new model there MUST be recorded as an idea only, until the owner makes the
+  topic active or approves that one model.
+- The focus does not change a roadmap entry by itself. An entry of a maintained topic keeps its
+  place until the owner moves or drops it under "Roadmap and Delivery Pace".
+- The order of work inside an active topic follows the roadmap and the research plans that the owner
+  has approved, not this section.
+- Only the owner changes the focus, by an amendment of this section.
+
+Rationale: A project with one maintainer cannot move three topics forward at once. Naming one active
+topic lets its models get finished, and stating what maintained means protects the users of models
+that are already published.
+
 ## Resources & Cost Discipline
 
 - Resource inventory (as of 2026-10-13; updated by PATCH amendment):
@@ -511,4 +516,4 @@ labeled and walled off from gates and releases stops them from turning into unme
   it touches. Non-compliance blocks the gate in question until it is resolved or justified
   as a documented deviation.
 
-**Version**: 3.2.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-11-27
+**Version**: 3.3.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-12-20
