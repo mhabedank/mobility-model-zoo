@@ -93,7 +93,7 @@ Checks (RM1–RM8 in `zoo roadmap check`, CI and `zoo site build`; RM9 in `zoo s
 | Check | What it guarantees |
 |---|---|
 | RM1 | schema, unique ids |
-| RM2 | agreement with the model registry; every registered unpublished model has an entry |
+| RM2 | agreement with the model registry; every registered unpublished model has an entry, open or dropped with a reason |
 | RM3 | text rules |
 | RM4 | horizons, moves, at most six open entries per horizon |
 | RM5 | `planned` unchanged since the entry was added (git history) |

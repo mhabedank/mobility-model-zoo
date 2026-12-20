@@ -159,7 +159,7 @@ The owner shares the roadmap link on LinkedIn or Mastodon. The preview shows the
 **Consistency with the registry**
 
 - **FR-018**: The build MUST fail when a registered, unpublished model has no roadmap entry; when an `update` entry names a model that is not published; when a horizon that has ended still holds an entry that is neither delivered, moved nor dropped; when an entry's first planned horizon differs from the one it had when it was added; when an update entry names a delivering release that is not published; when the horizons are rolled forward without a pace review of the closed quarter; when the roadmap date is more than 100 days old; or when a horizon exceeds the limit of FR-006. Each failure MUST name the entry or model and what to change.
-- **FR-019**: Registered, unpublished models MUST keep appearing as upcoming (feature 008, FR-003); after this feature, they appear through their roadmap entry, so there is one list of upcoming models, not two.
+- **FR-019**: Registered, unpublished models MUST keep appearing as upcoming (feature 008, FR-003); after this feature, they appear through their roadmap entry, so there is one list of upcoming models, not two. A model whose entry the owner dropped is not upcoming and does not appear (amended 2026-12-20).
 
 **Quality bar shared with the rest of the site**
 

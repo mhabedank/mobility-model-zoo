@@ -39,7 +39,7 @@ Each on a scratch copy of the repository, then `uv run zoo roadmap check`:
 
 | Fault | Expected finding |
 |---|---|
-| delete the `pace-cnn` entry | `RM2 … pace-cnn is registered and unpublished but has no open entry` |
+| delete the `pace-cnn` entry | `RM2 … pace-cnn is registered and unpublished but has no entry` |
 | add a seventh open entry to `2026-Q4` | `RM4 … 2026-Q4 holds 7 open entries, limit 6` |
 | `text` with "2x faster" | `RM3 … literal number` |
 | change `planned` of `hum-bearing` to `2027-Q1..Q2` and commit | `RM5 hum-bearing: planned was 2026-Q4 when the entry was added` |

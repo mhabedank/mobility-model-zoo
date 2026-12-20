@@ -27,7 +27,7 @@ def test_check_fails_with_a_finding(site_env, monkeypatch):
     )
     result = run(site_env, monkeypatch, "check")
     assert result.exit_code != 0
-    assert "RM2 picket-forest: registered and unpublished, but has no open entry" in result.output
+    assert "RM2 picket-forest: registered and unpublished, but has no entry" in result.output
 
 
 def test_pace_refuses_an_open_quarter(site_env, monkeypatch):
