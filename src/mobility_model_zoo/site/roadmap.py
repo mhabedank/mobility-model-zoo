@@ -262,16 +262,13 @@ def check_registry(reg: Registry, record: dict[str, Any]) -> list[str]:
         if e["kind"] == "update" and model in names and state(reg, e) == "open":
             if not reg.published_versions(model):
                 errors.append(f"{where}: update of {model}, which has no published version")
-    covered = {
-        e["model"]
-        for e in record["entries"]
-        if e.get("model") and e["kind"] != "update" and not e.get("dropped")
-    }
+    # A dropped entry counts: it is a recorded decision with a reason, not a forgotten model.
+    covered = {e["model"] for e in record["entries"] if e.get("model") and e["kind"] != "update"}
     for name in sorted(names):
         if is_sandbox(reg, name) or reg.published_versions(name):
             continue
         if name not in covered:
-            errors.append(f"RM2 {name}: registered and unpublished, but has no open entry")
+            errors.append(f"RM2 {name}: registered and unpublished, but has no entry")
     return errors
 
 

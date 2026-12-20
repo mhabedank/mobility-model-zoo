@@ -100,6 +100,15 @@ def test_usage_label(site_env):
 
 
 # ---- RM2 --------------------------------------------------------------------------------------
+def test_rm2_dropped_entry_covers_a_registered_model(site_env):
+    """Dropping is a recorded decision; only a model without any entry is forgotten."""
+
+    def drop(r):
+        entry(r, "picket-forest")["dropped"] = {"date": "2026-11-01", "reason": "Stopped."}
+
+    assert findings(site_env, drop) == []
+
+
 @pytest.mark.parametrize(
     ("fault", "expected"),
     [
