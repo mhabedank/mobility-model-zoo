@@ -43,7 +43,7 @@ Rebuild scout-large, the model that finds jobs, pains and gains with verbatim qu
 
 After reading the first version of this assessment the owner added: option B sounds good; labels should come from open models that run on the project's own DGX Spark, because paid large models are a worry and slow; and the real obstacle is that it takes days and weeks until there is a result to iterate on.
 
-These are answers from memory, not measurements. The concept asks for a run by hand with the time written down per step; that has not happened.
+These are answers from memory, not measurements. The concept asks for a run by hand with the time written down per step; that has not happened. What exists since 2026-12-20 is a look back on one finished market question of the owner (see [research](research.md), "Users & Demand"). It does not replace that run: AI agents had done the analysis, and no time per step was recorded.
 
 ## Requirement to carry along
 

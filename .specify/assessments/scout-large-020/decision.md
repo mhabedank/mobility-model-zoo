@@ -13,7 +13,7 @@ Revised on 2026-12-20, after the owner asked for open models on the project's ow
 
 | Criterion | Rating | Justification |
 |-----------|--------|---------------|
-| Problem validity | adequate | A real step of the concept, done recently, a day or more, called the bottleneck by the owner. From memory, not measured. |
+| Problem validity | adequate | A real step of the concept, done recently, a day or more, called the bottleneck by the owner. From memory, not measured. A look back on one other question of the owner points to other steps; it is one case, done by AI agents and without time per step. |
 | Evidence strength | adequate for steps 1 and 2, weak for step 3 | The causes of empty results are in the code; that models lose quality on unseen text types is published; licences and labeling speed are read from the source. Not known: where the time goes, whether a local teacher is good enough with guideline v3, and whether two references agree on short texts. |
 | Value vs. inaction | adequate | Up to half a day or more per question, and the first block of the path to a product decision. But nothing breaks without it, and how often such a question comes up is not known. |
 | Feasibility / appetite | adequate | Training texts, guideline and labeling code exist; a round is about a night of labeling and an hour of training. Missing are the step from labels to training rows and the way for short texts. Step 3 takes weeks. |

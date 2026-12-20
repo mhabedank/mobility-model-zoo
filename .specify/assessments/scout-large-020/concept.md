@@ -79,7 +79,7 @@
 
 The first version of this concept put the agreement pilot before any training. That is the rule for a release, and it stays in step 3. For a trial that is never published the constitution allows the other order.
 
-**Before or after a model for "supports or contradicts a hypothesis"?** Before. The owner named finding needs as the bottleneck, guideline and code for it exist, and a passage has to be found before it can speak for or against anything. For the other idea, existing small models should be measured first. If the stopwatch shows that finding is not the slow part, the order turns around.
+**Before or after a model for "supports or contradicts a hypothesis"?** Before. The owner named finding needs as the bottleneck, guideline and code for it exist, and a passage has to be found before it can speak for or against anything. For the other idea, existing small models should be measured first. If the stopwatch shows that finding is not the slow part, the step that takes the time decides what comes next. That need not be this idea: the one case looked back on does not support it as the first candidate, and the missing model step there was merging needs across texts, the job of `cairn-base` (see [research](research.md), "Users & Demand").
 
 ### What this answers
 

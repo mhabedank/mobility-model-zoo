@@ -12,6 +12,7 @@ Datasets were looked at through their paper, licence and metadata only. No revie
 - **The published model was not used for it.** The owner gives two reasons: the results were too poor (often empty, or important passages missing), and using it was too cumbersome compared with a chat assistant. They did not say that the chat is good enough. — [source: owner, 2026-12-20] (confidence: high)
 - **The plan answers only the first reason.** The nine phases change labels, training and the head. No phase makes it easier to get from a pile of texts to a list. Today a user installs a Python package and calls `extract()` text by text; the output is JSON. — [source: roadmap; model card; `span/cli.py`] (confidence: high)
 - Professional practice confirms that the step is slow. A study with a market research firm calls finding customer needs "time-consuming and cognitively demanding", and says it slows the time to market. No hours are given. — [source: Timoshenko, Mao and Hauser, arXiv 2503.01870v2] (confidence: high for the statement, no figure)
+- **A look back on one finished question points to other steps.** On 2026-12-20 the process of the concept was applied in retrospect to one market question of the owner. Collecting evidence was not what held it up. Missing were a lasting sheet of hypotheses, thresholds with a consequence, and interviews; of the model steps, the one that merges needs across texts was missing. Three limits: it is one case, it was mostly about market assumptions (pass 1) and not about needs (pass 2), and AI agents had done the analysis, so it says nothing about how long a person needs. How well the agents did is not used here (Principle XI). — [source: private record of the project, 2026-12-20, not public] (confidence: low)
 - No request from outside the project for this version was found in the repository. — [source: repository, public discussions not searched] (confidence: low)
 
 ## Prior Art
@@ -31,7 +32,7 @@ Datasets were looked at through their paper, licence and metadata only. No revie
 
 - **Today's alternative is an AI chat assistant plus reading.** It costs nothing extra and needs no project. What a local model can offer instead: every item is a verbatim quote by construction, the texts stay on the machine, and the same text gives the same result. Whether that saves time is not shown. — [ASSUMPTION for the time; the three properties: model card] (confidence: high for the properties)
 - **Cost of doing nothing.** 0.1.3 stays published, with the provenance note that its labeling guideline was written by Claude. The owner decided that 0.1.x needs no deprecation, and that a clean rebuild replaces the guideline. The decision has no date for the rebuild; it is up for review on 2027-04-14. — [source: [`D-xi-teacher-labels-0.1.x`](../../../compliance/decisions.yaml)] (confidence: high)
-- **The competing idea** is a model that says whether a passage supports or contradicts a hypothesis, the first candidate for a new model in the concept. The owner was offered "checking assumptions" as the bottleneck and chose "finding the needs". — [source: owner, 2026-12-20; [concept](../../../topics/productdev/concept.md)] (confidence: medium)
+- **The competing idea** is a model that says whether a passage supports or contradicts a hypothesis, the first candidate for a new model in the concept. The owner was offered "checking assumptions" as the bottleneck and chose "finding the needs". The look back does not support that idea as the first candidate either; the text of the concept is unchanged. — [source: owner, 2026-12-20; [concept](../../../topics/productdev/concept.md); look back, see "Users & Demand"] (confidence: medium)
 
 ## Data & Constraints
 
@@ -135,13 +136,13 @@ Added on 2026-12-20 after the owner's question whether open models on the projec
 ## Evidence Against the Idea
 
 1. **The owner has the predecessor and does not use it, and better quality removes only one of the two reasons.** If using it stays cumbersome, a better model may stay unused as well.
-2. **The time is remembered, not measured.** The concept asks for a run by hand with the time per step before anything is built. It has not happened.
+2. **The time is remembered, not measured.** The concept asks for a run by hand with the time per step before anything is built. It has not happened; the look back of 2026-12-20 was done on work of AI agents and has no time per step.
 3. **The texts the owner reads most cannot be used for training.** App reviews and Reddit are closed, so 0.2.0 would learn from neighbouring texts, and studies show that this costs quality.
 4. **The plan is large and its riskiest part is untested.** Nine phases, ten fields, two kinds of head. No real text has been labeled with guideline v3, and nobody knows whether two references agree on it. cairn got stuck at exactly this point.
 5. **The plan was not made for this need.** It aims at long texts and at a method that is on hold; three of its fields need a third labeling pass and their own sample.
 6. **A gain in F1 is not a gain in time.** No test in the plan measures whether the owner reaches a list of needs faster. I5 asks an outside person, and only for `released`.
-
 7. **Rounds that do not end are a risk of their own.** Earlier spikes lost days to crashes of the training machine and dropped connections. Without a fixed number of rounds a fast trial becomes the next open matter.
+8. **A faster list may not lead to a faster decision.** In the one case looked back on, the decision did not wait for evidence but for thresholds, a place to keep the hypotheses, and interviews. No extraction model supplies those.
 
 ## Gaps & Open Questions
 
