@@ -214,12 +214,14 @@ decisions:
     or an EU router such as Cortecs, reviewed 2026-10-11) is open. Data: about 2,900 short quotes from public sources
     (parliamentary records, published research interviews, papers, forums), redacted and re-scanned before sending;
     the GDPR transfer risk is judged low. Accepted risks: the consumer terms restrict model development, and the dev
-    labels tune the threshold t_dup; the OpenRouter route has no zero data retention and no recorded DPA.'
+    labels tune the threshold t_dup; the OpenRouter route has no zero data retention and no recorded DPA.
+    Reviewed 2026-12-20: labeling was finished on 2026-10-11 and is not repeated, so both waivers were removed
+    from compliance/waivers.yaml and C-P4 refuses the two routes again. The labels stay frozen in the role they
+    have (constitution, Principle XI, "Existing labels"); no model tuned on them was published. Later benchmark
+    versions are labeled without Claude.'
   scope:
   - benchmark:cluster-v1
-  - compliance/waivers.yaml#W-cluster-v1-claude-cli
-  - compliance/waivers.yaml#W-cluster-v1-gpt-mini
-  review_by: '2026-12-31'
+  review_by: '2027-10-11'
 - id: D-catalog-licences-2026-10
   date: '2026-10-11'
   decision: Four national licences found by the resource index are training_allowed with attribution and go on
