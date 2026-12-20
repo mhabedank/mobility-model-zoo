@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PROJECT_DIR:-.}/scripts/session_title.py\"; [ -f \"$S\" ] || exit 0; exec python3 \"$S\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PROJECT_DIR:-.}/scripts/session_title.py\"; [ -f \"$S\" ] || exit 0; exec python3 \"$S\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PROJECT_DIR:-.}/scripts/session_title.py\"; [ -f \"$S\" ] || exit 0; exec python3 \"$S\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

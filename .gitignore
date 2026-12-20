@@ -10,6 +10,9 @@ firmware/bench/.pio/
 firmware/picket-forest/c/generated/*_model.h
 firmware/picket-forest/c/generated/test_vectors.h
 
+# Post and design drafts are kept outside the repository
+/drafts/
+
 # Python
 __pycache__/
 *.pyc
@@ -35,3 +38,6 @@ Thumbs.db
 # Raw Claude Design export of feature 008 (embeds third-party runtime code); the extracted sources in design/source/ are kept
 /specs/008-zoo-website/design/*.html
 src/mobility_model_zoo/catalog/data/
+
+# Catalog cache of the Spec Kit extensions
+/.specify/extensions/.cache/

@@ -90,6 +90,8 @@ AREAS: dict[str, Area] = {
     "tracking": Area(("tests/tracking", "tests/datasets")),
     # The selector and its fixtures: its tests are a guard every pull request runs (GUARDS).
     "ci-select": Area(()),
+    # Session titles and spec numbers of the development workflow: their tests are guards too.
+    "workflow": Area(()),
     # Covered by the checks every pull request runs (ruff, guards, zoo validate, compliance).
     "docs": Area(()),
 }
@@ -105,6 +107,15 @@ RULES: list[tuple[str, tuple[str, ...]]] = [
     ),
     # Before productdev, which matches tests/unit/*.
     ("ci-select", ("scripts/ci/*", "tests/unit/test_ci_select.py", "tests/fixtures/ci-select/*")),
+    (
+        "workflow",
+        (
+            "scripts/session_title.py",
+            "scripts/next_spec_number.py",
+            "tests/unit/test_session_title.py",
+            "tests/unit/test_next_spec_number.py",
+        ),
+    ),
     (
         "core",
         (
@@ -243,8 +254,10 @@ GUARDS = (
     "tests/unit/test_constitution_version.py",
     "tests/unit/test_docs_english.py",
     "tests/unit/test_import_branch.py",
+    "tests/unit/test_next_spec_number.py",
     "tests/unit/test_no_pilot_commands.py",
     "tests/unit/test_no_spike_imports.py",
+    "tests/unit/test_session_title.py",
     "tests/unit/test_workflow_secrets.py",
 )
 

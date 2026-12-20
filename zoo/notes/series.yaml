@@ -1,0 +1,32 @@
+# The field note series (proof of concept). Parts without a published post show as planned.
+id: mapping-the-mobility-experience
+title: Mapping the mobility experience
+intro: >-
+  Five notes written while trying to build a model that reads customer journeys out of text.
+  Each one ends at the question the next one had to answer.
+parts:
+- part: 1
+  slug: whose-journey
+  title: Whose journey?
+  text: An opportunity without a place is hard to act on, and the first question was not which
+    journey to map but whose.
+- part: 2
+  slug: how-big-is-the-question
+  title: How big is the question?
+  text: Strategic, tactical and operational looked like a second axis. The texts only say what
+    something is for, and pain is felt where it is not caused.
+- part: 3
+  slug: what-follows-what
+  title: What follows what?
+  text: Knowing the place is not knowing the order. Most texts describe one moment, and a
+    transition seen only across texts is a hypothesis, not evidence.
+- part: 4
+  slug: the-gaps
+  title: The gaps
+  text: Three kinds of hole in a map, and why letting a model fill the third one is
+    confabulation with the map's own frame as an alibi.
+- part: 5
+  slug: what-the-map-has-to-earn
+  title: What the map has to earn
+  text: The test is which decision falls out differently. A map is an instrument of
+    exploitation, not exploration.

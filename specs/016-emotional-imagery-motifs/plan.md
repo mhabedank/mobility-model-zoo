@@ -156,7 +156,7 @@ tests/imagery/test_gen_manifest.py   # manifest shape; render skipped without GP
 - **Structural errors in renders** (Principle IV): the final model is non-distilled and each subject gets 4 to 8 seeds; the kill criterion is in the Constitution Check. FLUX.2-dev stays as a stronger, gated fallback (R1).
 - **Detector false positives**: resolved by rendering another seed, never by override (R4).
 - **Dark plate in light mode**: a visual change beyond the owner's request; the owner sees it in the first preview build and can ask for an alternative (R9).
-- **Spark availability**: generation needs the VPN link to `cst-ai-02`; imports and checks do not. The task order keeps generation in one early group.
+- **Spark availability**: generation needs the network link to the Spark; imports and checks do not. The task order keeps generation in one early group.
 - **User test** (SC-001, SC-003): needs five people; can share the session with the pending 008 SC-001 test.
 
 ## Complexity Tracking

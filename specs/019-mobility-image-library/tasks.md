@@ -16,7 +16,7 @@
 
 ## Path Conventions
 
-Single project: package in `src/mobility_model_zoo/`, content in `zoo/`, tests in `tests/`, generator in `scripts/imagery/`. The DGX Spark is `dienstollama@10.123.47.52` over the VPN; rendering happens in the `zoo-flux` container with the work directory `~/zoo-imagery/` (016 README). Round directories: `~/zoo-imagery/rounds/<n>/` on both machines. The 016 renders for calibration are under `~/zoo-imagery/out6/` on the Spark; the rejected night-and-rain and photoreal renders under the earlier `~/zoo-imagery/out*/` directories (identify them by the series name in each `manifest.json`).
+Single project: package in `src/mobility_model_zoo/`, content in `zoo/`, tests in `tests/`, generator in `scripts/imagery/`. The DGX Spark is `$SPARK_HOST` (`.env`); rendering happens in the `zoo-flux` container with the work directory `~/zoo-imagery/` (016 README). Round directories: `~/zoo-imagery/rounds/<n>/` on both machines. The 016 renders for calibration are under `~/zoo-imagery/out6/` on the Spark; the rejected night-and-rain and photoreal renders under the earlier `~/zoo-imagery/out*/` directories (identify them by the series name in each `manifest.json`).
 
 ---
 

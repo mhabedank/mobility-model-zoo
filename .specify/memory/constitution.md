@@ -1,60 +1,37 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 2.3.0 → 3.0.0
-Bump rationale: MAJOR. Owner direction of 2026-10-13: "never use claude as a tool for AI
-learning or extraction. not even in the slightest." Withdraws a permission the constitution gave
-(Claude labeling within the provider's terms, Claude as a benchmark reference labeler) and adds a
-principle that admits no deviation, which changes the general deviation rule. Practice that was
-compliant under 2.3.0 is non-compliant now.
-
-Owner decisions (2026-10-13): total ban (training, teacher, synthetic data, labels, benchmark
-references, judges, selection signals, the task itself, extraction of Claude); existing Claude
-reference labels kept as they are; Claude stays a development assistant whose outputs never become
-model data.
-
-Modified principles:
-- III. Measure Before Optimizing: benchmark labelers exclude Claude.
-- VI. Clean Provenance, Restrictions Carry Over: a teacher is never Claude.
+Version change: 3.2.0 → 3.3.0
+Bump rationale: MINOR. Owner's direction of 2026-12-20: the zoo keeps maintaining all topics, but
+work goes first to the models for product development. The wording is a proposal and takes effect
+when the owner merges it. A section is added; nothing compliant under 3.2.0 becomes non-compliant,
+because entries already on the roadmap keep their place until the owner re-plans them.
 
 Added sections:
-- XI. No Claude in Model Learning or Extraction.
+- Topic Focus: active and maintained topics, what may be started in each, and how the focus changes.
 
-Modified sections:
-- Resources & Cost Discipline: inventory as of 2026-10-13, Claude subscription for development
-  assistance only; cost order and subscription-model rule exclude Claude from data work.
-- Technical Spikes: the Claude ban is listed among the rules spikes are not exempt from.
-- Development Workflow & Quality Gates: release gate checks for Claude-produced inputs; new gate
-  before labeling, data generation and evaluation runs; Principle XI admits no deviation.
+Modified principles: none. Modified sections: none. Removed sections: none.
 
-Removed sections: none.
+Templates: no change needed; they read the constitution at run time.
 
-Previous reports: 2.2.0 → 2.3.0 (MINOR, 2026-10-12) added Roadmap and Delivery Pace and its gate;
-2.1.0 → 2.2.0 (MINOR, 2026-10-10, feature 010) allowed `experimental` releases below production
-readiness; 2.0.0 → 2.1.0 (MINOR, 2026-10-10, feature 011) added the usage class of every model, NC
-models under an NC licence with the suffix `-nc`, restrictions of inputs carrying over and pinned
-third-party models; 1.4.0 → 2.0.0 made tools and budgets per task, replaced the "accuracy" ban by a
-metric naming rule and allowed dataset publication after a redistribution check; 1.3.0 → 1.4.0
-changed model naming to `<name>-<variant>`; 1.2.0 → 1.3.0 made the project the multi-topic
-`mobility-model-zoo`.
+Follow-up (outside this amendment):
+- The owner decides at the pace review of 2026-Q4 what happens to the open roadmap entries of
+  `security` and `condition-monitoring`.
+- Still open from 3.2.0: `jtbd label --role teacher` MUST refuse a guideline package without a valid
+  owner approval or with a changed file, like the reference runs (scout-large 0.2.0, phase 4).
 
-Templates reviewed (not modified; they read the constitution at runtime and quote none of the
-changed rules):
-- .specify/templates/plan-template.md ✅
-- .specify/templates/spec-template.md ✅
-- .specify/templates/tasks-template.md ✅
-
-Follow-up (outside this amendment; code and records now non-compliant):
-- configs/productdev/jtbd/cluster-v1.yaml `reference_models` and topics/productdev/tasks/
-  jtbd-cluster.md name claude-reference: cluster-v1 stays as it is; the next cluster benchmark
-  version and any new labeling run need a second non-Claude family.
-- configs/productdev/jtbd/models.yaml `claude-reference`, labeling backends `claude_cli` and
-  `anthropic_api`: must be blocked for labeling, teacher, judge and data generation roles, with a
-  gate check that fails any run recording a Claude model.
-- compliance/providers.yaml `claude-api` ("future reference labeler") and decision D-claude-api
-  (future Claude reference labels via the API): superseded; record a new decision.
-- zoo check: release gate check that no input behind a model was produced by Claude, apart from
-  the labels Principle XI keeps.
+Previous reports: 3.1.0 → 3.2.0 (MINOR, 2026-11-27) widened the carve-out of Principle XI to the
+teacher that labels a training dataset, under the same recorded owner approval; 3.0.0 → 3.1.0
+(MINOR, 2026-10-14, feature 018) let Claude draft the labeling guideline of benchmark reference labelers under recorded owner
+approval; 2.3.0 → 3.0.0 (MAJOR, 2026-10-13) added Principle XI (total Claude ban for AI
+learning and extraction, existing Claude reference labels kept); 2.2.0 → 2.3.0 (MINOR, 2026-10-12)
+added Roadmap and Delivery Pace and its gate; 2.1.0 → 2.2.0 (MINOR, 2026-10-10, feature 010)
+allowed `experimental` releases below production readiness; 2.0.0 → 2.1.0 (MINOR, 2026-10-10,
+feature 011) added the usage class of every model, NC models under an NC licence with the suffix
+`-nc`, restrictions of inputs carrying over and pinned third-party models; 1.4.0 → 2.0.0 made
+tools and budgets per task, replaced the "accuracy" ban by a metric naming rule and allowed
+dataset publication after a redistribution check; 1.3.0 → 1.4.0 changed model naming to
+`<name>-<variant>`; 1.2.0 → 1.3.0 made the project the multi-topic `mobility-model-zoo`.
 -->
 
 # mobility-model-zoo Constitution
@@ -300,7 +277,8 @@ OpenRouter, Amazon Bedrock, Google Vertex AI).
   - evaluation judgments (model-as-judge), or any signal used for model selection, threshold
     tuning, prompt optimization or the success and kill criteria of an experiment;
   - worked or few-shot examples, gold items or label examples that a model sees as input or
-    learns from.
+    learns from, apart from the fictional worked examples of an owner-approved labeling guideline
+    (see below).
 - Claude MUST NOT perform the task of any model in the zoo (for example extracting jobs, pains,
   gains and actors from source texts, or judging whether two items belong together), not as a
   reference, a baseline, a spike, a one-off test or an example.
@@ -309,8 +287,18 @@ OpenRouter, Amazon Bedrock, Google Vertex AI).
 - Claude MAY be used as a development assistant: writing and reviewing code, specs, plans,
   documentation, model cards, compliance records and resource metadata (for example the URL,
   licence, language and permitted use of a source, without its content). What Claude writes in
-  this role MUST NOT be used as model input data, and Claude MUST NOT read source texts to label
-  or extract items for any model.
+  this role MUST NOT be used as model input data, apart from an owner-approved labeling guideline
+  (see below), and Claude MUST NOT read source texts to label or extract items for any model.
+- Owner-approved labeling guideline (amendment 3.1.0, 2026-10-14; widened by 3.2.0, 2026-11-27):
+  Claude MAY draft the labeling guideline, its fictional worked examples and the task instructions
+  that non-Claude labelers read: the reference labelers of a benchmark and the teacher that labels
+  a training dataset. Before any labeling run uses them, the owner MUST review and explicitly
+  approve them, and the approval (who, when, sha256 of each approved file) MUST be recorded with
+  the benchmark or dataset; every labeling run, teacher runs included, MUST refuse an unapproved
+  package or one that changed after its approval. The carve-out covers only that package. It never
+  covers the items being labeled, which never come from Claude, nor labels, training rows, gold
+  items, synthetic or augmented data, preference data, instructions to a data generator, or
+  anything a model is trained on directly.
 - The ban holds whatever the provider terms, licence, access path, cost, usage class or spike
   status. It admits no deviation (see "Development Workflow & Quality Gates").
 - Every labeling, data generation and evaluation run MUST record the model that produced its
@@ -323,7 +311,12 @@ OpenRouter, Amazon Bedrock, Google Vertex AI).
 
 Rationale: The owner rules out any use of Claude for building or teaching other AI, without
 exception. A narrow carve-out for development work keeps the assistant usable while drawing a
-hard line: nothing Claude writes is ever data a model learns from or is measured against.
+hard line: nothing Claude writes is ever data a model learns from or is measured against. The
+owner-approved labeling guideline is the one place where Claude's drafting reaches a labeler: it
+tells non-Claude references and teachers what to judge, it is reviewed by a person before use, and
+the labels themselves stay Claude-free. Since 3.2.0 this includes the teacher: the guideline says
+what to look for, while every label and every training row comes from a model that is not Claude,
+so no Claude output becomes a distillation target.
 
 ## Project Scope & Iterative Delivery
 
@@ -397,6 +390,26 @@ Rationale: A plan is only useful if the project learns from how far reality depa
 Keeping the first planned horizon fixed and counting only published releases makes the pace
 measurable, and basing each new plan on the measured pace keeps the roadmap neither timid nor
 wishful.
+
+## Topic Focus
+
+- Every topic is either active or maintained. Active: `productdev`. Maintained: `security` and
+  `condition-monitoring`.
+- New models MUST be started only in an active topic. Work on an active topic comes first when both
+  compete for the owner's time.
+- In a maintained topic, published models MUST stay usable and honest: faults are fixed, model
+  cards, compliance records and licences are kept up to date, and measurements of published models
+  MAY be completed. A new model there MUST be recorded as an idea only, until the owner makes the
+  topic active or approves that one model.
+- The focus does not change a roadmap entry by itself. An entry of a maintained topic keeps its
+  place until the owner moves or drops it under "Roadmap and Delivery Pace".
+- The order of work inside an active topic follows the roadmap and the research plans that the owner
+  has approved, not this section.
+- Only the owner changes the focus, by an amendment of this section.
+
+Rationale: A project with one maintainer cannot move three topics forward at once. Naming one active
+topic lets its models get finished, and stating what maintained means protects the users of models
+that are already published.
 
 ## Resources & Cost Discipline
 
@@ -478,9 +491,11 @@ labeled and walled off from gates and releases stops them from turning into unme
   status MUST follow Principle IX: `released` only when the task's success criteria and budgets
   are met, otherwise `experimental` with the unmet criteria on the model card. No training data,
   teacher output or evaluation behind the model was produced by Claude, apart from the existing
-  benchmark labels that Principle XI keeps as they are.
-- Gate before a labeling, data generation or evaluation run: no model in the run is Claude
-  (Principle XI).
+  benchmark labels that Principle XI keeps as they are and an owner-approved labeling guideline
+  read by a benchmark's reference labelers or a dataset's teacher.
+- Gate before a labeling, data generation or evaluation run: no model in the run is Claude, and
+  any Claude-drafted text in its prompt is an owner-approved labeling guideline, unchanged since
+  its approval (Principle XI).
 - Gate before rolling the roadmap forward: the pace review of the closed quarter (see "Roadmap
   and Delivery Pace") MUST be complete, and the new plan MUST state how it uses the measured pace.
 - Any violation of a principle MUST be documented in the plan's complexity or deviation
@@ -501,4 +516,4 @@ labeled and walled off from gates and releases stops them from turning into unme
   it touches. Non-compliance blocks the gate in question until it is resolved or justified
   as a documented deviation.
 
-**Version**: 3.0.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-10-13
+**Version**: 3.3.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-12-20

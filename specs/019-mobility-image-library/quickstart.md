@@ -29,7 +29,7 @@ About 15 minutes. The agent looks at the drafts, rewrites subjects the model mis
 
 ```bash
 python /work/gen.py --series /work/siebdruck.yaml --model final --seeds 4 --out /work/rounds/1
-rsync -a dienstollama@10.123.47.52:zoo-imagery/rounds/1/ ~/zoo-imagery/rounds/1/
+rsync -a "$SPARK_HOST":zoo-imagery/rounds/1/ ~/zoo-imagery/rounds/1/
 uv run zoo site images triage ~/zoo-imagery/rounds/1 --round 1
 open ~/zoo-imagery/rounds/1/sheet.html
 ```
@@ -51,7 +51,7 @@ Expected: one record per numbered pick under `zoo/site/images/<theme>-<subject>/
 ## 5. Second round
 
 ```bash
-scp ~/zoo-imagery/rounds/1/next.txt dienstollama@10.123.47.52:zoo-imagery/rounds/2/next.txt
+scp ~/zoo-imagery/rounds/1/next.txt "$SPARK_HOST":zoo-imagery/rounds/2/next.txt
 python /work/gen.py --series /work/siebdruck.yaml --model final --seeds 4 --seed-base 1000 --out /work/rounds/2
 ```
 

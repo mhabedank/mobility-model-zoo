@@ -60,7 +60,7 @@ by hand and archived.
    3. V2X misbehaviour detector
    4. Signal-level masquerade detection
 
-   Details in the [roadmap](../roadmap.md).
+   What the zoo plans to release is in the [roadmap record](../../../zoo/roadmap/roadmap.yaml).
 
 ## Gaps suited for own contributions
 

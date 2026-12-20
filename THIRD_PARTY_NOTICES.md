@@ -115,9 +115,17 @@ The project website (`zoo site`) bundles these works. They are not part of any m
 
 | Work | Copyright | Licence | Where |
 |---|---|---|---|
-| Figtree 2.002 (variable, Latin subset) | 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) | OFL-1.1 | `src/mobility_model_zoo/site/static/fonts/` |
+| Archivo (variable, Latin subset, axes trimmed) | 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) | OFL-1.1 | `src/mobility_model_zoo/site/static/fonts/` |
 | JetBrains Mono 2.211 (variable, Latin subset) | 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | OFL-1.1 | `src/mobility_model_zoo/site/static/fonts/` |
 | axe-core 4.14.0 (only used by the accessibility check, not deployed) | 2015-2026 Deque Systems, Inc. | MPL-2.0 | `src/mobility_model_zoo/site/checks_vendor/` |
+
+## Development workflow
+
+Files of the spec-driven development workflow in this repository. They are not part of any model, package or website.
+
+| Work | Copyright | Licence | Where |
+|---|---|---|---|
+| Spec Kit, with its extensions `assess` and `bug` (https://github.com/github/spec-kit) | GitHub, Inc. | MIT | `.claude/skills/speckit-*/`, `.specify/` (except `memory/`) |
 
 ## Website imagery
 
@@ -178,6 +186,7 @@ Every image on the website is AI-generated on the project's own hardware (featur
 | Trackside sensor beside the rails with train wheels passing (`zoo/site/images/iot-hot-box-detector/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-15 | CC0-1.0 |
 | Truck cab with a telematics box under the dashboard (`zoo/site/images/iot-telematics-cab/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-15 | CC0-1.0 |
 | Tyre pressure sensor on a wheel valve (`zoo/site/images/iot-tyre-valve-sensor/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-15 | CC0-1.0 |
+| Wide station staircase with figures walking up and down, standing and sitting (`zoo/site/images/model-pace-cnn-stairs/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-21 | CC0-1.0 |
 | Circuit board with a diagnostic plug on a workbench by a window (`zoo/site/images/model-picket-forest-bench/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-14 | CC0-1.0 |
 | Notebook on a train table, an orange train passing the window (`zoo/site/images/model-scout-large-window/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-13 | CC0-1.0 |
 | Camper van on a coastal road above the sea (`zoo/site/images/private-road-camper-coast/`) | Qwen/Qwen-Image-2512 @ 25468b98e327 | 2026-10-14 | CC0-1.0 |

@@ -6,7 +6,7 @@ Each entry gives the decision, the reasons for it, and the alternatives that wer
 
 ## R1 Where the images come from
 
-**Decision**: images are generated on the project's own DGX Spark (`cst-ai-02`, GB10, 128 GB) with open-weights models run through `diffusers` inside a Docker image derived from the NGC PyTorch container that is already on the machine.
+**Decision**: images are generated on the project's own DGX Spark (GB10, 128 GB) with open-weights models run through `diffusers` inside a Docker image derived from the NGC PyTorch container that is already on the machine.
 - **Draft model**: `black-forest-labs/FLUX.2-klein-4B` (Apache-2.0, not gated, 4-step distilled, about 4 s per image). Used to explore subjects and styles.
 - **Final model**: `Qwen/Qwen-Image-2512` (Apache-2.0, not gated, 20B, 50 steps, about a minute per image). Used for every image that ships. Non-distilled models make fewer structural mistakes (rails, reflections, splashes) than distilled ones.
 - Both are cached once in `~/.cache/huggingface` on the Spark. No hosted image API is used.

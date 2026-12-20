@@ -42,6 +42,16 @@ CSS_URL = re.compile(r"""url\(\s*['"]?([^'")]+)['"]?\s*\)|@import\s+['"]([^'"]+)
 # Advertising wording beyond the repository-wide markers of the compliance harness (FUNDING).
 ADVERTISING = re.compile(r"\b(sponsor|donate|donation|hire us|book a call)\b", re.I)
 MAX_PAGE_BYTES, MAX_TOTAL_BYTES = 150_000, 300_000
+# The site-wide total is a guard against creeping growth, not a load-time one: no visitor loads
+# the whole site. Load time is guarded per page by S2 (LCP under Fast 3G), S4 (bytes transferred)
+# and MAX_PAGE_BYTES. Feature 023 raised the total to 320 KB; feature 024 puts it back, because
+# model pages left it (see `grows_with_content`).
+# feature 022: notes grow with every post, so they leave the site-wide total and carry their own
+# budget (research R1 and R2). The stylesheet only they load is budgeted with them.
+MAX_NOTE_BYTES = 40_000
+NOTE_PAGES = re.compile(r"^notes/(index\.html|[^/]+/index\.html)$")
+MODEL_PAGES = re.compile(r"^models/[^/]+/index\.html$")  # feature 024
+NOTE_CSS = "assets/css/notes.css"
 
 
 class Finding(tuple):
@@ -275,9 +285,28 @@ def check_literal_numbers(reg: Registry) -> Iterable[Finding]:
             yield Finding("F2", f"templates/{tpl.relative_to(Path(str(base)))}", f"literal number {n!r}")
 
 
-def check_wording(out: Path) -> Iterable[Finding]:
-    """F3: agreement with reference models is never called accuracy."""
+def ground_truth_models(reg: Registry) -> set[str]:
+    """Models whose latest version is evaluated against ground truth (dataset labels): for them
+    "accuracy" is the honest name of a metric (constitution III, gate rule 10; feature 021)."""
+    found = set()
+    for name in reg.model_names():
+        versions = reg.published_versions(name) or reg.versions(name)
+        if not versions:
+            continue
+        record = reg.record_raw(name, versions[-1])
+        if (record.get("evaluation") or {}).get("reference_kind") == "ground_truth":
+            found.add(name)
+    return found
+
+
+def check_wording(out: Path, reg: Registry | None = None) -> Iterable[Finding]:
+    """F3: agreement with reference models is never called accuracy. Pages of models evaluated
+    against ground truth (`reg` given) may use the word, as their accuracy is against dataset
+    labels."""
+    allowed = tuple(f"models/{n}/" for n in ground_truth_models(reg)) if reg is not None else ()
     for path in pages(out):
+        if allowed and rel(out, path).startswith(allowed):
+            continue
         page = parse(path)
         for chunk in page.text:
             for m in re.finditer(r"\baccuracy\b", chunk, re.I):
@@ -289,6 +318,17 @@ def check_wording(out: Path) -> Iterable[Finding]:
                     rel(out, path),
                     f"uses 'accuracy': …{chunk[max(0, m.start() - 40) : m.end() + 20]}…",
                 )
+
+
+# Numbers that `cards.num` prints in exponent form ({:.4g}), for example 5.503e+04 us.
+EXPONENT_NUMBER = re.compile(r"(?<![\w.,-])\d+(?:\.\d+)?e[+-]\d+(?![\w.])")
+
+
+def card_numbers(card: str) -> set[str]:
+    """Every number printed on a card, including the exponent form of large values (feature 021)."""
+    return {m.group(0) for m in NUMBER.finditer(card)} | {
+        m.group(0) for m in EXPONENT_NUMBER.finditer(card)
+    }
 
 
 def check_card_parity(reg: Registry, out: Path) -> Iterable[Finding]:
@@ -316,7 +356,7 @@ def check_card_parity(reg: Registry, out: Path) -> Iterable[Finding]:
         except Exception as e:  # a registry without compliance data cannot render the full card
             yield Finding("F4", page, f"card could not be rendered: {type(e).__name__}: {e}")
             continue
-        on_card = {m.group(0) for m in NUMBER.finditer(card)}
+        on_card = card_numbers(card)
         for row in rows:
             if row["page"] == page and row["value"] not in on_card:
                 yield Finding("F4", page, f"{row['key']} = {row['value']} is not on the model card")
@@ -433,8 +473,28 @@ def check_branding(site: dict, out: Path) -> Iterable[Finding]:
                 yield Finding("P3", rel(out, path), f"advertising wording {m.group(0)!r}")
 
 
+def is_note(where: str) -> bool:
+    """A page or asset governed by the note budget instead of the site-wide one (feature 022)."""
+    return bool(NOTE_PAGES.match(where)) or where == NOTE_CSS
+
+
+def grows_with_content(where: str) -> bool:
+    """A page the site-wide total cannot govern, because the catalogue adds more of them.
+
+    Feature 022 took the notes out for this reason: they grow with every post. Model pages grow
+    with every model and again with every release, and what makes them heavy is the record
+    itself - the metrics tables and the release history with its change descriptions. Measured at
+    three models they averaged 51 KB, so the eleven on the roadmap would put the total near
+    870 KB and the limit would move every second model, which is not a limit.
+
+    They keep MAX_PAGE_BYTES, which is what a reader actually waits for; the heaviest model page
+    is at 60 KB of 150 KB (feature 024).
+    """
+    return bool(MODEL_PAGES.match(where)) or is_note(where)
+
+
 def check_size(out: Path) -> Iterable[Finding]:
-    """S1: page weight and deferred scripts."""
+    """S1: page weight and deferred scripts, for the pages the site-wide budget still governs."""
     total = sum(
         p.stat().st_size
         for p in out.rglob("*")
@@ -446,16 +506,73 @@ def check_size(out: Path) -> Iterable[Finding]:
         and not rel(out, p).startswith(
             images.ASSETS + "/"
         )  # one page loads only its own (feature 016, S4)
+        and not grows_with_content(rel(out, p))  # N4 (feature 022), S1 per page (024)
     )
     if total > MAX_TOTAL_BYTES:
         yield Finding("S1", "(site)", f"{total} bytes without fonts, more than {MAX_TOTAL_BYTES}")
     for path in pages(out):
         size = path.stat().st_size
-        if size > MAX_PAGE_BYTES:
+        if size > MAX_PAGE_BYTES and not is_note(rel(out, path)):
             yield Finding("S1", rel(out, path), f"{size} bytes, more than {MAX_PAGE_BYTES}")
         for script in parse(path).scripts:
             if script.get("src") and "defer" not in script:
                 yield Finding("S1", rel(out, path), f"script {script['src']} is not deferred")
+
+
+# ---- field notes (feature 022, specs/022-field-notes/contracts/checks.md) ----------------------
+_SVG_PAINT = re.compile(r'\b(fill|stroke|stop-color|color)="([^"]*)"')
+_SVG_BANNED = ("<linearGradient", "<radialGradient", "<pattern", "<image", "<foreignObject", "href=")
+_PAINT_OK = re.compile(r"^(none|currentColor|var\(--[a-z0-9-]+\))$")
+
+
+def check_note_diagrams(reg: Registry) -> Iterable[Finding]:
+    """N3: a drawing takes colour only from the site's tokens, so one file serves both modes."""
+    from mobility_model_zoo.site import notes as note_content
+
+    folder = reg.root / note_content.DIR / note_content.DIAGRAMS
+    for path in sorted(folder.glob("*.svg")) if folder.is_dir() else []:
+        where = f"{note_content.DIR}/{note_content.DIAGRAMS}/{path.name}"
+        svg = path.read_text(encoding="utf-8")
+        for name, value in _SVG_PAINT.findall(svg):
+            if not _PAINT_OK.match(value.strip()):
+                yield Finding("N3", where, f"{name}={value!r} is not a colour token")
+        for banned in _SVG_BANNED:
+            if banned in svg:
+                yield Finding("N3", where, f"contains {banned!r}")
+        for needed in ("<title", "<desc"):
+            if needed not in svg:
+                yield Finding("N3", where, f"has no {needed}> for screen readers")
+
+
+def check_note_series(reg: Registry, out: Path) -> Iterable[Finding]:
+    """N6: a series part is either a published note or marked planned, and never a dead link."""
+    from mobility_model_zoo.site import notes as note_content
+
+    found = note_content.posts(reg.root)
+    overview = note_content.series(reg.root, found)
+    if overview is None:
+        return
+    where = f"{note_content.DIR}/{note_content.SERIES}"
+    for part in overview.get("parts") or []:
+        label = f"part {part.get('part')}"
+        if part.get("published"):
+            target = out / "notes" / (part.get("slug") or "") / "index.html"
+            if not target.is_file():
+                yield Finding("N6", where, f"{label} links to {target.name}, which is not built")
+        elif part.get("href"):
+            yield Finding("N6", where, f"{label} is not published but carries a link")
+        elif not part.get("title") or not part.get("text"):
+            yield Finding("N6", where, f"{label} is planned but says nothing about itself")
+
+
+def check_note_size(out: Path) -> Iterable[Finding]:
+    """N4: a note page is at most MAX_NOTE_BYTES without fonts and images."""
+    for path in pages(out):
+        where = rel(out, path)
+        if NOTE_PAGES.match(where):
+            size = path.stat().st_size
+            if size > MAX_NOTE_BYTES:
+                yield Finding("N4", where, f"{size} bytes, more than {MAX_NOTE_BYTES}")
 
 
 # ---- preview images (feature 012, specs/012-social-preview-images/contracts/checks.md) ---------
@@ -567,6 +684,19 @@ def check_og_layout(out: Path) -> Iterable[Finding]:
                 yield Finding("O2", name, f"{block} lies outside the {og.MARGIN} px margins")
             if block in ("mark", "title") and (x < lo - 0.5 or x + w > hi + 0.5):
                 yield Finding("O2", name, f"{block} lies outside the centre square x {lo}-{hi}")
+        # feature 023: the fitter shrinks the title to the available width, so nothing notices when
+        # a block runs into the one below it. `mark` sits inside `brand` by design; the rest are
+        # siblings and must never meet.
+        siblings = [(b, box) for b, box in layout["boxes"].items() if b != "mark" and box]
+        for i, (first, a) in enumerate(siblings):
+            for second, b in siblings[i + 1 :]:
+                if (
+                    a[0] < b[0] + b[2]
+                    and b[0] < a[0] + a[2]
+                    and a[1] < b[1] + b[3] - 0.5
+                    and b[1] < a[1] + a[3] - 0.5
+                ):
+                    yield Finding("O2", name, f"{first} and {second} overlap")
 
 
 def check_og_parity(reg: Registry, out: Path) -> Iterable[Finding]:
@@ -671,7 +801,10 @@ def check_roadmap_pages(reg: Registry, out: Path) -> Iterable[Finding]:
 
 
 # ---- feature 016: motifs (M1, M2) and images (I1-I3, C1, X1) ----------------------------------
-IMAGE_PAGES = re.compile(r"^(index\.html|models/[^/]+/index\.html|credits/index\.html)$")
+IMAGE_PAGES = re.compile(
+    r"^(index\.html|models/[^/]+/index\.html|credits/index\.html"
+    r"|notes/index\.html|notes/[^/]+/index\.html)$"
+)
 
 
 def check_motifs(reg: Registry) -> Iterable[Finding]:
@@ -821,13 +954,16 @@ def run_checks(
     checks: list[tuple[str, Callable[[], Iterable[Finding]]]] = [
         ("F1", lambda: check_facts(reg, out)),
         ("F2", lambda: check_literal_numbers(reg)),
-        ("F3", lambda: check_wording(out)),
+        ("F3", lambda: check_wording(out, reg)),
         ("F4", lambda: check_card_parity(reg, out)),
         ("L1", lambda: check_links(out)),
         ("L3", lambda: check_legal(site, out, reg.root)),
         ("P1", lambda: check_resources(out)),
         ("P3", lambda: check_branding(site, out)),
         ("S1", lambda: check_size(out)),
+        ("N3", lambda: check_note_diagrams(reg)),
+        ("N4", lambda: check_note_size(out)),
+        ("N6", lambda: check_note_series(reg, out)),
         ("E1", lambda: check_language(out)),
         ("O1", lambda: check_og_files(site, out)),
         ("O2", lambda: check_og_layout(out)),
