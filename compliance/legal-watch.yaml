@@ -5,27 +5,46 @@ items:
   title: BGH I ZR 281/25 (Kneschke v. LAION), machine-readable opt-out under §44b(3) UrhG
   kind: court
   expected: '2026-12-17'
-  review_by: '2026-12-31'
+  review_by: '2027-04-08'
   reviewed_at: null
-  outcome: null
-  affects: [D6, C-F6]
-  source: one law-firm source only; date not confirmed elsewhere
+  outcome: 'No judgment: on 2026-12-17 the BGH stayed the case and referred questions to the CJEU, among them whether
+    an online reservation must be machine-readable and what that means. The question stays open, so D6 stays: plain-language
+    terms that prohibit mining count as an opt-out. The reasons of the order were not published yet on 2026-12-20.
+    Next review: the reasons, the CJEU case number and C-250/25.'
+  affects:
+  - D6
+  - C-F6
+  source: BGH press release 255/2026, https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html
 - id: prodhaftg-2026
   title: German transposition of the Product Liability Directive (EU) 2024/2853
   kind: legislation
   expected: '2026-12-09'
   review_by: '2026-12-23'
-  reviewed_at: null
-  outcome: null
-  affects: [C-G2]
+  reviewed_at: '2026-12-20'
+  outcome: In force since 2026-12-09. Section 2(1) no. 3 excludes free and open-source software developed or supplied
+    outside a business activity from the term product; section 4(1) sentence 3 exempts its maker when others build
+    it into a product. The zoo is free, openly licensed and not monetised, so it stays outside the act. According
+    to the bill's reasoning, a price or the use of personal data beyond security, compatibility and interoperability
+    makes it a business activity. D-contact and C-G2 stay as they are. Review again before any monetisation, before
+    hardware is offered and before a model is released under a licence that is not open source.
+  affects:
+  - C-G2
+  source: BGBl. 2026 I Nr. 321, https://www.recht.bund.de/bgbl/1/2026/321/VO.html; reasoning in BT-Drs. 21/4297
 - id: ai-act-art50-grace
   title: End of the AI Act Art. 50(2) grace period (digital omnibus)
   kind: legislation
   expected: '2026-12-02'
   review_by: '2026-12-16'
-  reviewed_at: null
-  outcome: null
-  affects: [release compliance records]
+  reviewed_at: '2026-12-20'
+  outcome: 'The transition for Art. 50(2) ended on 2026-12-02 (Art. 111(4) as amended); no extension found. It binds
+    providers of systems that generate synthetic audio, image, video or text. No zoo model does that: they classify,
+    score, group or extract verbatim quotes. Release records keep art50_trigger none. The open-source exemption
+    in Art. 2(12) does not cover Art. 50, so a model that generates content would need machine-readable marking.
+    The website images are illustrations and already disclosed as AI-generated. Read in a consolidated reproduction,
+    not in the Official Journal; that extraction is not generation is our reading.'
+  affects:
+  - release compliance records
+  source: https://artificialintelligenceact.eu/article/111/ and https://artificialintelligenceact.eu/article/50/
 - id: gema-openai-appeal
   title: GEMA v OpenAI appeal (LG München I, 11.11.2025), memorisation as reproduction
   kind: court
@@ -33,7 +52,10 @@ items:
   review_by: '2027-01-15'
   reviewed_at: null
   outcome: null
-  affects: [D8, C-D1, C-U2]
+  affects:
+  - D8
+  - C-D1
+  - C-U2
 - id: cjeu-c-250-25
   title: CJEU C-250/25 (Like Company v Google), TDM and reproduction by AI models
   kind: court
@@ -41,7 +63,11 @@ items:
   review_by: '2027-01-15'
   reviewed_at: null
   outcome: null
-  affects: [D5, D6, C-F1, C-U2]
+  affects:
+  - D5
+  - D6
+  - C-F1
+  - C-U2
 - id: gdpr-omnibus-88bis
   title: GDPR digital omnibus Art. 88bis (AI training as legitimate interest)
   kind: legislation
@@ -49,7 +75,9 @@ items:
   review_by: '2027-01-15'
   reviewed_at: null
   outcome: null
-  affects: [D10, docs/compliance/lia-dpia.md]
+  affects:
+  - D10
+  - docs/compliance/lia-dpia.md
 - id: cra-foss-guidance
   title: Final Commission guidance on CRA and free and open-source software, C(2026) 5252
   kind: guidance
@@ -57,7 +85,8 @@ items:
   review_by: '2027-01-15'
   reviewed_at: null
   outcome: null
-  affects: [C-G2]
+  affects:
+  - C-G2
 - id: latombe-appeal
   title: Latombe v Commission (T-553/23), appeal on the EU-US Data Privacy Framework
   kind: court
@@ -65,4 +94,6 @@ items:
   review_by: '2027-01-15'
   reviewed_at: null
   outcome: null
-  affects: [D-routing, compliance/providers.yaml]
+  affects:
+  - D-routing
+  - compliance/providers.yaml
