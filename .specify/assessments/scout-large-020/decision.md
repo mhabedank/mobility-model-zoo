@@ -3,13 +3,13 @@
 - **Slug**: scout-large-020
 - **Decided**: 2026-12-20
 - **Verdict**: go
-- **Owner decision**: go, 2026-12-20
+- **Owner decision**: go, 2026-12-20, for step 1 (the command) and the time measurement; trial training only after the result, step 3 not included
 - **Artifacts reviewed**: intake.md, research.md, problem.md, concept.md
 
 The decision covers option B of the [concept](concept.md), a slim 0.2.0 that is usable first and benchmarked afterwards:
 
 - **Released now: step 1**, the command for 0.1.x and the owner's measurement of where the time goes.
-- **Released on one condition: step 2**, at most three trial rounds. It starts only if finding the passages takes at least half of the measured time.
+- **Released on one condition: step 2**, at most three trial rounds. It starts only if finding the passages takes at least half of the measured time, and it fetches no text before its two preconditions are met (licence and source records, divided sources; see the handoff).
 - **Not released: step 3**, benchmark and release. It needs a second decision by the owner after the trial.
 
 Revised twice on 2026-12-20. First, after the owner asked for open models on the project's own hardware and for shorter rounds; the first version put the agreement pilot before any training. Then the measurement moved from the first trial round to step 1. The owner had the choice to release the trial at once and chose to measure first.
@@ -45,7 +45,7 @@ Why not the others:
 - **Chosen approach**: option B, slim 0.2.0, usable first and measured afterwards.
 - **In scope**:
   - Step 1, for 0.1.x: thresholds the user can set, the score of every sentence documented, one command from many texts to one list with quote, score and source. No recommended value.
-  - Also step 1, done by the owner: one real question without a new model and without an AI chat assistant, with the time for getting texts, finding passages, writing down, and merging and sorting. Only the four times and their shares are recorded here, not the question.
+  - Also step 1, done by the owner: one real question without a new model, with the time for getting texts, finding passages, writing down, and merging and sorting. No Claude at any point and no other AI assistant, because the result is a stop criterion (Principle XI). In daily work the owner also uses an assistant, so finding probably looks slower than it is, and a result just above half is a weak argument for training. Only the four times and their shares are recorded here, not the question.
   - Step 2, only if finding passages takes at least half of the measured time: a technical spike with its own spec, at most three rounds, at most 800 texts each, EUR 0. A local teacher (GLM-4.7-Flash or gpt-oss-120b, whichever does better in speed and valid output on about 20 texts) labels with guideline v3, passes 1 and 2; short texts from the first round; existing architecture; the command of step 1 runs the result. The owner tries each model on a real question, notes the same four times, and judges it by their own reading, not against the output of a chat assistant (Principle XI).
   - Preconditions of step 2, before any text is fetched: (a) the CIMT texts are on record as Principle VI asks, with origin, licence (CC BY-SA 4.0 as the stricter reading until the authors answer), their own source class with a legitimate-interest assessment, opt-out and personal data checks; (b) it is written down which sources the trial uses and which are kept for step 3, because sources used by a spike are barred from the training of a released model.
   - Step 3, after a second go: spec 025, cut down. Short and long texts, reported separately; passes 1 and 2; no links and no link sample; 500 chunks per language; cap of EUR 25 as upper limit; guideline package v3 unchanged. Then final labels, the retrained control against the new head, sentence splitting for dates, abbreviations and lines without punctuation, an empty result that does not depend on the length of the text, card, release.
@@ -68,4 +68,4 @@ Why not the others:
 | **Build** | now: a small spec for the command of step 1. Only after the measurement, and only if it allows the trial: a spike spec for step 2, which takes the labeling code of guideline v3 from the branch of spec 025 and starts with the two preconditions. Spec 025 itself stays paused; before step 3 it is amended (cut links, add short texts, fix T034a, drop the third pass, remove a server address from the branch before any merge) |
 | **Zoo** | put the new scope into the roadmap; note in the roadmap of scout-large and in the opportunity interface that the owner's field list of 2026-11-27 is replaced; decide with the owner on a 0.1.x release with step 1 |
 | **Ideas** | add the result of the measurement to this record and pass it on to Build; look for German long texts and English short texts for the resource index; keep the links between needs and "supports or contradicts a hypothesis" as recorded ideas |
-| **Owner** | now: one real question, read without an AI chat assistant, with the four times written down; a small one is enough. If the trial starts: try each model on a real question and say in one or two sentences what is wrong; the question to the CIMT authors, or the word that a session may draft it |
+| **Owner** | now: one real question, done without Claude or another AI assistant, with the four times written down; a small one is enough. If the trial starts: try each model on a real question and say in one or two sentences what is wrong; the question to the CIMT authors, or the word that a session may draft it |
