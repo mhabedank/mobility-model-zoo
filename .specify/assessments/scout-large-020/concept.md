@@ -32,14 +32,18 @@
   | Step | What happens | Costs | Stop if |
   |---|---|---|---|
   | **1. Command** | option A for 0.1.x: settable thresholds, documented scores, one command from many texts to one list. The trial model uses the same command | EUR 0, no training | – |
-  | **2. Trial rounds, at most three** | a technical spike: an open model on the project's own DGX Spark labels at most 800 texts per round with the approved guideline v3, short texts included; the existing architecture is trained on them. The owner uses the result on a real question, with a stopwatch for getting texts, finding passages, writing down and sorting | EUR 0; per round about a night of labeling and an hour of training | **finding passages takes less than half of the time**: no finder can halve the total. Or: **after three rounds the owner still prefers the chat assistant** |
+  | **2. Trial rounds, at most three** | a technical spike: an open model on the project's own DGX Spark labels at most 800 texts per round with the approved guideline v3, short texts included; the existing architecture is trained on them. The owner uses the result on a real question, with a stopwatch for getting texts, finding passages, writing down and sorting | EUR 0; per round about a night of labeling and an hour of training | **finding passages takes less than half of the time**: no finder can halve the total. Or: **after three rounds the owner does not want to use the model for the next real question** |
   | **3. Measure and release** | only after a second go: the smaller spec 025, final labels, the retrained control against the new head, sentence splitting, card, release | weeks; EUR 0 with local references, else at most about EUR 6 | **relevance or items miss their threshold twice**; or the new version does not beat 0.1.3 in both languages |
 
+- **How the trial is judged**: by the owner's own reading and stopwatch, never against the output of a chat assistant. Principle XI rules out such a comparison as a baseline or a stop criterion.
+- **Before any text is fetched for the trial** (Principle VI applies to a spike in full):
+  - *On record for the CIMT texts*: origin, licence, a source class of its own with a legitimate-interest assessment, opt-out check, removal of personal data, retention. Until the authors answer, the stricter reading counts: CC BY-SA 4.0. That does not block the trial. Both licences allow use and adaptation, and share-alike binds only what is passed on; a trial model never is. The question must be settled before step 3.
+  - *Sources divided*: the code treats every source a spike took texts from as spike data and bars it from the training of a released model. So it is written down first which sources the trial may use and which are kept for training and benchmark in step 3. There is room for it: 87 sources behind the stored texts (18 German) and five CIMT processes, each stored as a source of its own.
 - **What is still missing for the first round**: the step from labels of guideline v3 to training rows, and the short texts. 1,100 redacted training texts, the guideline and the labeling code exist.
 - **What may change between rounds**: the mix of texts, the teacher and its settings, the thresholds. The owner says what is missing or wrong; no session reads the texts to judge the model.
 - **Local models**: teacher from GLM-4.7-Flash or gpt-oss-120b; a short run on about 20 texts decides by speed and valid output which one starts. For step 3, Qwen 3.8 and the one of the two that did not teach can be the references, so that no text leaves the own network and nothing is paid. That replaces DeepSeek as a reference and needs the owner's word (`D-references-frontier`).
 - **Appetite**: medium (weeks) in total, but small (days) up to the first model the owner can use.
-- **Trade-offs**: wins a result to iterate on, at no cost. Gives up a number that proves the trial model is better; until step 3 there is only the owner's own impression and the count of empty results. Labels and model of the trial may not be released or reused, so step 3 labels again. With a local teacher that costs a night, not money.
+- **Trade-offs**: wins a result to iterate on, at no cost. Gives up a number that proves the trial model is better; until step 3 there is only the owner's own impression and the count of empty results. Labels and model of the trial may not be released or reused, and neither may the sources it used. Step 3 labels texts from the sources kept for it. With a local teacher that costs a night, not money, but there are fewer texts for both.
 - **Rabbit holes**:
   - **Rounds without an end.** Three, then a decision. The trial says whether the owner wants to go on; it never counts as a passed pilot or benchmark.
   - **A local teacher may be too weak.** For cairn the first attempt failed, and reasoning had to be turned on, which takes longer.
@@ -99,7 +103,7 @@ This changes a decision of the owner of 2026-11-27, which confirmed all ten fiel
 
 - *Problem and user*: finding needs in German and English mobility texts; first user is the maintainer.
 - *Reference*: a benchmark labeled by two model families that are not Claude, plus the owner's own marks for time and completeness.
-- *Data, licence, usage class*: German citizen contributions under CC BY 4.0 with attribution; English still to be checked; existing training texts. With these the class stays as it is today (commercial use allowed). Texts under CC BY-SA or CC BY-NC stay out of training.
+- *Data, licence, usage class*: German citizen contributions under CC BY 4.0 with attribution; English still to be checked; existing training texts. With these the class stays as it is today (commercial use allowed). Texts under CC BY-SA or CC BY-NC stay out of the training of a released model; the trial may use the CIMT texts while their licence is being settled.
 - *Hardware and budget*: as for the task today, 8 GB RAM, 4 vCPU, no GPU, at most 10 seconds and 4 GB for 9,000 characters. EUR 0 for the trial, at most EUR 25 for the benchmark.
 - *Riskiest assumption*: finding the passages is what takes the day. *Cheapest test*: the stopwatch in the first trial round. Limit, written down before looking: less than half of the total time means stop.
 - *Second riskiest*: two models agree on what a need is in short texts. *Cheapest test*: the pilot of step 3. The trial takes this risk on purpose, because it is cheap to repeat.
@@ -127,6 +131,7 @@ Sentence splitting must handle dates ("am 05. Oktober"), abbreviations ("z. B.")
 - A local teacher with guideline v3 gives labels good enough for a useful trial model (step 2)
 - The references agree on relevance and items in short texts (step 3)
 - Citizen contributions are close enough to reviews and forum posts to help there. The benchmark cannot show this; the owner's own use can
-- CC BY holds for the texts of the five CIMT processes; a short question to the authors settles it, and their data pass the usual checks (opt-out, personal data, attribution)
+- CC BY holds for the texts of the five CIMT processes (before step 3); a short question to the authors settles it. Their data pass the usual checks on opt-out, personal data and attribution (before step 2)
+- The sources are enough for trial, training and benchmark once they are divided
 - An English source of short texts exists that is broad enough
 - A few thousand training texts are enough. A study on a related task saw no gain beyond about 600 examples

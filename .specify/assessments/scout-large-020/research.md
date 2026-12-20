@@ -124,12 +124,13 @@ Added on 2026-12-20 after the owner's question whether open models on the projec
 - **One round takes about a night.** 600 texts × 2 passes at 20 to 30 s per call are 7 to 10 hours; training 0.1.0 took about 40 minutes. The speed with reasoning on and with the longer guideline v3 is not measured. — [arithmetic from the spike and the recipe] (confidence: medium)
 - **What took the weeks is the order of the work.** From spec to published model, 0.1.0 took six days (2026-10-02 to 2026-10-07). The plan for 0.2.0 dates from 2026-11-27, and after more than three weeks no text has been labeled, because guideline, benchmark and agreement come before the first model. — [source: git history; spec 025] (confidence: high)
 - **Most parts of a first round exist.** 1,100 training texts of 0.1.0 are stored and redacted, guideline v3 is approved, and the code that labels with it is written, on the unmerged branch of spec 025. Missing: the step from the new labels to training rows, and a way for short texts into the corpus. — [source: file count in the training set, branch of spec 025, read 2026-12-20] (confidence: high)
-- **The constitution allows a faster order.** A technical spike may train a model before the agreement pilot and without a frozen benchmark. It needs its own spec with size bounds and a budget; its labels and its model may never be released or reused. All other rules hold: no Claude, references never teach, licences, redaction. — [source: constitution, "Technical Spikes"] (confidence: high)
+- **The constitution allows a faster order.** A technical spike may train a model before the agreement pilot and without a frozen benchmark. It needs its own spec with size bounds and a budget; its labels and its model may never be released or reused. The code is stricter: a source a spike took texts from never trains a released model. All other rules hold: no Claude, references never teach, licences, redaction. — [source: constitution, "Technical Spikes"; `corpus/separation.py`] (confidence: high)
 
 ### Law
 
 - Plain-language terms that forbid mining count as an opt-out (D6). The question is before the CJEU since 2026-12-17, so D6 stays. — [source: [legal watch](../../../compliance/legal-watch.yaml)] (confidence: high)
-- The source class `forum-review` allows use in the benchmark only. The CIMT texts would need a source class of their own, with a legitimate-interest assessment. — [source: `source-classes.yaml`, decision D10] (confidence: high)
+- The source class `forum-review` allows use in the benchmark only. The CIMT texts need a source class of their own, with a legitimate-interest assessment, before they are fetched. — [source: `source-classes.yaml`, decision D10] (confidence: high)
+- Share-alike binds a model when it is released. CC BY-SA is on the allowlist for training, and a spike model is never released, so the open licence question does not block a trial. It decides the usage class of a released model. — [source: constitution, Principle VI and "Technical Spikes"; [licence allowlist](../../../compliance/lists/licence-allowlist.yaml)] (confidence: high for the project's rules; not legal advice)
 
 ## Evidence Against the Idea
 
@@ -148,7 +149,7 @@ Added on 2026-12-20 after the owner's question whether open models on the projec
 - [NEEDS CLARIFICATION: Do two references agree on needs in short texts? Only a pilot can tell.]
 - [NEEDS CLARIFICATION: Do reviews contain few jobs, or does 0.1.3 miss them? Only permitted references can tell; the same pilot answers it.]
 - [NEEDS CLARIFICATION: English short texts: does the DC dataset have a free-text field, and are NHTSA texts too narrow?]
-- [NEEDS CLARIFICATION: CIMT: does the CC BY licence of the process files hold although the README puts the annotated corpus under CC BY-SA? Using only the texts under their own terms is the cautious reading; a short question to the authors would settle it.]
+- [NEEDS CLARIFICATION: CIMT: does the CC BY licence of the process files hold although the README puts the annotated corpus under CC BY-SA? Using only the texts under their own terms is the cautious reading; a short question to the authors would settle it. Needed before step 3, not for the trial.]
 
 ## Sources
 

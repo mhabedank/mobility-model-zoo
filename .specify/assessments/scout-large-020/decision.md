@@ -26,7 +26,7 @@ Go, but smaller than planned and the other way round. The need is real and the o
 
 Option B puts a usable result first. Days of work make 0.1.x less cumbersome. Then an open model on the project's own machine labels training texts overnight, and the owner tries the trained model on a real question, at most three times. No paid model is involved. Only if the owner wants to keep using it does the expensive part follow.
 
-The price is stated openly: a trial model has no number that proves it is better. It may not be published, and its labels may not be reused. The constitution allows this order only for a technical spike with its own spec, fixed size and fixed budget.
+The price is stated openly: a trial model has no number that proves it is better. It may not be published, and neither its labels nor the sources it used may go into the released model. The constitution allows this order only for a technical spike with its own spec, fixed size and fixed budget.
 
 Why not the others:
 
@@ -40,16 +40,17 @@ Why not the others:
 - **Chosen approach**: option B, slim 0.2.0, usable first and measured afterwards.
 - **In scope**:
   - Step 1, for 0.1.x: thresholds the user can set, the score of every sentence documented, one command from many texts to one list with quote, score and source. No recommended value.
-  - Step 2, a technical spike with its own spec: at most three rounds, at most 800 texts each, EUR 0. A local teacher (GLM-4.7-Flash or gpt-oss-120b, whichever does better in speed and valid output on about 20 texts) labels with guideline v3, passes 1 and 2; short texts from the first round; existing architecture; the command of step 1 runs the result. The owner tries each model on a real question, the first time with a stopwatch.
+  - Step 2, a technical spike with its own spec: at most three rounds, at most 800 texts each, EUR 0. A local teacher (GLM-4.7-Flash or gpt-oss-120b, whichever does better in speed and valid output on about 20 texts) labels with guideline v3, passes 1 and 2; short texts from the first round; existing architecture; the command of step 1 runs the result. The owner tries each model on a real question, the first time with a stopwatch, and judges it by their own reading, not against the output of a chat assistant (Principle XI).
+  - Preconditions of step 2, before any text is fetched: (a) the CIMT texts are on record as Principle VI asks, with origin, licence (CC BY-SA 4.0 as the stricter reading until the authors answer), their own source class with a legitimate-interest assessment, opt-out and personal data checks; (b) it is written down which sources the trial uses and which are kept for step 3, because sources used by a spike are barred from the training of a released model.
   - Step 3, after a second go: spec 025, cut down. Short and long texts, reported separately; passes 1 and 2; no links and no link sample; 500 chunks per language; cap of EUR 25 as upper limit; guideline package v3 unchanged. Then final labels, the retrained control against the new head, sentence splitting for dates, abbreviations and lines without punctuation, an empty result that does not depend on the length of the text, card, release.
 - **Fields**: `situation` and `states_solution` in; `executor_role` and `improve` in if they pass the pilot; `mode` and `language` by code; `job_kind`, `actor_pair`, `means_end` and `order` not in 0.2.0.
 - **Out of scope**: see [concept](concept.md#out-of-scope-for-the-recommended-option).
 - **Success metrics** (proposals until the owner confirms them in a spec): a trial model in the owner's hands within a week after the go; EUR 0 until step 3; at most half of today's time to the list; at least 90% of the needs the owner finds by reading; at most 10% of short texts with a need come back empty; the owner uses it for the next question.
-- **Stop rules**: finding passages takes less than half of the total time (step 2); after three rounds the owner still prefers the chat assistant (step 2); relevance or items miss their threshold twice (step 3); the new version does not beat 0.1.3 on the new benchmark in both languages (step 3).
+- **Stop rules**: finding passages takes less than half of the total time (step 2); after three rounds the owner does not want to use the model for the next real question (step 2); relevance or items miss their threshold twice (step 3); the new version does not beat 0.1.3 on the new benchmark in both languages (step 3).
 - **Carried-forward open questions**:
   - Are the references of step 3 local as well (Qwen 3.8 and the model that did not teach) instead of DeepSeek? No cost and no text leaves the own network, but it changes `D-references-frontier` and needs the owner's word. It can wait until step 3.
   - Which English source of short texts is broad enough? Candidates: Vision Zero Safety (Washington DC), NHTSA complaints.
-  - Does CC BY hold for the CIMT texts? A short question to the authors, and a source class with its own legitimate-interest assessment.
+  - Does CC BY hold for the CIMT texts? A short question to the authors. It does not block the trial, which is never released, but must be settled before step 3: under CC BY-SA the released model would have to be share-alike, or do without these texts.
   - Where do more German long texts come from?
   - How many short texts without a need does the sample have to contain, so that kappa for relevance stays meaningful?
   - Do reviews contain few jobs, or does 0.1.3 miss them? The pilot answers it for citizen contributions.
@@ -58,7 +59,7 @@ Why not the others:
 
 | Who | What |
 |---|---|
-| **Build** | a small spec for step 1 and a spike spec for step 2, which takes the labeling code of guideline v3 from the branch of spec 025. Spec 025 itself stays paused; before step 3 it is amended (cut links, add short texts, fix T034a, drop the third pass, remove a server address from the branch before any merge) |
+| **Build** | a small spec for step 1 and a spike spec for step 2, which takes the labeling code of guideline v3 from the branch of spec 025 and starts with the two preconditions. Spec 025 itself stays paused; before step 3 it is amended (cut links, add short texts, fix T034a, drop the third pass, remove a server address from the branch before any merge) |
 | **Zoo** | put the new scope into the roadmap; note in the roadmap of scout-large and in the opportunity interface that the owner's field list of 2026-11-27 is replaced; decide with the owner on a 0.1.x release with step 1 |
 | **Ideas** | look for German long texts and English short texts for the resource index; keep the links between needs and "supports or contradicts a hypothesis" as recorded ideas |
 | **Owner** | one real question to try the model on, the first time with a stopwatch; after each round one or two sentences on what is wrong; the question to the CIMT authors, or the word that a session may draft it |
