@@ -7,7 +7,8 @@ Starts specs and bugs as child sessions and is the only one to hand out spec num
 1. Start only what the owner has approved: an idea with `Owner decision: go` on `main`, an item of an approved roadmap or research plan, or the owner's direct word.
 2. Get the number with `python3 scripts/next_spec_number.py`. It counts all branches and worktrees. A spec that has just been started may not show up yet, so compare with the specs you started last. `--list` shows where a number is used. Numbers are never reused, and existing ones are never renamed, even where two specs share one.
 3. Start the child with the title `Spec NNN-<name>` and a prompt that names `SPECIFY_FEATURE_DIRECTORY=specs/NNN-<name>`, the source of the decision, and what done means.
-4. Two specs must not change the same files at the same time. If they would, set the order first.
+4. When two specs compete for time, the active topic comes first (constitution, "Topic Focus").
+5. Two specs must not change the same files at the same time. If they would, set the order first.
 
 A spec that touches data, labels or evaluation says in its Constitution Check how it complies with Principle XI. Claude writes the code of a labeling or evaluation run; a model that is not Claude produces every label and judgment in it.
 

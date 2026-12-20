@@ -11,6 +11,8 @@ The only way in for new models, data and website ideas. Everything starts here, 
 5. The pull request of an assessment changes only `.specify/assessments/<slug>/` and is merged on the owner's word, for a `kill` too, so the reason is kept.
 6. After a go, Ideas hands the decision to Build, or to Zoo if it only changes the roadmap. Nothing is built without the owner's go.
 
+A new model for a maintained topic (constitution, "Topic Focus") gets an `intake.md` and stops there until the owner asks for more.
+
 ## What an assessment of a model must answer
 
 - Which mobility problem does it solve, and for whom?

@@ -7,6 +7,7 @@ An open collection of small machine learning models for mobility, grouped by top
 [The constitution](.specify/memory/constitution.md) decides; this list only points to what is needed most often.
 
 - **Claude is a development assistant, never part of model learning (Principle XI, no exceptions).** Nothing Claude writes becomes training data, a label, a gold item, an evaluation judgment or a signal for selecting a model. Claude never performs the task of a zoo model, for example extracting jobs, pains or gains from source texts, not even as a test. The only carve-out is a labeling guideline the owner has approved with hashes. This holds in every role and every step below.
+- **Product development comes first.** `productdev` is the active topic; `security` and `condition-monitoring` are maintained, and new models there are only recorded as ideas ("Topic Focus").
 - **Publishing is the owner's decision.** Models go out only through the release pipeline, after `zoo check` and the owner's approval of the card ([adding a model](docs/adding-a-model.md)). No session tags, publishes or uploads on its own.
 - **Status is honest.** `released` only when all criteria are met, otherwise `experimental` with the missed criteria named (Principle IX).
 - **Clean provenance.** Every source, dataset and third-party model has its origin, licence and permitted use on record before it is used; restrictions carry over (Principle VI). Datasets and collected texts never go into git.
