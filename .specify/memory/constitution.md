@@ -14,9 +14,9 @@ and condition monitoring (`condition-monitoring`). Some run on a laptop, some on
   mobility work, and publishes them so that others can use them too. A model has a user from its
   first day, and that user says honestly what it is worth.
 - **Product development: from market signal to product, faster.** The maintainer is working out a
-  product process that leads from a vision through discovery to the right product. The topic
-  `productdev` builds the models that take over steps of that process. The process itself is
-  described in a concept document of the topic, not here.
+  product process that leads from a mission through strategy and discovery to the right product. The
+  topic `productdev` builds the models that take over steps of that process. The process itself is
+  described in [the concept of the topic](../../topics/productdev/concept.md), not here.
 - **The zoo has been worth the effort when** one path works from end to end, from raw texts to a
   product decision; when others use a model in real work and say what it did for them; and when its
   findings, also the negative ones, are read and discussed.

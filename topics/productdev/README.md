@@ -1,6 +1,6 @@
 # Product development (`productdev`)
 
-Models that support product discovery in mobility. Hugging Face collection: [Product development](https://huggingface.co/collections/mobility-model-zoo/product-development-6ac6269f0468c62fefb874a8).
+Models that take over steps of a product process in mobility, from the mission to the right product ([concept](concept.md)). Hugging Face collection: [Product development](https://huggingface.co/collections/mobility-model-zoo/product-development-6ac6269f0468c62fefb874a8).
 
 ## Tasks and models
 
@@ -13,6 +13,7 @@ Models that support product discovery in mobility. Hugging Face collection: [Pro
 
 | Folder | Content |
 |---|---|
+| [concept.md](concept.md) | The product process these models serve, and which step each one takes over |
 | [tasks/](tasks/) | Task documents: scope, task rules, reference, benchmark, metrics, tool, budget |
 | [guideline/](guideline/) | Labeling guideline and examples (frozen per benchmark version) |
 | [benchmarks/](benchmarks/) | Frozen benchmark manifests (hashes only, never text) |
