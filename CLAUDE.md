@@ -12,7 +12,7 @@ An open collection of small machine learning models for mobility, grouped by top
 - **Status is honest.** `released` only when all criteria are met, otherwise `experimental` with the missed criteria named (Principle IX).
 - **Clean provenance.** Every source, dataset and third-party model has its origin, licence and permitted use on record before it is used; restrictions carry over (Principle VI). Datasets and collected texts never go into git.
 - **Frozen stays frozen.** Benchmarks, published versions and `planned` in the roadmap are never edited; a fix is a new version.
-- **The repository is public.** No personal data, no credentials, no local paths, nothing about other projects or private matters, also not in commits, pull requests, ideas and bug reports.
+- **The repository is public.** No personal data, no credentials, no local paths, nothing about other projects or private matters, also not in commits, pull requests, ideas and bug reports. Drafts and social media material stay outside the repository.
 - **Everything in the repository is English.** Talk to the owner in the language they write in.
 
 ## Commands
