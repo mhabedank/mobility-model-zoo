@@ -119,6 +119,14 @@ The project website (`zoo site`) bundles these works. They are not part of any m
 | JetBrains Mono 2.211 (variable, Latin subset) | 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | OFL-1.1 | `src/mobility_model_zoo/site/static/fonts/` |
 | axe-core 4.14.0 (only used by the accessibility check, not deployed) | 2015-2026 Deque Systems, Inc. | MPL-2.0 | `src/mobility_model_zoo/site/checks_vendor/` |
 
+## Development workflow
+
+Files of the spec-driven development workflow in this repository. They are not part of any model, package or website.
+
+| Work | Copyright | Licence | Where |
+|---|---|---|---|
+| Spec Kit, with its extensions `assess` and `bug` (https://github.com/github/spec-kit) | GitHub, Inc. | MIT | `.claude/skills/speckit-*/`, `.specify/` (except `memory/`) |
+
 ## Website imagery
 
 Every image on the website is AI-generated on the project's own hardware (feature 016) and published under CC0 1.0; none shows a real place, vehicle or person. The generating models and their licences:
