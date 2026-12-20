@@ -1,39 +1,3 @@
-<!--
-Sync Impact Report
-==================
-Version change: 3.2.0 → 3.3.0
-Bump rationale: MINOR. Owner's direction of 2026-12-20: the zoo keeps maintaining all topics, but
-work goes first to the models for product development. The wording is a proposal and takes effect
-when the owner merges it. A section is added; nothing compliant under 3.2.0 becomes non-compliant,
-because entries already on the roadmap keep their place until the owner re-plans them.
-
-Added sections:
-- Topic Focus: active and maintained topics, what may be started in each, and how the focus changes.
-
-Modified principles: none. Modified sections: none. Removed sections: none.
-
-Templates: no change needed; they read the constitution at run time.
-
-Follow-up (outside this amendment):
-- The owner decides at the pace review of 2026-Q4 what happens to the open roadmap entries of
-  `security` and `condition-monitoring`.
-- Still open from 3.2.0: `jtbd label --role teacher` MUST refuse a guideline package without a valid
-  owner approval or with a changed file, like the reference runs (scout-large 0.2.0, phase 4).
-
-Previous reports: 3.1.0 → 3.2.0 (MINOR, 2026-11-27) widened the carve-out of Principle XI to the
-teacher that labels a training dataset, under the same recorded owner approval; 3.0.0 → 3.1.0
-(MINOR, 2026-10-14, feature 018) let Claude draft the labeling guideline of benchmark reference labelers under recorded owner
-approval; 2.3.0 → 3.0.0 (MAJOR, 2026-10-13) added Principle XI (total Claude ban for AI
-learning and extraction, existing Claude reference labels kept); 2.2.0 → 2.3.0 (MINOR, 2026-10-12)
-added Roadmap and Delivery Pace and its gate; 2.1.0 → 2.2.0 (MINOR, 2026-10-10, feature 010)
-allowed `experimental` releases below production readiness; 2.0.0 → 2.1.0 (MINOR, 2026-10-10,
-feature 011) added the usage class of every model, NC models under an NC licence with the suffix
-`-nc`, restrictions of inputs carrying over and pinned third-party models; 1.4.0 → 2.0.0 made
-tools and budgets per task, replaced the "accuracy" ban by a metric naming rule and allowed
-dataset publication after a redistribution check; 1.3.0 → 1.4.0 changed model naming to
-`<name>-<variant>`; 1.2.0 → 1.3.0 made the project the multi-topic `mobility-model-zoo`.
--->
-
 # mobility-model-zoo Constitution
 
 An open collection of small, fast machine learning models for mobility, grouped by topic. Each
@@ -41,23 +5,38 @@ model solves one task, runs locally and is released with a versioned, honest mod
 what users may do with it: under an open licence, or under a restricted one (for example
 non-commercial) where its inputs require it.
 
-The first topic is product development (`productdev`). Its first task is an extraction engine for
-a problem discovery framework: it extracts jobs-to-be-done, pains and gains with graded evidence
-from heterogeneous texts (papers, forums, reviews, chats). Further topics add their own tasks, for
-example automotive security (`security`) and condition monitoring (`condition-monitoring`) with
-models that run on microcontrollers.
+Models are grouped by topic: product development (`productdev`), automotive security (`security`)
+and condition monitoring (`condition-monitoring`). Some run on a laptop, some on a microcontroller.
+
+## Purpose
+
+- **Own need first, published for all.** The zoo builds models that its maintainer needs in real
+  mobility work, and publishes them so that others can use them too. A model has a user from its
+  first day, and that user says honestly what it is worth.
+- **Product development: from market signal to product, faster.** The maintainer is working out a
+  product process that leads from a mission through strategy and discovery to the right product. The
+  topic `productdev` builds the models that take over steps of that process. The process itself is
+  described in [the concept of the topic](../../topics/productdev/concept.md), not here.
+- **The zoo has been worth the effort when** one path works from end to end, from raw texts to a
+  product decision; when others use a model in real work and say what it did for them; and when its
+  findings, also the negative ones, are read and discussed.
+- A spec for a new model MUST name the step of real work it serves, how that step is done today and
+  what gets better with the model. Without such a step the model stays an idea.
+- The purpose decides what is built. It never overrides a principle.
+
+Rationale: "For everyone" does not tell the project what to build next. A real need does, and a
+model used by its own maker shows its faults earlier than a benchmark alone.
 
 ## Core Principles
 
-Scope of the principles: Principles I, II, VII and X are written for the JTBD extraction task and
-apply to every model of that task. Every other principle, and every section below the principles,
-applies to every model in the zoo.
+The principles apply to every model in the zoo. A rule that belongs to one task only is written in
+the document of that task, `topics/<topic>/tasks/<task>.md`. A task rule is as binding as a
+principle, and only the owner changes it, with date and reason in the task document.
 
 Tasks differ in their quality reference:
 
 - A **model-labeled task** has no ground truth; its reference is a benchmark labeled by reference
-  models (today the JTBD task, labeled by frontier models). The rules marked "model-labeled tasks"
-  apply to it.
+  models (today the JTBD tasks). The rules marked "model-labeled tasks" apply to it.
 - A **ground-truth task** has labels that come with its data (for example a dataset with recorded
   attacks or recorded faults). Its reference is the labels of named, frozen datasets.
 
@@ -65,37 +44,24 @@ Every task names its reference in its first spec or task document.
 
 ### I. Problem-First, Not Persona-First
 
-- The model MUST receive a problem domain as input and MUST NOT receive a persona, user
-  segment or role description.
-- Actors (who has the job, pain or gain) MUST be extracted as output fields grounded in the
-  source text, never supplied as input.
-- Personas MUST NOT be defined upstream of extraction; they emerge downstream through
-  clustering of extracted items.
-
-Rationale: Feeding a persona biases extraction toward what that persona is assumed to need
-and hides actors nobody anticipated. Discovery starts from the problem.
+Task rule since 4.0.0: see [the JTBD extraction task](../../topics/productdev/tasks/jtbd.md). The
+number stays reserved, because specs and code refer to it.
 
 ### II. Grounded Evidence over Plausibility
 
-- Every extracted item (job, pain, gain, actor) MUST carry at least one verbatim quote from
-  the source text that supports it. Items without a verbatim quote are invalid.
-- Evidence grades MUST reflect how directly the text supports the claim, not how plausible
-  or common the claim is in general.
-- When the grade is uncertain, the lower grade MUST be assigned.
-- An empty result MUST be accepted as a valid, correct output. Neither prompts, training
-  data nor metrics may penalize a correct empty result or reward filling it.
-
-Rationale: The downstream framework prioritizes problems by evidence. A plausible but
-ungrounded item is worse than no item, because it looks like evidence and is not.
+Task rule since 4.0.0: see [the JTBD extraction task](../../topics/productdev/tasks/jtbd.md). The
+number stays reserved, because specs and code refer to it.
 
 ### III. Measure Before Optimizing
 
 - Every task MUST have a fixed, frozen quality reference: the labels of named datasets for
   ground-truth tasks, a consensus benchmark for model-labeled tasks.
-- Model-labeled tasks: the benchmark MUST be labeled independently by at least two frontier
-  models from different model families, none of them Claude (Principle XI). No benchmark labeling model may be used to generate
-  training data. Items on which the labeling models do not agree MUST be marked as contested and
-  reported separately; they MUST NOT be silently dropped or merged into the consensus score.
+- Model-labeled tasks: the benchmark MUST be labeled independently by at least two models from
+  different model families, none of them Claude. Whether they are good enough is decided by the
+  agreement pilot (Principle IV), not by their size or reputation. No benchmark labeling model may
+  be used to generate training data. Items on which the labeling models do not agree MUST be marked
+  as contested and reported separately; they MUST NOT be silently dropped or merged into the
+  consensus score.
 - Ground-truth tasks: test data MUST NOT be used for training, threshold tuning or model
   selection, and the split MUST be frozen before it is first used for a result.
 - Deterministic checks MUST run independently of any model judgment and be reported on their own
@@ -123,8 +89,8 @@ improvements cannot be told apart from noise or from overfitting to one model's 
 - Success criteria and kill criteria MUST be written down before an experiment starts and
   MUST NOT be changed after results are seen without a documented rationale.
 
-Rationale: If frontier models cannot agree on a label, a small model cannot learn it and
-the benchmark cannot measure it. Finding that out after generating data wastes the budget.
+Rationale: If capable models cannot agree on a label, a small model cannot learn it and the
+benchmark cannot measure it. Finding that out after generating data wastes the budget.
 
 ### V. Small and Local by Default, Budgets per Task
 
@@ -166,8 +132,8 @@ text extraction, a microcontroller for a CAN bus monitor.
   labeling. Raw data MUST be retained only as long as needed, and the retention period
   MUST be stated for each dataset and each snapshot store. "Needed" includes reuse of raw
   snapshots in later iterations (see Resources & Cost Discipline).
-- A teacher model MAY be used only if it is not Claude (Principle XI) and its license and
-  provider terms permit training other models on its outputs. Terms that permit this for non-commercial use only make the student NC.
+- A teacher model MAY be used only if its license and provider terms permit training other models
+  on its outputs. Terms that permit this for non-commercial use only make the student NC.
   Outputs of an NC model (labels, generated data, stored embeddings) are NC data and MUST NOT
   enter training data of a model that is not NC.
 - Third-party models (base models, encoders, classifiers loaded by a pipeline stage) MUST be
@@ -192,12 +158,8 @@ first keeps publication lawful.
 
 ### VII. Metadata over Inference
 
-- Anything knowable at collection time (region, source type, date, language, and similar
-  attributes) MUST be stored as metadata on the source record.
-- The model MUST NOT be asked to predict attributes that are available as metadata.
-
-Rationale: Collected facts are exact and free; inferred ones are noisy and cost model
-capacity that belongs to the extraction task.
+Task rule since 4.0.0: see [the JTBD extraction task](../../topics/productdev/tasks/jtbd.md). The
+number stays reserved, because specs and code refer to it.
 
 ### VIII. Fair Architecture Comparison
 
@@ -247,76 +209,70 @@ same way. A fixed framework would force the wrong tool onto some tasks.
   terms) rather than leave a restriction out, and users learn the restrictions before download.
 
 Rationale: Frozen, dated artifacts keep results comparable and let the benchmark itself be
-audited later, because frontier models and base models change quickly. Marking the usage class
+audited later, because reference models and base models change quickly. Marking the usage class
 where users look first keeps a restricted model from being used beyond its license. The status
 tells users at a glance whether a model is ready for use or a documented research result, so an
 honest model that falls short can still be shared without overstating it.
 
 ### X. Scope Discipline
 
-- The model extracts. It MUST NOT deduplicate, cluster or prioritize.
-- Deduplication, clustering (including persona formation) and prioritization are separate
-  downstream stages and MUST NOT be folded into the extraction model or its training
-  objective.
-
-Rationale: A narrow task is what makes a small, fast model feasible and measurable.
+Task rule since 4.0.0: see [the JTBD extraction task](../../topics/productdev/tasks/jtbd.md). The
+number stays reserved, because specs and code refer to it.
 
 ### XI. No Claude in Model Learning or Extraction
 
 Claude means every model of Anthropic's Claude family, under any name and through any access
-path: consumer apps, Claude Code, the Anthropic API, cloud platforms and resellers (for example
-OpenRouter, Amazon Bedrock, Google Vertex AI).
+path: consumer apps, Claude Code, the Anthropic API, cloud platforms and resellers. This section is
+the only place that states the ban; it applies to every task, run, release and spike.
 
-- Claude MUST NOT be used as a tool for AI learning or extraction, not even in the slightest. No
-  Claude output, in whole, in part or in derived form (paraphrased, filtered, aggregated,
-  embedded), MAY become:
-  - training, fine-tuning or pre-training data, teacher outputs, distillation targets, synthetic
-    or augmented data, preference or reward data of any model;
-  - labels of any kind, including benchmark reference labels, consensus or adjudication of
-    contested items, and agreement pilots (Principles III and IV);
-  - evaluation judgments (model-as-judge), or any signal used for model selection, threshold
-    tuning, prompt optimization or the success and kill criteria of an experiment;
-  - worked or few-shot examples, gold items or label examples that a model sees as input or
-    learns from, apart from the fictional worked examples of an owner-approved labeling guideline
-    (see below).
-- Claude MUST NOT perform the task of any model in the zoo (for example extracting jobs, pains,
-  gains and actors from source texts, or judging whether two items belong together), not as a
-  reference, a baseline, a spike, a one-off test or an example.
-- No extraction of Claude itself: the zoo MUST NOT try to replicate, imitate or approximate
-  Claude's capabilities, behaviour, output distribution or weights by any method.
-- Claude MAY be used as a development assistant: writing and reviewing code, specs, plans,
-  documentation, model cards, compliance records and resource metadata (for example the URL,
-  licence, language and permitted use of a source, without its content). What Claude writes in
-  this role MUST NOT be used as model input data, apart from an owner-approved labeling guideline
-  (see below), and Claude MUST NOT read source texts to label or extract items for any model.
-- Owner-approved labeling guideline (amendment 3.1.0, 2026-10-14; widened by 3.2.0, 2026-11-27):
-  Claude MAY draft the labeling guideline, its fictional worked examples and the task instructions
-  that non-Claude labelers read: the reference labelers of a benchmark and the teacher that labels
-  a training dataset. Before any labeling run uses them, the owner MUST review and explicitly
-  approve them, and the approval (who, when, sha256 of each approved file) MUST be recorded with
-  the benchmark or dataset; every labeling run, teacher runs included, MUST refuse an unapproved
-  package or one that changed after its approval. The carve-out covers only that package. It never
-  covers the items being labeled, which never come from Claude, nor labels, training rows, gold
-  items, synthetic or augmented data, preference data, instructions to a data generator, or
-  anything a model is trained on directly.
-- The ban holds whatever the provider terms, licence, access path, cost, usage class or spike
-  status. It admits no deviation (see "Development Workflow & Quality Gates").
-- Every labeling, data generation and evaluation run MUST record the model that produced its
-  output. A run that records a Claude model MUST fail its gate.
-- Existing labels: the Claude reference labels produced before 2026-10-13 in the benchmarks
-  pilot-v1, pilot-v2 and cluster-v1 and in the spike spike-v2 stay as they are, in the role they
-  have (frozen benchmark references, decision D-claude-risk-0.1.x). No new Claude output is
-  produced for any purpose this principle names, and every new benchmark version is labeled
-  without Claude.
+**Never.** No Claude output, in whole, in part or in derived form (paraphrased, filtered,
+aggregated, embedded), MAY become:
 
-Rationale: The owner rules out any use of Claude for building or teaching other AI, without
-exception. A narrow carve-out for development work keeps the assistant usable while drawing a
-hard line: nothing Claude writes is ever data a model learns from or is measured against. The
-owner-approved labeling guideline is the one place where Claude's drafting reaches a labeler: it
-tells non-Claude references and teachers what to judge, it is reviewed by a person before use, and
-the labels themselves stay Claude-free. Since 3.2.0 this includes the teacher: the guideline says
-what to look for, while every label and every training row comes from a model that is not Claude,
-so no Claude output becomes a distillation target.
+- training, fine-tuning or pre-training data, teacher outputs, distillation targets, synthetic or
+  augmented data, preference or reward data of any model;
+- labels of any kind, including benchmark reference labels, consensus or adjudication of contested
+  items, and agreement pilots;
+- evaluation judgments (model-as-judge), or any signal used for model selection, threshold tuning,
+  prompt optimization or the success and kill criteria of an experiment;
+- worked or few-shot examples, gold items or label examples that a model sees as input or learns
+  from, apart from the worked examples of the one exception below.
+
+Claude MUST NOT perform the task of any model in the zoo (for example extracting jobs, pains, gains
+and actors from source texts, or judging whether two items belong together), not as a reference, a
+baseline, a spike, a one-off test or an example. Claude MUST NOT read source texts to label or
+extract items for any model. The zoo MUST NOT try to replicate, imitate or approximate Claude's
+capabilities, behaviour, output distribution or weights by any method.
+
+**Allowed.** Claude MAY be used as a development assistant: writing and reviewing code, specs,
+plans, documentation, model cards, compliance records and resource metadata (for example the URL,
+licence, language and permitted use of a source, without its content). What it writes in this role
+MUST NOT be used as model input data, apart from the one exception below.
+
+**The one exception.** Claude MAY draft the labeling guideline, its fictional worked examples and
+the task instructions that non-Claude labelers read: the reference labelers of a benchmark and the
+teacher that labels a training dataset.
+
+- Before any labeling run uses them, the owner MUST review and explicitly approve them. The approval
+  (who, when, sha256 of each approved file) MUST be recorded with the benchmark or dataset.
+- Every labeling run, teacher runs included, MUST refuse a package that is unapproved or changed
+  after its approval.
+- The exception covers only that package. It never covers the items being labeled, labels, training
+  rows, gold items, synthetic or augmented data, preference data, instructions to a data generator,
+  or anything a model is trained on directly.
+
+**Enforcement.** Every labeling, data generation and evaluation run MUST record the model that
+produced its output, and a run that records a Claude model MUST fail its gate. The ban holds
+whatever the provider terms, licence, access path, cost, usage class or spike status. It admits no
+deviation: a plan that would violate it is rejected, not justified.
+
+**Existing labels.** The Claude reference labels produced before 2026-10-13 in the benchmarks
+pilot-v1, pilot-v2 and cluster-v1 and in the spike spike-v2 stay as they are, in the role they have
+(decision D-claude-risk-0.1.x). Every new benchmark version is labeled without Claude.
+
+Rationale: The owner rules out any use of Claude for building or teaching other AI. Development
+work keeps the assistant useful while the line stays hard: nothing Claude writes is ever data a
+model learns from or is measured against. The guideline only tells non-Claude labelers what to look
+for, a person reviews it first, and every label comes from a model that is not Claude.
 
 ## Project Scope & Iterative Delivery
 
@@ -337,14 +293,22 @@ so no Claude output becomes a distillation target.
   yields measurable results, then improves step by step.
 - Each iteration MUST produce a measurable result against the current frozen benchmark
   before the next layer of complexity is added.
-- JTBD extraction task, in scope: extraction of jobs-to-be-done, pains, gains and actors, each
-  with verbatim evidence and an evidence grade, from heterogeneous texts in a given problem
-  domain.
-- JTBD extraction task, out of scope: deduplication, clustering, persona building,
-  prioritization, and any attribute available as collection metadata.
 - Mobility is the first domain. Domain-specific choices MUST be isolated in configuration,
   prompts or data so that later domains do not require changes to the engine.
 - Every new task MUST define its scope (in and out) in its first spec.
+
+## What Belongs in the Repository
+
+- The repository holds what is needed to build, measure, publish and explain the models: code,
+  configuration, specs, research, records, published notes and their images.
+- It MUST NOT hold drafts, posts for social media and their material, private notes or goals,
+  content of other projects, local paths, or host names and addresses of private machines. Such material
+  stays outside the repository; addresses and credentials live in `.env`.
+- Material that a newer record replaces is removed. Git keeps the history. Frozen artifacts, release
+  records and specs of finished features stay.
+
+Rationale: The repository is public and has one maintainer. Everything in it is read as a statement
+of the project and has to be kept correct.
 
 ## Tasks and Releases
 
@@ -413,29 +377,15 @@ that are already published.
 
 ## Resources & Cost Discipline
 
-- Resource inventory (as of 2026-10-13; updated by PATCH amendment):
-  - A DGX Spark with 128 GB unified memory: local compute for teacher runs, data
-    generation, training and quality evaluation.
-  - A Claude subscription (flat rate): development assistance only (Claude Code). Never
-    labeling, data generation, evaluation or any other use that Principle XI forbids.
-  - An OpenRouter account (pay-per-use): only for models that are available neither
-    locally nor through the subscription.
-  - GitHub CI runners: unit tests, simulated microcontroller boards and emulated ESP32 boards.
-  - A hardware-in-the-loop bench with microcontroller boards (ESP8266, ESP32 family,
-    RP2040/RP2350, STM32F446, nRF52840), run on a self-hosted runner when one is registered.
-- Cost order: work MUST use local compute first, then a subscription, then pay-per-use
-  APIs. Choosing a more expensive tier MUST be justified in the plan. The Claude subscription is
-  not a tier for labeling, data generation or evaluation (Principle XI).
+- Cost order: work MUST use local compute first, then pay-per-use APIs with a hard spending limit.
+  Using a paid API where local compute would do MUST be justified in the plan. Use of a hosted model
+  MUST follow its provider's terms. The available hardware and accounts are listed in [docs/resources.md](../../docs/resources.md).
 - Budgets: every spec that incurs cash costs MUST state a cash budget. Pay-per-use keys MUST
   carry a hard spending limit at or below that budget. Exceeding the budget requires a spec
   amendment.
 - Development hardware is not target hardware: the budgets of a task (Principle V) MUST be
   measured on its reference hardware as stated in the spec. Quality runs MAY use development
   hardware only with identical model files, numeric format and settings.
-- Subscription models: use MUST follow the provider's terms. Outputs of a subscription model
-  count as outputs of that provider for Principles III and VI. A model whose terms forbid
-  training other models on its outputs MUST NOT be a teacher. Claude is never a teacher, labeler
-  or judge, whatever its terms (Principle XI).
 - Crawl once: every fetched source MUST be stored as a complete raw snapshot with retrieval
   date, origin, license, legal basis and permitted uses. Later iterations MUST reuse the
   snapshots. A source is fetched again only when it is new or when a documented update is
@@ -458,7 +408,7 @@ before the agreement pilot is complete.
   (Principle IV and "Development Workflow & Quality Gates"), and the requirement that reported
   results use a named, frozen benchmark version (Principle III). Every other principle still
   applies in full, including verbatim-quote grounding, benchmark labelers never acting as teachers,
-  teacher licensing, the Claude ban (Principle XI), clean provenance, crawl once, redaction, local-first cost order and budgets.
+  teacher licensing, clean provenance, crawl once, redaction, local-first cost order and budgets.
 - Spike results MUST be labeled "spike" and MUST NOT be presented as benchmark results, used to
   pass or fail a gate, or used to change the decision criteria of a pilot.
 - Spike training data and spike models MUST NOT be released and MUST NOT be reused as training
@@ -489,24 +439,20 @@ labeled and walled off from gates and releases stops them from turning into unme
   model MUST have recorded origin, license and permitted use; and the usage class derived from all
   inputs MUST NOT be less restrictive than the released license and its marking. The release
   status MUST follow Principle IX: `released` only when the task's success criteria and budgets
-  are met, otherwise `experimental` with the unmet criteria on the model card. No training data,
-  teacher output or evaluation behind the model was produced by Claude, apart from the existing
-  benchmark labels that Principle XI keeps as they are and an owner-approved labeling guideline
-  read by a benchmark's reference labelers or a dataset's teacher.
-- Gate before a labeling, data generation or evaluation run: no model in the run is Claude, and
-  any Claude-drafted text in its prompt is an owner-approved labeling guideline, unchanged since
-  its approval (Principle XI).
+  are met, otherwise `experimental` with the unmet criteria on the model card. The evidence behind
+  the model MUST comply with Principle XI.
+- Gate before a labeling, data generation or evaluation run: the run MUST comply with Principle XI.
 - Gate before rolling the roadmap forward: the pace review of the closed quarter (see "Roadmap
   and Delivery Pace") MUST be complete, and the new plan MUST state how it uses the measured pace.
 - Any violation of a principle MUST be documented in the plan's complexity or deviation
   section with a rationale and the simpler alternative that was rejected. Principle XI admits no
-  deviation: a plan that would violate it is rejected, not justified.
+  deviation.
 
 ## Governance
 
 - This constitution takes precedence over other project practices and guidance.
-- Amendments require a written rationale and a version bump. The rationale MUST be recorded
-  with the amendment.
+- Amendments require a written rationale and a version bump. The rationale MUST be recorded in the
+  commit and the pull request of the amendment; the file itself carries no history.
 - Versioning follows semantic versioning:
   - MAJOR: a principle is removed or redefined in a backward-incompatible way, or governance
     rules change incompatibly.
@@ -516,4 +462,4 @@ labeled and walled off from gates and releases stops them from turning into unme
   it touches. Non-compliance blocks the gate in question until it is resolved or justified
   as a documented deviation.
 
-**Version**: 3.3.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-12-20
+**Version**: 4.0.0 | **Ratified**: 2026-09-25 | **Last Amended**: 2026-12-20

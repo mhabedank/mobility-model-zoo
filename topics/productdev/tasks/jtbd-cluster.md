@@ -5,7 +5,7 @@ Stage between the extraction model (`scout-large`, output `jtbd-span-v1`) and th
 ## Scope
 
 - **In:** merging items that state the same need into duplicate groups (within one kind); the relation "more specific than" between groups of one kind; clusters of groups across kinds in one or two levels; counts of mentions and independent sources; continuity across runs (stable ids, human corrections, change report); empty slots for statements and assignments; source dates.
-- **Out:** prioritisation and opportunity scoring; importance and satisfaction values (they come from surveys); generating normalised statements or labels; personas; any ontology or fixed taxonomy; changes to scout or its training objective (constitution X).
+- **Out:** prioritisation and opportunity scoring; importance and satisfaction values (they come from surveys); generating normalised statements or labels; personas; any ontology or fixed taxonomy; changes to scout or its training objective ([rule X of the extraction task](jtbd.md#x-scope-discipline)).
 
 ## Reference
 

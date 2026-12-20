@@ -1,19 +1,20 @@
 # Product development (`productdev`)
 
-Models that support product discovery in mobility. Hugging Face collection: [Product development](https://huggingface.co/collections/mobility-model-zoo/product-development-6ac6269f0468c62fefb874a8).
+Models that take over steps of a product process in mobility, from the mission to the right product ([concept](concept.md)). Hugging Face collection: [Product development](https://huggingface.co/collections/mobility-model-zoo/product-development-6ac6269f0468c62fefb874a8).
 
 ## Tasks and models
 
 | Task | Tool | Models |
 |---|---|---|
-| `jtbd`: extract jobs-to-be-done, pains and gains with verbatim evidence from German and English texts | `jtbd` | [`scout-large`](https://huggingface.co/mobility-model-zoo/scout-large) |
+| `jtbd`: extract jobs-to-be-done, pains and gains with verbatim evidence from German and English texts ([task document](tasks/jtbd.md)) | `jtbd` | [`scout-large`](https://huggingface.co/mobility-model-zoo/scout-large) |
 | `jtbd-cluster`: merge duplicate items, link more specific needs and cluster them into opportunities ([task document](tasks/jtbd-cluster.md)) | `jtbd cluster` | none yet (training-free baseline in development, feature 009) |
 
 ## What is where
 
 | Folder | Content |
 |---|---|
-| [tasks/](tasks/) | Task documents: scope, reference, benchmark, metrics, tool, budget |
+| [concept.md](concept.md) | The product process these models serve, and which step each one takes over |
+| [tasks/](tasks/) | Task documents: scope, task rules, reference, benchmark, metrics, tool, budget |
 | [guideline/](guideline/) | Labeling guideline and examples (frozen per benchmark version) |
 | [benchmarks/](benchmarks/) | Frozen benchmark manifests (hashes only, never text) |
 | [reports/](reports/) | Pilot, spike and release reports, model card previews |
