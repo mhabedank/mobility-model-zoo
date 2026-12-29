@@ -4,6 +4,7 @@ Network checks (K4 landing page, K5 licence evidence, K6 opt-out signals, K7 acc
 the signal checker of feature 006 and fetch only landing, licence and robots pages: never the
 resource itself (FR-001, FR-024). Requests are throttled to one per second per host, at most eight
 hosts run in parallel, and robots.txt, tdmrep.json and ai.txt are fetched once per host and run.
+No address that robots.txt disallows is requested, redirect hops included (`signals.RobotsGuard`).
 """
 
 from __future__ import annotations
@@ -37,6 +38,9 @@ LICENCE_CONFLICT = "evidence page reserves all rights"
 # K5: an OpenAlex licence that neither the evidence page nor the DOI registry states (owner decision
 # D-catalog-openalex-evidence-2026-10)
 LICENCE_UNCONFIRMED = "licence not confirmed by the evidence page or the DOI registry"
+
+# K5, K7: robots.txt or a domain list forbids the request, so nothing was sent
+NOT_CHECKED = "not checked: "
 
 MAX_HOSTS = 8
 PER_HOST_SECONDS = 1.0
@@ -162,7 +166,7 @@ def _old(entry: dict[str, Any], check: str) -> dict[str, Any]:
 # ---- network checks ----------------------------------------------------------------------------
 
 
-def _lists(zoo_root: Path | None) -> tuple[signals.Lists, Callable[[str], str] | None]:
+def compliance_lists(zoo_root: Path | None) -> tuple[signals.Lists, Callable[[str], str] | None]:
     from mobility_model_zoo.compliance.hashing import url_hasher
 
     suppressed: set[str] = set()
@@ -198,7 +202,7 @@ def network_checks(
     old4 = _old(entry, "K4")
     gone = list((old4.get("previous") or {}).get("gone_dates") or [])
     if page is None:
-        robots_down = any(c == "C-F1" and "unreachable" in r for c, r in verdict.reasons)
+        robots_down = signals.unreachable(verdict.reasons)
         if robots_down or not verdict.reasons:
             reachable = False
             results.append(
@@ -234,7 +238,9 @@ def network_checks(
         results.append(_result("K5", "pass", "skipped: licence unknown"))
     else:
         ev, ev_page = signals.check_url(lic["evidence_url"], lists, client)
-        if ev_page is None or ev_page.status_code >= 400:
+        if ev_page is None and any(c != "C-F7" for c, _ in ev.reasons):
+            results.append(_evidence_not_checked(entry, ev.reasons))
+        elif ev_page is None or ev_page.status_code >= 400:
             status = ev_page.status_code if ev_page is not None else "-"
             results.append(_result("K5", "fail", f"licence evidence unreachable (HTTP {status})"))
         else:
@@ -267,6 +273,19 @@ def network_checks(
     return results, new_signals, reachable
 
 
+def _evidence_not_checked(entry: dict[str, Any], reasons: list[tuple[str, str]]) -> dict[str, Any]:
+    """K5 without a request. Evidence read earlier for the same licence stays valid (warn); evidence
+    that was never read, or a robots.txt that is down, still blocks clearing (fail)."""
+    detail = NOT_CHECKED + "; ".join(r for _, r in reasons)
+    previous = _old(entry, "K5").get("previous") or {}
+    if not previous.get("evidence_sha256"):
+        return _result("K5", "fail", detail)
+    # the last reading is carried over, so that the next run compares with it and sees no change
+    kept = {**previous, "before": previous["evidence_sha256"], "reading_before": previous.get("reading")}
+    same = previous.get("licence_id") == (entry.get("licence") or {}).get("id")
+    return _result("K5", "warn" if same and not signals.unreachable(reasons) else "fail", detail, kept)
+
+
 def _from_openalex(entry: dict[str, Any]) -> bool:
     other = (entry.get("identifiers") or {}).get("other") or []
     return any(str(x).startswith("openalex:") for x in other)
@@ -295,6 +314,10 @@ def _route_check(entry: dict[str, Any], client: httpx.Client) -> dict[str, Any]:
         else:
             with client.stream("GET", url) as r:
                 resp = r
+    except signals.FetchRefused as e:
+        # retry a robots.txt that is down like any other outage; a refusal is no fault of the entry
+        verdict = "fail" if signals.unreachable(e.reasons) else "warn"
+        return _result("K7", verdict, f"{NOT_CHECKED}{e} ({e.request.url})")
     except httpx.HTTPError as e:
         return _result("K7", "fail", f"{url}: {type(e).__name__}")
     ok = resp.status_code < 400 or (route.get("auth") == "api_key" and resp.status_code in (401, 403))
@@ -368,8 +391,9 @@ def run(
 
     net: dict[str, tuple[list[dict[str, Any]], dict[str, Any] | None, bool]] = {}
     if network and selected:
-        lists, url_hash = _lists(zoo_root)
+        lists, url_hash = compliance_lists(zoo_root)
         client = make_client(transport, throttle)
+        signals.guard(client, lists, url_hash)
         hosts: dict[str, list[str]] = defaultdict(list)
         for eid in selected:
             hosts[urlparse(cat.entries[eid]["landing_url"]).hostname or ""].append(eid)
@@ -422,8 +446,9 @@ def run(
             if k4["result"] == "pass":
                 e.setdefault("provenance", {})["last_verified"] = today_s
             k5 = str(next((r for r in net_results if r["check"] == "K5"), {}).get("detail", ""))
-            states.set_flag(e, "licence_conflict", k5.startswith(LICENCE_CONFLICT))
-            states.set_flag(e, "licence_unconfirmed", k5.startswith(LICENCE_UNCONFIRMED))
+            if not k5.startswith(NOT_CHECKED):  # nothing was read: the flags of the last reading stay
+                states.set_flag(e, "licence_conflict", k5.startswith(LICENCE_CONFLICT))
+                states.set_flag(e, "licence_unconfirmed", k5.startswith(LICENCE_UNCONFIRMED))
         else:  # keep earlier network results
             results += [c for c in e.get("checks") or [] if c["check"] in ("K4", "K5", "K6", "K7")]
         usage, flags = rules.apply(e, allowlist, today_s)

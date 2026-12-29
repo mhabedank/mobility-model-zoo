@@ -25,10 +25,11 @@ from typing import Any
 import httpx
 
 from mobility_model_zoo.catalog import rules
-from mobility_model_zoo.catalog.checks import Throttle, make_client
+from mobility_model_zoo.catalog.checks import Throttle, compliance_lists, make_client
 from mobility_model_zoo.catalog.licence_text import evidence_text, excerpt, match_licence, normalise
 from mobility_model_zoo.catalog.model import Catalog, licence_allowlist
 from mobility_model_zoo.catalog.validate import DedupeIndex
+from mobility_model_zoo.compliance import signals
 
 MIN_AGREEMENT = 0.90
 MAX_DUPLICATE_RATE = 0.02
@@ -117,6 +118,8 @@ def run(
     if reader is None and model:
         reader = local_model_reader(model, vocabulary=sorted(known))
     client = make_client(transport, throttle or Throttle())
+    # evidence that robots.txt disallows is not requested; the row is reported as unread
+    signals.guard(client, *compliance_lists(zoo_root))
     rows = []
     try:
         for e in picked:

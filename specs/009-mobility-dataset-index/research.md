@@ -86,6 +86,13 @@ Any single reservation marks the entry "opt-out" for training. Embedded media me
 `DataMining`, C2PA training-and-mining assertions) is checked by the later download feature on the
 files themselves, not at index time.
 
+**Amendment 2026-12-29**: robots.txt is read before every request of K4–K7 and of the audit, not only
+before the landing page. K7 used to request the access address unasked, redirects were followed
+without a second look, and tdmrep.json, `ai.txt` and terms pages were read even where robots.txt
+disallows them. `signals.RobotsGuard`, a request hook with the same parser, agents and lists, now
+refuses such a request. An opt-out file that robots.txt disallows counts as absent; a terms page that
+it disallows counts as unreadable (C-F6).
+
 **Rationale**: One signal checker for index and fetch means one interpretation of the law. Fail
 closed matches feature 006. The two new signals also make the existing fetch path stricter, which
 is the safe direction.

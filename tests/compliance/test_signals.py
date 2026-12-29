@@ -160,3 +160,45 @@ def test_labels_come_from_the_list():
 def test_without_new_signals_both_are_absent():
     _, v = check(site())
     assert v.content_signal == "absent" and v.content_usage == "absent"
+
+
+def test_robots_covers_opt_out_files_terms_and_redirects():
+    """Only robots.txt itself is requested without asking robots.txt first."""
+    seen = []
+    robots = {
+        "news.example": "User-agent: *\nDisallow: /ai.txt\nDisallow: /.well-known/\n",
+        "terms.example": "User-agent: *\nDisallow: /\n",
+        "other.example": "User-agent: CCBot\nDisallow: /\n",
+    }
+
+    def handler(req):
+        if req.url.path == "/robots.txt":
+            return httpx.Response(200, text=robots[req.url.host])
+        seen.append(str(req.url))
+        return httpx.Response(302, headers={"location": "https://other.example/b"})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    ids, v = check(client, tos_url="https://terms.example/t")
+    assert ids == {"C-F6"} and "terms of service not read: robots.txt disallows" in v.reasons[0][1]
+    assert seen == []
+    ids, v = check(client)
+    assert (
+        ids == {"C-F1"}
+        and v.robots == "deny"
+        and v.reasons[0][1].startswith("redirect to other.example")
+    )
+    assert seen == ["https://news.example/a"]
+
+
+def test_robots_txt_may_redirect_and_the_guard_is_installed_once():
+    def handler(req):
+        if req.url.path == "/robots.txt":
+            return httpx.Response(301, headers={"location": "https://www.news.example/r.txt"})
+        if req.url.path == "/r.txt":
+            return httpx.Response(200, text="User-agent: *\nDisallow: /a\n")
+        raise AssertionError(req.url)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert signals.guard(client, LISTS) is signals.guard(client, LISTS)
+    with pytest.raises(signals.FetchRefused, match="robots.txt disallows"):
+        client.get("https://news.example/a")

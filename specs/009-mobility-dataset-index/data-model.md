@@ -143,6 +143,12 @@ lists them.
 | K8 | Usage rule applied (R5) | no |
 | K9 | Personal data in metadata (FR-031): `compliance.scan.pii` over `title`, `description` and `publisher.name`, plus handle and user-path patterns (`@name`, `/user/`, `/u/`, `?user=`) in addresses. Contact data (e-mail, phone) → `fail`; a handle or user path → `warn` plus the flag `personal_data_in_metadata` | no |
 
+No network check requests an address that robots.txt disallows, redirect hops included (R4). K7 then
+records `warn` with `not checked: robots.txt disallows …`. K5 does the same if the evidence was read
+earlier for the same licence, and keeps that reading and its flags; evidence that was never read is a
+`fail`, so it cannot clear an entry. If robots.txt is unreachable, nothing is requested and the result
+is `fail` with `retry later`.
+
 The offline checks (K1–K3, K8, K9) run in CI. They need no checkout of the zoo repository: the
 lists they read (`licence-allowlist.yaml`) ship with the package as package data, and the zoo
 repository's copy wins when `--zoo-root` is given. The network checks run through `zoo catalog check`.
