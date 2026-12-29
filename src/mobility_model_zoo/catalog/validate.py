@@ -86,6 +86,20 @@ def k1(entry: dict[str, Any]) -> list[Finding]:
     area = entry.get("origin_area")
     if area is not None and str(area) not in v.areas:
         bad("origin_area", area, sorted(v.areas), "areas")
+    subs = entry.get("sub_areas")
+    for i, sub_area in enumerate(subs if isinstance(subs, list) else []):
+        if not isinstance(sub_area, dict):
+            continue  # reported by the schema
+        scheme, code = sub_area.get("scheme"), sub_area.get("code")
+        if scheme not in v.sub_areas or not isinstance(code, str):
+            continue  # reported by the schema
+        field = f"sub_areas[{i}].code"
+        if code not in v.sub_areas[scheme]:
+            bad(field, code, v.sub_areas[scheme], f"sub-areas ({scheme})")
+        if scheme == "iso3166-2" and not code.startswith(f"{area}-"):
+            out.append(Finding(eid, "K1", "fail", field, f"{code!r} is not in origin_area {area!r}"))
+        if scheme == "de-ags" and area != "DE":
+            out.append(Finding(eid, "K1", "fail", field, f"de-ags needs origin_area 'DE', not {area!r}"))
     kind = (entry.get("publisher") or {}).get("kind")
     if kind is not None and kind not in v.kinds:
         bad("publisher.kind", kind, v.kinds, "source-kinds")

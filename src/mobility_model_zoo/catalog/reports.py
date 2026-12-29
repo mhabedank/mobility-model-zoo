@@ -70,6 +70,13 @@ def coverage(cat: Catalog) -> dict[str, Any]:
         "entries": len(entries),
         "by_language_modality": cells,
         "by_area": dict(sorted(Counter(str(e["origin_area"]) for e in entries).items())),
+        "by_sub_area": dict(
+            sorted(
+                Counter(
+                    c for e in entries for c in {s["code"] for s in e.get("sub_areas") or []}
+                ).items()
+            )
+        ),
         "by_kind": dict(sorted(Counter(e["publisher"]["kind"] for e in entries).items())),
         "by_permitted_use": dict(sorted(Counter(permitted_use(e) for e in entries).items())),
         "by_status": dict(sorted(Counter(e["status"]["value"] for e in entries).items())),
@@ -117,10 +124,13 @@ def render_coverage(rep: dict[str, Any]) -> str:
     ]
     for title, key in (
         ("By area", "by_area"),
+        ("By sub-national area", "by_sub_area"),
         ("By kind of source", "by_kind"),
         ("By permitted use", "by_permitted_use"),
         ("By status", "by_status"),
     ):
+        if key == "by_sub_area" and not rep[key]:
+            continue
         lines += ["", f"## {title}", "", "| Value | Entries |", "|---|---|"]
         lines += [f"| {k} | {v} |" for k, v in rep[key].items()]
     ld = rep["licence_determined"]

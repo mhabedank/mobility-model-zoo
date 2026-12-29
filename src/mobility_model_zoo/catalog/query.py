@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
+from mobility_model_zoo.catalog.model import vocab
+
 
 def permitted_use(entry: dict[str, Any]) -> str:
     return (entry.get("usage") or {}).get("permitted_use", "undetermined")
@@ -22,11 +24,25 @@ def _any(values: Iterable[str] | None, have: set[str]) -> bool:
     return not values or bool(set(values) & have)
 
 
+def _in_sub_area(entry: dict[str, Any], wanted: str) -> bool:
+    """True if the entry lists the code or an area inside it: a state (DE-ST) contains the AGS keys
+    with its prefix, a district (5 digits) contains its municipalities (8 digits)."""
+    prefix = vocab().ags_prefixes.get(wanted) or (wanted if len(wanted) == 5 else None)
+    for sub in entry.get("sub_areas") or []:
+        code = str(sub.get("code"))
+        if code == wanted:
+            return True
+        if sub.get("scheme") == "de-ags" and prefix and code.startswith(prefix):
+            return True
+    return False
+
+
 def select(
     entries: Iterable[dict[str, Any]],
     *,
     lang: list[str] | None = None,
     area: list[str] | None = None,
+    sub_area: list[str] | None = None,
     modality: list[str] | None = None,
     genre: list[str] | None = None,
     kind: list[str] | None = None,
@@ -46,6 +62,7 @@ def select(
         checks = [
             _any(lang, languages(e, include_transcripts)),
             _any(area, {str(e.get("origin_area"))}),
+            not sub_area or any(_in_sub_area(e, code) for code in sub_area),
             _any(modality, {rtype.get("modality")}),
             _any(genre, {rtype.get("genre")}),
             _any(kind, {(e.get("publisher") or {}).get("kind")}),
