@@ -4,6 +4,8 @@ Order: domain lists, robots.txt (project agent, `*`, AI crawler agents, Cloudfla
 IETF AIPREF `Content-Usage`), access barriers, TDMRep (well-known file, header, meta), the
 `Content-Usage` header, X-Robots-Tag and meta robots (`noai`), ai.txt, terms of service. The two
 2026 signals were added by feature 009 (research R4); both only add blocking reasons.
+A `RobotsGuard` on the client applies the domain lists and robots.txt to every single request,
+including redirect hops, opt-out files and terms pages; only robots.txt itself is exempt.
 Network errors and 5xx answers of robots.txt mean "do not fetch now"; RFC 9309 allows treating
 4xx (except 401/403) as "no robots.txt".
 """
@@ -230,10 +232,138 @@ class Lists:
     reservation_labels: list[str] = field(default_factory=lambda: list(DEFAULT_RESERVATION_LABELS))
 
 
-def _get(client: httpx.Client, url: str) -> httpx.Response | None:
+@dataclass
+class RobotsReading:
+    """What robots.txt of a host says about one URL (project agent, `*`, AI agents, 2026 signals)."""
+
+    robots: str = "absent"  # allow | deny | absent
+    sha256: str | None = None
+    content_signal: str = "absent"
+    content_usage: str = "absent"
+    reasons: list[tuple[str, str]] = field(default_factory=list)
+
+
+def unreachable(reasons: Iterable[tuple[str, str]]) -> bool:
+    """The refusal is temporary: robots.txt could not be read ("do not fetch now")."""
+    return any(c == "C-F1" and "unreachable" in r for c, r in reasons)
+
+
+class FetchRefused(httpx.RequestError):
+    """A request that was not sent because robots.txt or a domain list forbids it."""
+
+    def __init__(self, request: httpx.Request, reasons: list[tuple[str, str]], reading: RobotsReading):
+        super().__init__("; ".join(r for _, r in reasons), request=request)
+        self.reasons, self.reading = reasons, reading
+
+
+ROBOTS_FETCH = "mmz_robots_fetch"  # request extension: this request reads robots.txt itself
+
+
+class RobotsGuard:
+    """Request hook: every request of a client, each redirect hop included, is checked against the
+    domain lists and robots.txt of its host before it is sent. Only robots.txt itself is exempt."""
+
+    def __init__(self, client: httpx.Client, lists: Lists, url_hash=None):
+        self.client, self.lists, self.url_hash = client, lists, url_hash
+        self.robots: dict[str, httpx.Response] = {}
+
+    def listed(self, url: str) -> list[tuple[str, str]]:
+        host, out = urlparse(url).hostname or "", []
+        if host_matches(host, self.lists.denylist):
+            out.append(("C-F5", "domain on the deny list"))
+        if host_matches(host, self.lists.piracy):
+            out.append(("C-F5", "domain on the piracy list"))
+        if self.url_hash and self.url_hash(canonical(url)) in self.lists.suppressed_url_hashes:
+            out.append(("C-F5", "URL on the suppression list"))
+        return out
+
+    def _robots_txt(self, base: str) -> httpx.Response | None:
+        response = self.robots.get(base)
+        if response is None:
+            try:
+                response = self.client.get(
+                    urljoin(base, "/robots.txt"),
+                    headers={"User-Agent": USER_AGENT},
+                    follow_redirects=True,
+                    timeout=30,
+                    extensions={ROBOTS_FETCH: True},
+                )
+            except httpx.HTTPError:
+                return None
+            if response.status_code < 500:  # an outage is not remembered: the next request retries
+                self.robots[base] = response
+        return response
+
+    def read(self, url: str) -> RobotsReading:
+        parsed = urlparse(url)
+        robots = self._robots_txt(f"{parsed.scheme}://{parsed.netloc}")
+        out = RobotsReading()
+        if robots is None or robots.status_code >= 500:
+            out.reasons.append(("C-F1", "robots.txt unreachable; retry later"))
+        elif robots.status_code in (401, 403):
+            out.robots = "deny"
+            out.reasons.append(("C-F1", f"robots.txt answered {robots.status_code}"))
+        elif robots.status_code < 400:
+            out.sha256 = _sha(robots.content)
+            path = parsed.path or "/"
+            if parsed.query:
+                path += "?" + parsed.query
+            ok, denied = evaluate_robots(robots.text, path, self.lists.ai_agents)
+            out.robots = "allow" if ok else "deny"
+            if not ok:
+                out.reasons.append(("C-F1", f"robots.txt disallows {', '.join(denied)}"))
+            signal = robots_preferences(robots.text, "Content-Signal", path)
+            if signal:
+                no = reserved(signal, self.lists.reservation_labels)
+                out.content_signal = "deny" if no else "allow"
+                if no:
+                    out.reasons.append(("C-F1", f"robots.txt Content-Signal reserves {', '.join(no)}"))
+            usage = robots_preferences(robots.text, "Content-Usage", path)
+            if usage:
+                no = reserved(usage, self.lists.reservation_labels)
+                out.content_usage = "deny" if no else "allow"
+                if no:
+                    out.reasons.append(("C-F2", f"robots.txt Content-Usage reserves {', '.join(no)}"))
+        return out
+
+    def __call__(self, request: httpx.Request) -> None:
+        if request.extensions.get(ROBOTS_FETCH):
+            return
+        url = str(request.url)
+        reasons, reading = self.listed(url), RobotsReading()
+        if not reasons:
+            reading = self.read(url)
+            reasons = reading.reasons
+        if reasons:
+            raise FetchRefused(request, reasons, reading)
+
+
+def guard(client: httpx.Client, lists: Lists, url_hash=None) -> RobotsGuard:
+    """Put a RobotsGuard on `client` (once; a second call returns the first guard)."""
+    hooks = client.event_hooks
+    for hook in hooks["request"]:
+        if isinstance(hook, RobotsGuard):
+            return hook
+    new = RobotsGuard(client, lists, url_hash)
+    hooks["request"].append(new)
+    client.event_hooks = hooks
+    return new
+
+
+def _fetch(client: httpx.Client, url: str) -> httpx.Response | None:
+    """The response, None on a network error; raises FetchRefused if the guard forbids the request."""
     try:
         return client.get(url, headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30)
+    except FetchRefused:
+        raise
     except httpx.HTTPError:
+        return None
+
+
+def _get(client: httpx.Client, url: str) -> httpx.Response | None:
+    try:
+        return _fetch(client, url)
+    except FetchRefused:
         return None
 
 
@@ -246,54 +376,33 @@ def check_url(
     fetch_content: bool = True,
     url_hash=None,
 ) -> tuple[Verdict, httpx.Response | None]:
-    """Run every signal for `url`. With fetch_content the page itself is fetched (and returned)."""
+    """Run every signal for `url`. With fetch_content the page itself is fetched (and returned).
+
+    The client gets a RobotsGuard, so no request, not even a redirect hop, reaches an address that
+    robots.txt disallows.
+    """
     own = client is None
     client = client or httpx.Client()
+    checker = guard(client, lists, url_hash)
     v = Verdict(url=url, fetched_at=dt.datetime.now(dt.UTC).isoformat(timespec="seconds"))
     try:
         parsed = urlparse(url)
-        host, base = parsed.hostname or "", f"{parsed.scheme}://{parsed.netloc}"
-        if host_matches(host, lists.denylist):
-            v.denylist = True
-            v.block("C-F5", "domain on the deny list")
-        if host_matches(host, lists.piracy):
-            v.denylist = True
-            v.block("C-F5", "domain on the piracy list")
-        if url_hash and url_hash(canonical(url)) in lists.suppressed_url_hashes:
-            v.block("C-F5", "URL on the suppression list")
+        base = f"{parsed.scheme}://{parsed.netloc}"
+        for check_id, reason in checker.listed(url):
+            v.denylist = v.denylist or reason.startswith("domain")
+            v.block(check_id, reason)
         if v.reasons:
             return v, None
 
-        robots = _get(client, urljoin(base, "/robots.txt"))
-        if robots is None or robots.status_code >= 500:
-            v.block("C-F1", "robots.txt unreachable; retry later")
-        elif robots.status_code in (401, 403):
-            v.robots = "deny"
-            v.block("C-F1", f"robots.txt answered {robots.status_code}")
-        elif robots.status_code >= 400:
-            v.robots = "absent"
-        else:
-            v.robots_sha256 = _sha(robots.content)
-            path = parsed.path or "/"
-            if parsed.query:
-                path += "?" + parsed.query
-            ok, denied = evaluate_robots(robots.text, path, lists.ai_agents)
-            v.robots = "allow" if ok else "deny"
-            if not ok:
-                v.block("C-F1", f"robots.txt disallows {', '.join(denied)}")
-            signal = robots_preferences(robots.text, "Content-Signal", path)
-            if signal:
-                no = reserved(signal, lists.reservation_labels)
-                v.content_signal = "deny" if no else "allow"
-                if no:
-                    v.block("C-F1", f"robots.txt Content-Signal reserves {', '.join(no)}")
-            usage = robots_preferences(robots.text, "Content-Usage", path)
-            if usage:
-                no = reserved(usage, lists.reservation_labels)
-                v.content_usage = "deny" if no else "allow"
-                if no:
-                    v.block("C-F2", f"robots.txt Content-Usage reserves {', '.join(no)}")
+        reading = checker.read(url)
+        v.robots, v.robots_sha256 = reading.robots, reading.sha256
+        v.content_signal, v.content_usage = reading.content_signal, reading.content_usage
+        for check_id, reason in reading.reasons:
+            v.block(check_id, reason)
+        if unreachable(v.reasons):  # nothing on this host may be requested now
+            return v, None
 
+        # The guard also covers the opt-out files: one that robots.txt disallows counts as absent.
         tdm = _get(client, urljoin(base, "/.well-known/tdmrep.json"))
         if tdm is not None and tdm.status_code == 200:
             try:
@@ -332,8 +441,14 @@ def check_url(
 
         if tos_url:
             v.tos_url = tos_url
-            tos = _get(client, tos_url)
-            if tos is None or tos.status_code >= 400:
+            refused = ""
+            try:
+                tos = _fetch(client, tos_url)
+            except FetchRefused as e:
+                tos, refused = None, str(e)
+            if refused:
+                v.block("C-F6", f"terms of service not read: {refused}")
+            elif tos is None or tos.status_code >= 400:
                 v.block("C-F6", "terms of service unreachable")
             else:
                 v.tos_sha256 = _sha(tos.content)
@@ -341,7 +456,15 @@ def check_url(
 
         page = None
         if fetch_content and v.allowed:
-            page = _get(client, url)
+            try:
+                page = _fetch(client, url)
+            except FetchRefused as e:  # a redirect led to an address that must not be requested
+                for name in ("robots", "content_signal", "content_usage"):
+                    if getattr(e.reading, name) == "deny":
+                        setattr(v, name, "deny")
+                for check_id, reason in e.reasons:
+                    v.block(check_id, f"redirect to {e.request.url.host}: {reason}")
+                return v, None
             if page is None:
                 v.block("C-F7", "page unreachable")
                 return v, None
