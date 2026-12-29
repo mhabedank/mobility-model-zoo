@@ -50,7 +50,7 @@ Input: one scope (languages, areas, subdomains, modalities) and the catalog path
 
 | Command | Behaviour | FR |
 |---|---|---|
-| `zoo catalog query [--lang L…] [--area A…] [--modality M…] [--genre G…] [--kind K…] [--topic T…] [--subdomain S…] [--status S…] [--use U…] [--transcripts yes\|no] [--origin O…] [--min-quality N] [--format table\|json\|ids]` | Filters by AND across options and OR within one option. A language filter matches entries that list the language, or that list it only as a transcript language when `--include-transcripts` is set. | FR-025 |
+| `zoo catalog query [--lang L…] [--area A…] [--sub-area C…] [--modality M…] [--genre G…] [--kind K…] [--topic T…] [--subdomain S…] [--status S…] [--use U…] [--transcripts yes\|no] [--origin O…] [--min-quality N] [--format table\|json\|ids]` | Filters by AND across options and OR within one option. A language filter matches entries that list the language, or that list it only as a transcript language when `--include-transcripts` is set. `--sub-area` with a state also matches entries that list only districts of it. | FR-025 |
 | `zoo catalog report coverage [--out DIR]` | Writes `reports/<date>-coverage.{md,json}` and prints the gap list. | FR-026 |
 | `zoo catalog report languages [--out DIR]` | Writes `reports/<date>-languages.{md,json}` (R9). | FR-027 |
 | `zoo catalog audit [--sample N] [--dup-sample M] [--seed S] [--model ID]` | The independent re-check of the usage decision on N entries (default 30) and the duplicate audit on M entries (default 50) (R8). Exit 1 if agreement is below 90% or any cleared entry is classified `not_usable` (SC-005). | SC-005, SC-008 |

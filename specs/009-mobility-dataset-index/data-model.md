@@ -35,6 +35,7 @@ One resource, either a collection or an item. File name = `id`.
 | `description` | string ≤ 600 chars | should | `dct:description` | In the curator's own words, never copied (FR-032). Harvesters leave it empty; only the discovery agent or the owner writes it. |
 | `languages[]` | `{code, origin}` | yes, ≥ 1 | `dct:language` | `code` is BCP 47 from the vocabulary; `zxx` = not applicable, `und` = unknown. `origin` is one of `original`, `human_translated`, `machine_translated`, `ai_generated`, `unknown` (FR-009). `zxx` and `und` cannot be combined with other codes. |
 | `origin_area` | ISO 3166-1 alpha-2 \| region code | yes | `dct:spatial` | `001` = global, `EU`, or another M49 region (R3). |
+| `sub_areas[]` | `{scheme, code}` | no | `dct:spatial` | Added 2026-12-29. `scheme` is `iso3166-2` (code starts with `<origin_area>-`) or `de-ags` (5 or 8 digits, only with `origin_area` `DE`); codes come from the vocabulary. |
 | `publisher.name` | string | yes | `dct:publisher` | Checked by K9 for contact data and handles (FR-031). |
 | `publisher.kind` | enum *source kind* | yes | (none) | The kind of source (FR-005). |
 | `publisher.ids` | `{ror?, wikidata?}` | no | `adms:identifier` | |
@@ -200,6 +201,7 @@ Every report records `catalog_commit`, `catalog_sha256` and `vocab_version`.
 |---|---|
 | `languages.yaml` | Allowed BCP 47 codes with English names; `targets` = the 34 target languages of FR-023. |
 | `areas.yaml` | ISO 3166-1 alpha-2 list plus regions (`EU`, `001`, `150`, …). |
+| `sub-areas.yaml` | Allowed `sub_areas` codes per scheme, and the AGS prefix of each German state. |
 | `source-kinds.yaml` | parliament, government, research, open_data_portal, company, association, standards_body, media, community, education, individual, international_org. |
 | `resource-types.yaml` | The modalities with their DCMI mapping, and the genres allowed per modality. |
 | `subdomains.yaml` | road, rail, public_transport, cycling, walking, micromobility, shared_mobility, aviation, maritime, freight_logistics, ev_charging, automated_driving, vehicle_technology, vehicle_security, condition_monitoring, urban_planning, rural_mobility, policy_regulation, safety, accessibility. |

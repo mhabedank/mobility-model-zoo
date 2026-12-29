@@ -382,6 +382,9 @@ def _select(cat, **filters):
 QUERY_OPTS = dict(
     lang=typer.Option(None, "--lang"),
     area=typer.Option(None, "--area"),
+    sub_area=typer.Option(
+        None, "--sub-area", help="ISO 3166-2 code or AGS key; a state includes its districts."
+    ),
     modality=typer.Option(None, "--modality"),
     genre=typer.Option(None, "--genre"),
     kind=typer.Option(None, "--kind"),
@@ -404,6 +407,7 @@ def _filters(**kw) -> dict[str, Any]:
 def query_cmd(
     lang: list[str] = QUERY_OPTS["lang"],
     area: list[str] = QUERY_OPTS["area"],
+    sub_area: list[str] = QUERY_OPTS["sub_area"],
     modality: list[str] = QUERY_OPTS["modality"],
     genre: list[str] = QUERY_OPTS["genre"],
     kind: list[str] = QUERY_OPTS["kind"],
@@ -428,6 +432,7 @@ def query_cmd(
             **_filters(
                 lang=lang,
                 area=area,
+                sub_area=sub_area,
                 modality=modality,
                 genre=genre,
                 kind=kind,
@@ -524,6 +529,7 @@ def fetchlist_cmd(
     name: str,
     lang: list[str] = QUERY_OPTS["lang"],
     area: list[str] = QUERY_OPTS["area"],
+    sub_area: list[str] = QUERY_OPTS["sub_area"],
     modality: list[str] = QUERY_OPTS["modality"],
     genre: list[str] = QUERY_OPTS["genre"],
     kind: list[str] = QUERY_OPTS["kind"],
@@ -545,6 +551,7 @@ def fetchlist_cmd(
         filters = _filters(
             lang=lang,
             area=area,
+            sub_area=sub_area,
             modality=modality,
             genre=genre,
             kind=kind,

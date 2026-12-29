@@ -99,6 +99,29 @@
       "type": "string",
       "pattern": "^([A-Z]{2}|[0-9]{3})$"
     },
+    "sub_areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scheme",
+          "code"
+        ],
+        "properties": {
+          "scheme": {
+            "enum": [
+              "iso3166-2",
+              "de-ags"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^([A-Z]{2}-[A-Z0-9]{1,3}|[0-9]{5}|[0-9]{8})$"
+          }
+        }
+      }
+    },
     "publisher": {
       "type": "object",
       "additionalProperties": false,

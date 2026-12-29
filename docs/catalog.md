@@ -47,6 +47,8 @@ Every entry carries these mandatory facts (FR-005):
 - quality score;
 - provenance.
 
+The optional field `sub_areas` narrows a country down to states or districts. Each item has a `scheme` and a `code`: `iso3166-2` with a code such as `DE-ST`, which must belong to the entry's `origin_area`, or `de-ags` with a quoted German municipality key such as `'15003'`, allowed only for `origin_area: DE`. The allowed codes are in `vocab/sub-areas.yaml`: the 16 German states and the districts of Saxony-Anhalt so far; other areas, including 8-digit municipality keys, must be added there first. `zoo catalog query --sub-area DE-ST` also finds entries that list only a district of that state. The coverage report counts each listed code as written, so a district does not add to its state.
+
 Checks and rules add the opt-out `signals`, the provisional `usage` (`permitted_use`, `redistribution` and the rule that decided them), the `checks` and the `status`. The data model is `specs/009-mobility-dataset-index/data-model.md`, and the authoritative schema is `src/mobility_model_zoo/catalog/schemas/entry.schema.json`.
 
 Status: `candidate` → `verified` → `cleared` (for fetch) → `fetched`. The end states are `rejected`, `retired` and `withdrawn`; entries in them stay in the index so discovery does not propose them again.

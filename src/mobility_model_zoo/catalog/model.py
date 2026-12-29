@@ -39,6 +39,7 @@ KEY_ORDER = [
     "description",
     "languages",
     "origin_area",
+    "sub_areas",
     "publisher",
     "landing_url",
     "resource_type",
@@ -129,6 +130,8 @@ class Vocab:
     targets: list[str]
     countries: dict[str, str]
     regions: dict[str, str]
+    sub_areas: dict[str, dict[str, str]]  # scheme -> code -> name
+    ags_prefixes: dict[str, str]  # ISO 3166-2 code of a German state -> two-digit AGS prefix
     kinds: dict[str, str]
     modalities: dict[str, dict[str, Any]]
     subdomains: dict[str, str]
@@ -152,6 +155,11 @@ def vocab() -> Vocab:
         targets=list(files["languages"]["targets"]),
         countries={str(k): v for k, v in files["areas"]["countries"].items()},
         regions={str(k): v for k, v in files["areas"]["regions"].items()},
+        sub_areas={
+            "iso3166-2": {k: v["name"] for k, v in files["sub-areas"]["iso3166-2"].items()},
+            "de-ags": dict(files["sub-areas"]["de-ags"]),
+        },
+        ags_prefixes={k: v["ags_prefix"] for k, v in files["sub-areas"]["iso3166-2"].items()},
         kinds=files["source-kinds"]["kinds"],
         modalities=files["resource-types"]["modalities"],
         subdomains=files["subdomains"]["subdomains"],

@@ -1,0 +1,48 @@
+# Sub-national areas for `sub_areas` (check K1). Extend the list here, from the same sources.
+#
+# de-ags: official municipality key (Amtlicher Gemeindeschluessel) of the districts and district-free
+#   cities, and the two-digit state prefix `ags_prefix`. Source: Statistisches Bundesamt (Destatis),
+#   Gemeindeverzeichnis, "Kreisfreie Staedte und Landkreise nach Flaeche, Bevoelkerung und
+#   Bevoelkerungsdichte", territorial status 2024-12-31, published September 2025, opened 2026-12-29:
+#   https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/04-kreise.html
+#   (c) Statistisches Bundesamt (Destatis), 2025; reproduction and distribution, also in part, are
+#   permitted with attribution. Changed: only keys and names of the listed areas are taken over.
+# iso3166-2: subdivision codes and English names from Unicode CLDR 48 (Unicode-3.0), opened 2026-12-29:
+#   https://github.com/unicode-org/cldr/blob/release-48/common/subdivisions/en.xml
+#   CLDR writes DE-ST as `dest`. The ISO browsing platform refuses automated reading, so ISO itself was
+#   not opened. States are joined to their AGS prefix by the German name in both sources.
+version: 1
+changelog:
+- {date: "2026-12-29", change: "initial list: 16 German states, 14 districts of Saxony-Anhalt", reason: feature 009 (sub_areas)}
+iso3166-2:
+  DE-BB: {name: Brandenburg, ags_prefix: '12'}
+  DE-BE: {name: Berlin, ags_prefix: '11'}
+  DE-BW: {name: Baden-Württemberg, ags_prefix: '08'}
+  DE-BY: {name: Bavaria, ags_prefix: '09'}
+  DE-HB: {name: Bremen, ags_prefix: '04'}
+  DE-HE: {name: Hesse, ags_prefix: '06'}
+  DE-HH: {name: Hamburg, ags_prefix: '02'}
+  DE-MV: {name: Mecklenburg-Vorpommern, ags_prefix: '13'}
+  DE-NI: {name: Lower Saxony, ags_prefix: '03'}
+  DE-NW: {name: North Rhine-Westphalia, ags_prefix: '05'}
+  DE-RP: {name: Rhineland-Palatinate, ags_prefix: '07'}
+  DE-SH: {name: Schleswig-Holstein, ags_prefix: '01'}
+  DE-SL: {name: Saarland, ags_prefix: '10'}
+  DE-SN: {name: Saxony, ags_prefix: '14'}
+  DE-ST: {name: Saxony-Anhalt, ags_prefix: '15'}
+  DE-TH: {name: Thuringia, ags_prefix: '16'}
+de-ags:
+  '15001': "Dessau-Roßlau, Stadt"
+  '15002': "Halle (Saale), Stadt"
+  '15003': "Magdeburg, Landeshauptstadt"
+  '15081': "Altmarkkreis Salzwedel"
+  '15082': "Anhalt-Bitterfeld"
+  '15083': "Börde"
+  '15084': "Burgenlandkreis"
+  '15085': "Harz"
+  '15086': "Jerichower Land"
+  '15087': "Mansfeld-Südharz"
+  '15088': "Saalekreis"
+  '15089': "Salzlandkreis"
+  '15090': "Stendal"
+  '15091': "Wittenberg"
