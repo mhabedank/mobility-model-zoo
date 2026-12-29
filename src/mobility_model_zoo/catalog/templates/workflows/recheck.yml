@@ -1,5 +1,6 @@
 # Monthly re-check of links, licence evidence and opt-out signals (FR-020, SC-009, feature 009).
-# Commits changed entries to this repository only.
+# Commits changed entries to this repository only. The check stops after its time budget and leaves
+# the rest to the next run, which starts with the entries not checked for the longest time.
 name: recheck
 on:
   schedule:
@@ -7,6 +8,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: recheck
 jobs:
   recheck:
     runs-on: ubuntu-latest
@@ -18,13 +21,25 @@ jobs:
           uv venv
           uv pip install --no-deps "mobility-model-zoo @ git+https://github.com/mhabedank/mobility-model-zoo"
           uv pip install pyyaml jsonschema typer httpx rapidfuzz python-dotenv jinja2 markdown-it-py
-      - run: .venv/bin/zoo catalog --catalog . check
+      # 300 min budget + 5 min for entries already started; the job limit is 360 min.
+      - run: .venv/bin/zoo catalog --catalog . check --budget 300
+        timeout-minutes: 330
       - name: commit changed entries
+        if: ${{ !cancelled() }} # also after a failed or timed-out check: finished entries are on disk
         run: |
           git config user.name "catalog-recheck"
           git config user.email "catalog-recheck@users.noreply.github.com"
+          # The branch may have moved during the run. Entries changed there keep that change; their
+          # result is dropped and the next run checks them first.
+          git fetch --quiet origin "$GITHUB_REF_NAME"
+          upstream=$(git rev-parse FETCH_HEAD)
+          git diff --name-only --no-renames -z HEAD "$upstream" -- entries |
+            while IFS= read -r -d '' file; do
+              git checkout --quiet HEAD -- "$file" 2>/dev/null || true # new there: nothing to undo
+            done
           git add entries
           if ! git diff --cached --quiet; then
-            git commit -m "Monthly re-check $(date -u +%Y-%m-%d)"
-            git push
+            git commit --quiet -m "Monthly re-check $(date -u +%Y-%m-%d)"
+            git rebase --quiet "$upstream"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
