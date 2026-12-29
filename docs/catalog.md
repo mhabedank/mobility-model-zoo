@@ -163,6 +163,9 @@ The command refuses criteria that changed after the first pilot run unless `crit
 ## Maintenance
 
 - **Monthly re-check:** the `recheck` workflow of the catalog repository runs `zoo catalog check` on the 1st of each month and commits changed entries. It re-checks candidates, verified entries and cleared entries last verified more than 180 days ago (FR-020, SC-009). A changed licence page, a new opt-out signal or an unreachable page revokes `cleared`. Run `zoo catalog check` by hand only as a fallback.
+  - A run has a time budget (`--budget MINUTES`, default 300, `0` = no limit), because a CI job ends after 6 hours. Then no further entry is started, entries already started get 5 more minutes, and the exit code is 0. Every entry is written as soon as it is checked; entries not reached stay untouched and are counted as `not_reached`.
+  - The entries whose last network check (K4) is the oldest come first, so consecutive runs together cover the whole index. Entries of one landing host run one after the other; `doi.org` takes longest, because it has the most entries to check and some publisher sites behind it only answer with a timeout.
+  - The log names every entry that took a minute or more (`slow: …`).
 - **Owner queue:** `zoo catalog flags`.
 - **Objections:** log the request first, then withdraw the entry:
 

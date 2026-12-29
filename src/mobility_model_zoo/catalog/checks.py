@@ -5,17 +5,21 @@ the signal checker of feature 006 and fetch only landing, licence and robots pag
 resource itself (FR-001, FR-024). Requests are throttled to one per second per host, at most eight
 hosts run in parallel, and robots.txt, tdmrep.json and ai.txt are fetched once per host and run.
 No address that robots.txt disallows is requested, redirect hops included (`signals.RobotsGuard`).
+
+A run has a time budget: when it is used up no further entry is started, and what was checked is
+already written. The entries not checked for the longest time come first, so that several runs
+together cover the whole index.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import queue
 import threading
 import time
-from collections import defaultdict
-from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import defaultdict, deque
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -44,6 +48,10 @@ NOT_CHECKED = "not checked: "
 
 MAX_HOSTS = 8
 PER_HOST_SECONDS = 1.0
+GRACE_SECONDS = 300.0  # after the budget: how long entries already started may still finish
+ENTRY_SECONDS = 1800.0  # an entry still running at the end after this long is recorded as failed
+BODY_SECONDS = 120.0  # one response body; the 30 s timeout of httpx only covers the gap between chunks
+SLOW_SECONDS = 60.0  # entries that took longer are named in the log
 CACHED_PATHS = ("/robots.txt", "/.well-known/tdmrep.json", "/ai.txt")
 SIGNAL_FIELDS = (
     "robots",
@@ -87,9 +95,27 @@ def _retry_after(value: str | None) -> float:
         return 10.0
 
 
+class _TimedStream(httpx.SyncByteStream):
+    """A response body that must arrive within `limit` seconds, however steadily it trickles in."""
+
+    def __init__(self, inner: httpx.SyncByteStream, request: httpx.Request, limit: float, clock):
+        self.inner, self.request, self.limit, self.clock = inner, request, limit, clock
+
+    def __iter__(self) -> Iterator[bytes]:
+        start = self.clock()
+        for chunk in self.inner:
+            if self.clock() - start > self.limit:
+                raise httpx.ReadTimeout(f"body took over {self.limit:.0f} s", request=self.request)
+            yield chunk
+
+    def close(self) -> None:
+        self.inner.close()
+
+
 class CachingTransport(httpx.BaseTransport):
     """Throttles every request per host, retries 429 answers after Retry-After (at most 3 times,
-    60 s each) and caches robots.txt, tdmrep.json and ai.txt per run."""
+    60 s each), limits the time of a response body and caches robots.txt, tdmrep.json and ai.txt
+    per run."""
 
     def __init__(self, inner: httpx.BaseTransport, throttle: Throttle):
         self.inner, self.throttle = inner, throttle
@@ -113,6 +139,7 @@ class CachingTransport(httpx.BaseTransport):
             self.throttle.sleep(_retry_after(response.headers.get("retry-after")))
             self.throttle.wait(request.url.host)
             response = self.inner.handle_request(request)
+        response.stream = _TimedStream(response.stream, request, BODY_SECONDS, self.throttle.clock)
         if cacheable:
             body = response.read()  # decoded: drop the encoding headers so it is not decoded twice
             headers = {
@@ -348,6 +375,93 @@ def select(
     return sorted(out)
 
 
+def _last_checked(entry: dict[str, Any]) -> str:
+    """Day of the last network check, passed or not; empty (sorts first) if there was none.
+    `provenance.last_verified` would not do: it stands still while an entry keeps failing."""
+    return str(_old(entry, "K4").get("at") or "")[:10]
+
+
+NetResult = tuple[list[dict[str, Any]], dict[str, Any] | None, bool]
+
+
+def _check_failed(why: str) -> NetResult:
+    return [_result("K4", "fail", f"check failed: {why}"[:300])], None, False
+
+
+def _in_lanes(
+    cat: Catalog,
+    selected: list[str],
+    work: Callable[[str], NetResult],
+    budget: float | None,
+    clock: Callable[[], float],
+) -> Iterator[tuple[str, NetResult, float]]:
+    """Yield (entry id, result, seconds) as entries finish.
+
+    At most MAX_HOSTS landing hosts are worked on at once, each by one thread. A free thread takes
+    the entry not checked for the longest time whose host is free; on a tie the host with the most
+    entries left, because its entries can only run one after the other. After `budget` seconds no
+    entry is started; entries still running GRACE_SECONDS later are given up.
+    """
+    waiting: dict[str, deque[tuple[str, str]]] = defaultdict(deque)
+    for day, eid in sorted((_last_checked(cat.entries[eid]), eid) for eid in selected):
+        waiting[_landing_host(cat.entries[eid])].append((day, eid))
+    busy: dict[str, tuple[str, float]] = {}  # host -> (entry id, start)
+    lock = threading.Lock()
+    done: queue.Queue[tuple[str, NetResult, float] | None] = queue.Queue()
+    deadline = None if budget is None else clock() + budget
+
+    def take() -> tuple[str, str, float] | None:
+        with lock:
+            free = [h for h in waiting if h not in busy]
+            now = clock()
+            # no free host: the threads on the busy hosts go on with the entries left there
+            if not free or (deadline is not None and now >= deadline):
+                return None
+            host = min(free, key=lambda h: (waiting[h][0][0], -len(waiting[h]), h))
+            _, eid = waiting[host].popleft()
+            if not waiting[host]:
+                del waiting[host]
+            busy[host] = (eid, now)
+            return host, eid, now
+
+    def lane() -> None:
+        while (job := take()) is not None:
+            host, eid, start = job
+            result = work(eid)
+            with lock:
+                del busy[host]
+            done.put((eid, result, clock() - start))
+        done.put(None)
+
+    running = min(MAX_HOSTS, len(waiting))
+    # daemon threads: a request that hangs must not keep the process alive after the budget
+    for thread in [threading.Thread(target=lane, daemon=True) for _ in range(running)]:
+        thread.start()
+    while running:
+        try:
+            item = done.get(
+                timeout=None if deadline is None else max(deadline + GRACE_SECONDS - clock(), 0.0)
+            )
+        except queue.Empty:
+            break
+        if item is None:
+            running -= 1
+        else:
+            yield item
+    with lock:
+        stuck = list(busy.values())
+    for eid, start in stuck:  # recorded, so that a hanging entry does not come first in every run
+        if (seconds := clock() - start) >= ENTRY_SECONDS:
+            yield eid, _check_failed(f"no result after {seconds:.0f} s"), seconds
+
+
+def _landing_host(entry: dict[str, Any]) -> str:
+    try:
+        return urlparse(entry["landing_url"]).hostname or ""
+    except ValueError:
+        return ""
+
+
 def _changed(entry: dict[str, Any], before: dict[str, Any]) -> list[str]:
     out = []
     k5 = _old(entry, "K5").get("previous") or {}
@@ -377,7 +491,11 @@ def run(
     transport: httpx.BaseTransport | None = None,
     throttle: Throttle | None = None,
     today: dt.date | None = None,
+    budget: float | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> dict[str, int]:
+    """Check the selected entries and write each one as soon as it is done. After `budget` seconds
+    (None: no limit) the rest stays untouched and is counted as `not_reached`."""
     from mobility_model_zoo.release.errors import HubError
 
     day = today or dt.date.today()
@@ -389,37 +507,9 @@ def run(
     for f in catalog_findings:
         by_entry[f.entry_id].append(f)
 
-    net: dict[str, tuple[list[dict[str, Any]], dict[str, Any] | None, bool]] = {}
-    if network and selected:
-        lists, url_hash = compliance_lists(zoo_root)
-        client = make_client(transport, throttle)
-        signals.guard(client, lists, url_hash)
-        hosts: dict[str, list[str]] = defaultdict(list)
-        for eid in selected:
-            hosts[urlparse(cat.entries[eid]["landing_url"]).hostname or ""].append(eid)
-
-        def one(eid: str) -> tuple[list[dict[str, Any]], dict[str, Any] | None, bool]:
-            # a malformed address (e.g. a host label over 63 characters) must not end the whole run
-            try:
-                return network_checks(cat.entries[eid], client, lists, url_hash, today_s)
-            except Exception as e:  # noqa: BLE001 - reported as a K4 failure of this entry
-                why = f"check failed: {type(e).__name__}: {e}"[:300]
-                return [_result("K4", "fail", why)], None, False
-
-        def work(group: list[str]) -> list[tuple[str, Any]]:
-            return [(eid, one(eid)) for eid in group]
-
-        with ThreadPoolExecutor(max_workers=MAX_HOSTS) as pool:
-            # report in completion order: one large host must not hide progress on the others
-            for future in as_completed([pool.submit(work, g) for g in hosts.values()]):
-                net.update(dict(future.result()))
-                say(f"network checks: {len(net)}/{len(selected)} entries")
-        client.close()
-        if not any(reachable for _, _, reachable in net.values()):
-            raise HubError("no host was reachable; check the network and run again")
-
     summary: dict[str, int] = defaultdict(int)
-    for eid in selected:
+
+    def finish(eid: str, net: NetResult | None) -> None:
         e = cat.entries[eid]
         before = {
             "licence": _prev_licence(e),
@@ -431,8 +521,8 @@ def run(
         for f in offline:
             if f.flag:
                 states.set_flag(e, f.flag)
-        if eid in net:
-            net_results, new_signals, reachable = net[eid]
+        if net is not None:
+            net_results, new_signals, _ = net
             results += net_results
             if new_signals is not None:
                 e["signals"] = new_signals
@@ -462,6 +552,46 @@ def run(
         cat.write_entry(e)
         summary[new] += 1
         summary["checked"] += 1
+
+    if not (network and selected):
+        for eid in selected:
+            finish(eid, None)
+        return dict(summary)
+
+    lists, url_hash = compliance_lists(zoo_root)
+    client = make_client(transport, throttle)
+    signals.guard(client, lists, url_hash)
+
+    def work(eid: str) -> NetResult:
+        # a malformed address (e.g. a host label over 63 characters) must not end the whole run
+        try:
+            return network_checks(cat.entries[eid], client, lists, url_hash, today_s)
+        except Exception as e:  # noqa: BLE001 - reported as a K4 failure of this entry
+            return _check_failed(f"{type(e).__name__}: {e}")
+
+    done, online = 0, False
+    held: list[tuple[str, NetResult]] = []  # nothing is written before one host has answered
+    for eid, result, seconds in _in_lanes(cat, selected, work, budget, clock):
+        done += 1
+        held.append((eid, result))
+        online = online or result[2]
+        if online:
+            for item in held:
+                finish(*item)
+            held.clear()
+        if seconds >= SLOW_SECONDS:
+            say(f"slow: {eid} ({_landing_host(cat.entries[eid])}) took {seconds:.0f} s")
+        if done % 50 == 0 or done == len(selected):
+            say(f"network checks: {done}/{len(selected)} entries")
+    client.close()
+    if done and not online:
+        raise HubError("no host was reachable; check the network and run again")
+    if done < len(selected):
+        summary["not_reached"] = len(selected) - done
+        say(
+            f"time budget used up: {done}/{len(selected)} entries checked and written; "
+            "the next run starts with the rest"
+        )
     return dict(summary)
 
 

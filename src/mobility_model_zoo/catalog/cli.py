@@ -170,6 +170,13 @@ def check_cmd(
         180, "--stale", help="Re-check cleared entries verified more than DAYS ago."
     ),
     offline_only: bool = typer.Option(False, "--offline", help="Only the offline checks; no network."),
+    budget: int = typer.Option(
+        300,
+        "--budget",
+        min=0,
+        help="Start no new network check after MINUTES; the rest is left for the next run "
+        "(0 = no limit).",
+    ),
     zoo_root: Path | None = ZOO_ROOT,
 ) -> None:
     """Run the checks K1-K9, apply the rules and the state machine, write the entries."""
@@ -186,6 +193,7 @@ def check_cmd(
             network=not offline_only,
             zoo_root=_zoo_root(zoo_root),
             say=say,
+            budget=budget * 60 or None,
         )
         say("; ".join(f"{k}: {v}" for k, v in summary.items()))
 
