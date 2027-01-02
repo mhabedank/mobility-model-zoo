@@ -115,6 +115,8 @@ labeling-api = [
 [project.scripts]
 jtbd = "mobility_model_zoo.productdev.jtbd.cli:app"
 zoo = "mobility_model_zoo.release.cli:app"
+# One list from many texts with scout-large; needs the `text` extra only (feature 028)
+zoo-scout = "mobility_model_zoo.productdev.jtbd.span.listing:main"
 edge = "mobility_model_zoo.edge.bench.cli:main"
 zoo-security = "mobility_model_zoo.security.cli:app"
 condmon = "mobility_model_zoo.condition_monitoring.cli:app"

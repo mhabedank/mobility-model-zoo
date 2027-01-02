@@ -96,3 +96,14 @@ def test_high_thresholds_give_an_empty_valid_result(tiny_span_model, tmp_path, s
     out = SpanExtractor.from_pretrained(work).extract(TEXT)
     jsonschema.validate(out, schema)
     assert out["relevant"] is False and out["items"] == []
+
+
+def test_thresholds_can_be_set_per_call(tiny_span_model):
+    model = SpanExtractor.from_pretrained(tiny_span_model())  # ships with both thresholds at 0
+    default = model.extract(TEXT)
+    assert model.extract(TEXT, unit_threshold=0.0, relevance_threshold=0.0) == default
+    scores = sorted(u["score"] for u in model.score_units(TEXT)[0])
+    above = model.extract(TEXT, unit_threshold=scores[1])
+    assert len(above["items"]) == len(scores) - 1
+    held_back = model.extract(TEXT, relevance_threshold=1.0)
+    assert held_back["relevant"] is False and held_back["items"] == []

@@ -48,6 +48,15 @@ SCORE_DIGITS = 4
 SCHEMA_PATH = Path(__file__).with_name("jtbd-span-v1.schema.json")
 
 
+def select_units(
+    scored: list[dict[str, Any]], unit_threshold: float, relevance_threshold: float
+) -> tuple[list[dict[str, Any]], bool]:
+    """The units at or above `unit_threshold`, and whether the best of them reaches
+    `relevance_threshold`. Only then does the text have items."""
+    kept = [u for u in scored if u["score"] >= unit_threshold]
+    return kept, max((u["score"] for u in kept), default=0.0) >= relevance_threshold
+
+
 def _materialize_buffers(model) -> None:
     """Recreate the encoder's non-persistent buffers, which the weights file does not hold."""
     import torch
@@ -174,8 +183,17 @@ class SpanExtractor:
         return int(values.get("max_length", MAX_LENGTH)), int(values.get("stride", STRIDE))
 
     # ---- extraction ----------------------------------------------------------------------------------
-    def extract(self, text: str) -> dict[str, Any]:
-        """Relevance and items of `text` (any length) in the jtbd-span-v1 format."""
+    def extract(
+        self,
+        text: str,
+        *,
+        unit_threshold: float | None = None,
+        relevance_threshold: float | None = None,
+    ) -> dict[str, Any]:
+        """Relevance and items of `text` (any length) in the jtbd-span-v1 format.
+
+        A threshold that is not given is the one the model ships with (`thresholds`).
+        """
         result: dict[str, Any] = {
             "output_format_version": OUTPUT_FORMAT_VERSION,
             "relevant": False,
@@ -187,8 +205,11 @@ class SpanExtractor:
             return result
         scored, relevance_probability = self.score_units(text)
         threshold = self.thresholds
-        kept = [u for u in scored if u["score"] >= threshold["unit"]]
-        relevant = max((u["score"] for u in kept), default=0.0) >= threshold["relevance"]
+        kept, relevant = select_units(
+            scored,
+            threshold["unit"] if unit_threshold is None else unit_threshold,
+            threshold["relevance"] if relevance_threshold is None else relevance_threshold,
+        )
         result["relevant"] = relevant
         result["relevance_probability"] = round(relevance_probability, SCORE_DIGITS)
         if relevant:
