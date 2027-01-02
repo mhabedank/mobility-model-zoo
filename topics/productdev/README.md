@@ -14,6 +14,7 @@ Models that take over steps of a product process in mobility, from the mission t
 | Folder | Content |
 |---|---|
 | [concept.md](concept.md) | The product process these models serve, and which step each one takes over |
+| [scout-list.md](scout-list.md) | `zoo-scout`: one list from many texts with scout-large, and what its score and thresholds mean |
 | [tasks/](tasks/) | Task documents: scope, task rules, reference, benchmark, metrics, tool, budget |
 | [guideline/](guideline/) | Labeling guideline and examples (frozen per benchmark version) |
 | [benchmarks/](benchmarks/) | Frozen benchmark manifests (hashes only, never text) |

@@ -105,6 +105,8 @@ model = SpanExtractor.from_pretrained("mobility-model-zoo/scout-large", revision
 print(model.extract("Nach 22 Uhr fährt kein Bus mehr, also nehme ich das Auto."))
 ```
 
+Many texts at once: `zoo-scout` turns files, folders and tables into one list with quote, score and source ([guide](topics/productdev/scout-list.md)).
+
 Build commands (feature 004): `jtbd span …` (data-check, build-rows, freeze-data, train, tune, label, select, results, release-check, pareto, record) and `topics/productdev/scripts/spark/train_span.sh` for training on the DGX Spark. Pilot report: [topics/productdev/reports/pilot-v2/report.md](topics/productdev/reports/pilot-v2/report.md).
 
 The `jtbd` tool (called `pilot` during the proof of concept) runs the agreement pilot and the measurement chain for the JTBD extraction models: fetch sources once, build and redact chunks, freeze guideline and criteria, label with reference models, teachers and small models, check, match, build the consensus, score, measure speed, decide and report. Code: `src/mobility_model_zoo/productdev/jtbd/`. Configuration: `configs/productdev/jtbd/`.

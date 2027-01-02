@@ -29,7 +29,11 @@ entries:
     stage: planned
     text: Reader test and a clean-machine run, the last open criteria for production readiness.
     planned: 2026-Q4
-    horizon: 2026-Q4
+    horizon: 2027-Q1..Q2
+    moves:
+      - date: 2027-01-02
+        to: 2027-Q1..Q2
+        reason: The reader test and the clean-machine run were not done in the planned quarter.
   - id: cairn-base
     name: cairn-base
     working_name: false
